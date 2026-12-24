@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline miao";
+    src: url("./miao-25cc.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+25CC-16F9F;
+}

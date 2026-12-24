@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline old-north-arabian";
+    src: url("./old-north-arabian-10a80.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+10A80-10A9F;
+}

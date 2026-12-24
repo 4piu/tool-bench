@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline coptic";
+    src: url("./coptic-374.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+374-102FB;
+}

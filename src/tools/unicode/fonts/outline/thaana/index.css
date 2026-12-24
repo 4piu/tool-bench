@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline thaana";
+    src: url("./thaana-780.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+780-25CC;
+}

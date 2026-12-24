@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline cypriot";
+    src: url("./cypriot-10800.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+10800-1083F;
+}

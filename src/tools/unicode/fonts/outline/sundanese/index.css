@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline sundanese";
+    src: url("./sundanese-1b80.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+1B80-25CC;
+}

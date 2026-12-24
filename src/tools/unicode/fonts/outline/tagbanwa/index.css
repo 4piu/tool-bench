@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline tagbanwa";
+    src: url("./tagbanwa-1760.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+1760-25CC;
+}

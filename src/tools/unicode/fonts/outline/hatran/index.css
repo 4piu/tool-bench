@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline hatran";
+    src: url("./hatran-108e0.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+108E0-108FF;
+}

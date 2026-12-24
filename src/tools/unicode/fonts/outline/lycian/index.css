@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline lycian";
+    src: url("./lycian-10280.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+10280-1029C;
+}

@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline inscriptional-pahlavi";
+    src: url("./inscriptional-pahlavi-10b60.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+10B60-10B7F;
+}

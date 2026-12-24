@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline elymaic";
+    src: url("./elymaic-10fe0.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+10FE0-10FF6;
+}

@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline cypro-minoan";
+    src: url("./cypro-minoan-25cc.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+25CC-12FF2;
+}

@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline linear-b";
+    src: url("./linear-b-10000.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+10000-1013F;
+}

@@ -317,5 +317,1380 @@
     "notices": [
       "unicode-outline/lao.txt"
     ]
+  },
+  {
+    "name": "Noto Sans Coptic",
+    "families": [
+      "ToolBench Outline coptic"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/coptic.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Armenian",
+    "families": [
+      "ToolBench Outline armenian"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/armenian.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Syriac",
+    "families": [
+      "ToolBench Outline syriac"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/syriac.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Thaana",
+    "families": [
+      "ToolBench Outline thaana"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/thaana.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans NKo",
+    "families": [
+      "ToolBench Outline nko"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/nko.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Samaritan",
+    "families": [
+      "ToolBench Outline samaritan"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/samaritan.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Mandaic",
+    "families": [
+      "ToolBench Outline mandaic"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/mandaic.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Oriya",
+    "families": [
+      "ToolBench Outline oriya"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/oriya.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Cherokee",
+    "families": [
+      "ToolBench Outline cherokee"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/cherokee.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Ogham",
+    "families": [
+      "ToolBench Outline ogham"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/ogham.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Runic",
+    "families": [
+      "ToolBench Outline runic"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/runic.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Tagalog",
+    "families": [
+      "ToolBench Outline tagalog"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/tagalog.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Hanunoo",
+    "families": [
+      "ToolBench Outline hanunoo"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/hanunoo.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Buhid",
+    "families": [
+      "ToolBench Outline buhid"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/buhid.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Tagbanwa",
+    "families": [
+      "ToolBench Outline tagbanwa"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/tagbanwa.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Limbu",
+    "families": [
+      "ToolBench Outline limbu"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/limbu.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Tai Le",
+    "families": [
+      "ToolBench Outline tai-le"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/tai-le.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans New Tai Lue",
+    "families": [
+      "ToolBench Outline new-tai-lue"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/new-tai-lue.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Buginese",
+    "families": [
+      "ToolBench Outline buginese"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/buginese.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Tai Tham",
+    "families": [
+      "ToolBench Outline tai-tham"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/tai-tham.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Balinese",
+    "families": [
+      "ToolBench Outline balinese"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/balinese.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Sundanese",
+    "families": [
+      "ToolBench Outline sundanese"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/sundanese.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Batak",
+    "families": [
+      "ToolBench Outline batak"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/batak.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Lepcha",
+    "families": [
+      "ToolBench Outline lepcha"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/lepcha.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Ol Chiki",
+    "families": [
+      "ToolBench Outline ol-chiki"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/ol-chiki.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans (extended coverage)",
+    "families": [
+      "ToolBench Outline latin"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/latin.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Glagolitic",
+    "families": [
+      "ToolBench Outline glagolitic"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/glagolitic.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Tifinagh",
+    "families": [
+      "ToolBench Outline tifinagh"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/tifinagh.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Lisu",
+    "families": [
+      "ToolBench Outline lisu"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/lisu.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Bamum (Bamum block)",
+    "families": [
+      "ToolBench Outline bamum"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/bamum.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Syloti Nagri",
+    "families": [
+      "ToolBench Outline syloti-nagri"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/syloti-nagri.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Saurashtra",
+    "families": [
+      "ToolBench Outline saurashtra"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/saurashtra.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Kayah Li",
+    "families": [
+      "ToolBench Outline kayah-li"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/kayah-li.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Rejang",
+    "families": [
+      "ToolBench Outline rejang"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/rejang.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Javanese",
+    "families": [
+      "ToolBench Outline javanese"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/javanese.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Cham",
+    "families": [
+      "ToolBench Outline cham"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/cham.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Tai Viet",
+    "families": [
+      "ToolBench Outline tai-viet"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/tai-viet.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Meetei Mayek",
+    "families": [
+      "ToolBench Outline meetei-mayek"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/meetei-mayek.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Linear B",
+    "families": [
+      "ToolBench Outline linear-b"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/linear-b.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Lycian",
+    "families": [
+      "ToolBench Outline lycian"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/lycian.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Carian",
+    "families": [
+      "ToolBench Outline carian"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/carian.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Gothic",
+    "families": [
+      "ToolBench Outline gothic"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/gothic.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Old Permic",
+    "families": [
+      "ToolBench Outline old-permic"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/old-permic.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Ugaritic",
+    "families": [
+      "ToolBench Outline ugaritic"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/ugaritic.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Old Persian",
+    "families": [
+      "ToolBench Outline old-persian"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/old-persian.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Deseret",
+    "families": [
+      "ToolBench Outline deseret"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/deseret.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Shavian",
+    "families": [
+      "ToolBench Outline shavian"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/shavian.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Osmanya",
+    "families": [
+      "ToolBench Outline osmanya"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/osmanya.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Osage",
+    "families": [
+      "ToolBench Outline osage"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/osage.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Elbasan",
+    "families": [
+      "ToolBench Outline elbasan"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/elbasan.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Caucasian Albanian",
+    "families": [
+      "ToolBench Outline caucasian-albanian"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/caucasian-albanian.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Vithkuqi",
+    "families": [
+      "ToolBench Outline vithkuqi"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/vithkuqi.txt"
+    ]
+  },
+  {
+    "name": "Noto Serif Todhri",
+    "families": [
+      "ToolBench Outline todhri"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/todhri.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Cypriot",
+    "families": [
+      "ToolBench Outline cypriot"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/cypriot.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Imperial Aramaic",
+    "families": [
+      "ToolBench Outline imperial-aramaic"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/imperial-aramaic.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Palmyrene",
+    "families": [
+      "ToolBench Outline palmyrene"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/palmyrene.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Nabataean",
+    "families": [
+      "ToolBench Outline nabataean"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/nabataean.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Hatran",
+    "families": [
+      "ToolBench Outline hatran"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/hatran.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Phoenician",
+    "families": [
+      "ToolBench Outline phoenician"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/phoenician.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Lydian",
+    "families": [
+      "ToolBench Outline lydian"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/lydian.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Kharoshthi",
+    "families": [
+      "ToolBench Outline kharoshthi"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/kharoshthi.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Old South Arabian",
+    "families": [
+      "ToolBench Outline old-south-arabian"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/old-south-arabian.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Old North Arabian",
+    "families": [
+      "ToolBench Outline old-north-arabian"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/old-north-arabian.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Manichaean",
+    "families": [
+      "ToolBench Outline manichaean"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/manichaean.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Avestan",
+    "families": [
+      "ToolBench Outline avestan"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/avestan.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Inscriptional Parthian",
+    "families": [
+      "ToolBench Outline inscriptional-parthian"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/inscriptional-parthian.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Inscriptional Pahlavi",
+    "families": [
+      "ToolBench Outline inscriptional-pahlavi"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/inscriptional-pahlavi.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Psalter Pahlavi",
+    "families": [
+      "ToolBench Outline psalter-pahlavi"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/psalter-pahlavi.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Old Turkic",
+    "families": [
+      "ToolBench Outline old-turkic"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/old-turkic.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Old Hungarian",
+    "families": [
+      "ToolBench Outline old-hungarian"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/old-hungarian.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Hanifi Rohingya",
+    "families": [
+      "ToolBench Outline hanifi-rohingya"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/hanifi-rohingya.txt"
+    ]
+  },
+  {
+    "name": "Noto Serif Yezidi",
+    "families": [
+      "ToolBench Outline yezidi"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/yezidi.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Old Sogdian",
+    "families": [
+      "ToolBench Outline old-sogdian"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/old-sogdian.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Sogdian",
+    "families": [
+      "ToolBench Outline sogdian"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/sogdian.txt"
+    ]
+  },
+  {
+    "name": "Noto Serif Old Uyghur",
+    "families": [
+      "ToolBench Outline old-uyghur"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/old-uyghur.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Chorasmian",
+    "families": [
+      "ToolBench Outline chorasmian"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/chorasmian.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Elymaic",
+    "families": [
+      "ToolBench Outline elymaic"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/elymaic.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Brahmi",
+    "families": [
+      "ToolBench Outline brahmi"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/brahmi.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Kaithi",
+    "families": [
+      "ToolBench Outline kaithi"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/kaithi.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Sora Sompeng",
+    "families": [
+      "ToolBench Outline sora-sompeng"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/sora-sompeng.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Chakma",
+    "families": [
+      "ToolBench Outline chakma"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/chakma.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Mahajani",
+    "families": [
+      "ToolBench Outline mahajani"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/mahajani.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Sharada",
+    "families": [
+      "ToolBench Outline sharada"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/sharada.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Khojki",
+    "families": [
+      "ToolBench Outline khojki"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/khojki.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Multani",
+    "families": [
+      "ToolBench Outline multani"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/multani.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Khudawadi",
+    "families": [
+      "ToolBench Outline khudawadi"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/khudawadi.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Grantha",
+    "families": [
+      "ToolBench Outline grantha"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/grantha.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Newa",
+    "families": [
+      "ToolBench Outline newa"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/newa.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Tirhuta",
+    "families": [
+      "ToolBench Outline tirhuta"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/tirhuta.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Siddham",
+    "families": [
+      "ToolBench Outline siddham"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/siddham.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Modi",
+    "families": [
+      "ToolBench Outline modi"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/modi.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Takri",
+    "families": [
+      "ToolBench Outline takri"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/takri.txt"
+    ]
+  },
+  {
+    "name": "Noto Serif Ahom",
+    "families": [
+      "ToolBench Outline ahom"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/ahom.txt"
+    ]
+  },
+  {
+    "name": "Noto Serif Dogra",
+    "families": [
+      "ToolBench Outline dogra"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/dogra.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Warang Citi",
+    "families": [
+      "ToolBench Outline warang-citi"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/warang-citi.txt"
+    ]
+  },
+  {
+    "name": "Noto Serif Dives Akuru",
+    "families": [
+      "ToolBench Outline dives-akuru"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/dives-akuru.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Nandinagari",
+    "families": [
+      "ToolBench Outline nandinagari"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/nandinagari.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Zanabazar Square",
+    "families": [
+      "ToolBench Outline zanabazar-square"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/zanabazar-square.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Soyombo",
+    "families": [
+      "ToolBench Outline soyombo"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/soyombo.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Pau Cin Hau",
+    "families": [
+      "ToolBench Outline pau-cin-hau"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/pau-cin-hau.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Sunuwar",
+    "families": [
+      "ToolBench Outline sunuwar"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/sunuwar.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Bhaiksuki",
+    "families": [
+      "ToolBench Outline bhaiksuki"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/bhaiksuki.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Marchen",
+    "families": [
+      "ToolBench Outline marchen"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/marchen.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Masaram Gondi",
+    "families": [
+      "ToolBench Outline masaram-gondi"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/masaram-gondi.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Gunjala Gondi",
+    "families": [
+      "ToolBench Outline gunjala-gondi"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/gunjala-gondi.txt"
+    ]
+  },
+  {
+    "name": "Noto Serif Makasar",
+    "families": [
+      "ToolBench Outline makasar"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/makasar.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Kawi",
+    "families": [
+      "ToolBench Outline kawi"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/kawi.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Cypro Minoan",
+    "families": [
+      "ToolBench Outline cypro-minoan"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/cypro-minoan.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Mro",
+    "families": [
+      "ToolBench Outline mro"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/mro.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Tangsa",
+    "families": [
+      "ToolBench Outline tangsa"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/tangsa.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Bassa Vah",
+    "families": [
+      "ToolBench Outline bassa-vah"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/bassa-vah.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Pahawh Hmong",
+    "families": [
+      "ToolBench Outline pahawh-hmong"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/pahawh-hmong.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Medefaidrin",
+    "families": [
+      "ToolBench Outline medefaidrin"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/medefaidrin.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Miao",
+    "families": [
+      "ToolBench Outline miao"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/miao.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Duployan",
+    "families": [
+      "ToolBench Outline duployan"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/duployan.txt"
+    ]
+  },
+  {
+    "name": "Noto Serif Hmong Nyiakeng",
+    "families": [
+      "ToolBench Outline nyiakeng-puachue-hmong"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/nyiakeng-puachue-hmong.txt"
+    ]
+  },
+  {
+    "name": "Noto Serif Toto",
+    "families": [
+      "ToolBench Outline toto"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/toto.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Wancho",
+    "families": [
+      "ToolBench Outline wancho"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/wancho.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Nag Mundari",
+    "families": [
+      "ToolBench Outline nag-mundari"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/nag-mundari.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Adlam",
+    "families": [
+      "ToolBench Outline adlam"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/adlam.txt"
+    ]
+  },
+  {
+    "name": "Noto Emoji",
+    "families": [
+      "ToolBench Outline emoji-symbols"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/emoji-symbols.txt"
+    ]
+  },
+  {
+    "name": "Amiri",
+    "families": [
+      "ToolBench Outline arabic-notation"
+    ],
+    "credit": "The Amiri Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/arabic-notation.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Old Italic",
+    "families": [
+      "ToolBench Outline old-italic"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/old-italic.txt"
+    ]
+  },
+  {
+    "name": "BabelStone Pseudographica",
+    "families": [
+      "ToolBench Outline legacy-computing"
+    ],
+    "credit": "Andrew West",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/legacy-computing.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Meroitic",
+    "families": [
+      "ToolBench Outline meroitic"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/meroitic.txt"
+    ]
   }
 ]

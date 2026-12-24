@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline sora-sompeng";
+    src: url("./sora-sompeng-110d0.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+110D0-110F9;
+}

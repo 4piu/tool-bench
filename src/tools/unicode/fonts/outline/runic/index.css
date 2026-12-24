@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline runic";
+    src: url("./runic-16a0.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+16A0-25CC;
+}

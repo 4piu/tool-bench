@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline legacy-computing";
+    src: url("./legacy-computing-2312.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+2312-1FBF9;
+}

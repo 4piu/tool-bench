@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline medefaidrin";
+    src: url("./medefaidrin-16e40.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+16E40-16E9A;
+}

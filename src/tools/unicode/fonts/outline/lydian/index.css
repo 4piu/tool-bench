@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline lydian";
+    src: url("./lydian-10920.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+10920-1093F;
+}

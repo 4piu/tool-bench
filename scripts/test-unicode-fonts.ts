@@ -166,7 +166,11 @@ function assertCoverage(coverage: PreviewCoverage) {
         ["ToolBench Outline math", [0x1d400, 0x1d7d8]],
         ["ToolBench Outline arabic", [0x0628, 0x0651]],
         ["ToolBench Outline canadian-aboriginal", [0x1400]],
-        ["ToolBench Outline khitan", [0x18b00]]
+        ["ToolBench Outline khitan", [0x18b00]],
+        ["ToolBench Outline legacy-computing", [0x1cd00]],
+        ["ToolBench Outline cherokee", [0x13a0]],
+        ["ToolBench Outline old-italic", [0x10300]],
+        ["ToolBench Outline runic", [0x16a0]]
     ] as const) {
         for (const point of points) assert.equal(firstBundledFont(coverage, point), family, codePointLabel(point));
     }
