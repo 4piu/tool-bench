@@ -28,11 +28,11 @@ const registryColor: Record<OuiRegistry, "primary" | "secondary" | "info"> = {
     "MA-S": "info"
 };
 
-const exampleInput = "3C:5A:B4\nAA-BB-CC-DD-EE-FF\n8C1F64AFA\nnot-a-mac";
+const exampleInput = "3C:5A:B4\n8C1F64AFA";
 
 const OuiTool = () => {
     const {t} = useTranslation();
-    const [input, setInput] = useLocalStorageState("oui.input", exampleInput);
+    const [input, setInput] = useLocalStorageState("oui.input", "");
     const [index, setIndex] = React.useState<OuiIndex | null>(null);
     const [entryCount, setEntryCount] = React.useState(0);
     const [fetchedAt, setFetchedAt] = React.useState<number | null>(null);
@@ -101,6 +101,8 @@ const OuiTool = () => {
                 )}
                 <TextField
                     label={t("oui.macAddresses")}
+                    placeholder={exampleInput}
+                    slotProps={{inputLabel: {shrink: true}}}
                     value={input}
                     onChange={event => setInput(event.target.value)}
                     multiline

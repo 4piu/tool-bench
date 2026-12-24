@@ -12,7 +12,7 @@ type QueryMode = "pointer" | "jsonpath" | "jmespath";
 
 const queryPlaceholders: Record<QueryMode, string> = {
     pointer: "/items/0/name",
-    jsonpath: "$.items[*].name or $..name",
+    jsonpath: "$.items[*].name",
     jmespath: "items[?price > `10`].name"
 };
 
@@ -79,13 +79,13 @@ type JsonDocument = {
 };
 
 const createDocument = (): JsonDocument => ({
-    input: "{\"hello\":\"world\"}",
+    input: "",
     output: "",
     indent: "2",
     sortKeys: false,
-    query: "/",
+    query: "",
     queryMode: "pointer",
-    diffInput: "{\"hello\":\"toolbench\"}",
+    diffInput: "",
     error: ""
 });
 
@@ -94,6 +94,7 @@ const JsonTool = () => {
     const {documents, activeId, activeDocument, setActiveId, addDocument, closeDocument, closeAll, renameDocument, updateDocument} =
         useDocumentTabs<JsonDocument>("json", createDocument);
     const {input, output, indent, sortKeys, query, queryMode, diffInput, error} = activeDocument;
+    const hasInput = Boolean(input.trim());
 
     const transform = (mode: "format" | "minify") => {
         try {
@@ -147,11 +148,11 @@ const JsonTool = () => {
                     onRename={renameDocument}
                 />
                 <Stack direction={{xs: "column", sm: "row"}} spacing={1} sx={{flexWrap: "wrap"}} useFlexGap>
-                    <Button variant="contained" onClick={() => transform("format")}>{t("json.format")}</Button>
-                    <Button variant="outlined" onClick={() => transform("minify")}>{t("json.minify")}</Button>
-                    <Button variant="outlined" onClick={validate}>{t("json.validate")}</Button>
-                    <Button variant="outlined" onClick={runQuery}>{t("json.query")}</Button>
-                    <Button variant="outlined" onClick={runDiff}>{t("json.diff")}</Button>
+                    <Button variant="contained" onClick={() => transform("format")} disabled={!hasInput}>{t("json.format")}</Button>
+                    <Button variant="outlined" onClick={() => transform("minify")} disabled={!hasInput}>{t("json.minify")}</Button>
+                    <Button variant="outlined" onClick={validate} disabled={!hasInput}>{t("json.validate")}</Button>
+                    <Button variant="outlined" onClick={runQuery} disabled={!hasInput}>{t("json.query")}</Button>
+                    <Button variant="outlined" onClick={runDiff} disabled={!hasInput || !diffInput.trim()}>{t("json.diff")}</Button>
                 </Stack>
                 <Stack direction={{xs: "column", sm: "row"}} spacing={2}>
                     <FormControl sx={{minWidth: 140}}>
@@ -181,7 +182,9 @@ const JsonTool = () => {
                         label={t("json.queryLabel")}
                         value={query}
                         onChange={event => updateDocument(activeId, {query: event.target.value})}
-                        helperText={t("json.queryExample", {example: queryPlaceholders[queryMode]})}
+                        placeholder={queryPlaceholders[queryMode]}
+                        helperText={t("json.queryEmptyHelp")}
+                        slotProps={{inputLabel: {shrink: true}}}
                         fullWidth
                     />
                 </Stack>
@@ -189,22 +192,24 @@ const JsonTool = () => {
                 <Grid container spacing={2}>
                     <Grid size={{xs: 12, md: 6}}>
                         <FieldLabelRow label={t("json.input")}>
-                            <CopyIconButton onCopy={() => copyText(input)}/>
+                            <CopyIconButton onCopy={() => copyText(input)} disabled={!input}/>
                         </FieldLabelRow>
-                        <TextField value={input} onChange={event => updateDocument(activeId, {input: event.target.value})} multiline minRows={14} fullWidth/>
+                        <TextField value={input} onChange={event => updateDocument(activeId, {input: event.target.value})} multiline minRows={14} fullWidth
+                                   placeholder={'{"hello":"world"}'} slotProps={{htmlInput: {"aria-label": t("json.input")}}}/>
                     </Grid>
                     <Grid size={{xs: 12, md: 6}}>
                         <FieldLabelRow label={t("json.output")}>
                             <CopyIconButton onCopy={() => copyText(output)} disabled={!output}/>
                             <DownloadIconButton title={t("json.downloadOutput")} onDownload={() => downloadText("json-output.txt", output)} disabled={!output}/>
                         </FieldLabelRow>
-                        <TextField value={output} multiline minRows={14} fullWidth slotProps={{htmlInput: {readOnly: true}}}/>
+                        <TextField value={output} multiline minRows={14} fullWidth slotProps={{htmlInput: {readOnly: true, "aria-label": t("json.output")}}}/>
                     </Grid>
                     <Grid size={{xs: 12}}>
                         <FieldLabelRow label={t("json.diffTarget")}>
-                            <CopyIconButton onCopy={() => copyText(diffInput)}/>
+                            <CopyIconButton onCopy={() => copyText(diffInput)} disabled={!diffInput}/>
                         </FieldLabelRow>
-                        <TextField value={diffInput} onChange={event => updateDocument(activeId, {diffInput: event.target.value})} multiline minRows={6} fullWidth/>
+                        <TextField value={diffInput} onChange={event => updateDocument(activeId, {diffInput: event.target.value})} multiline minRows={6} fullWidth
+                                   placeholder={'{"hello":"toolbench"}'} slotProps={{htmlInput: {"aria-label": t("json.diffTarget")}}}/>
                     </Grid>
                 </Grid>
             </Stack>

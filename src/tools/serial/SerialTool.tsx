@@ -673,6 +673,7 @@ const SerialTool = () => {
                                 fullWidth
                                 size="small"
                                 placeholder={t("serial.commandPlaceholder")}
+                                slotProps={{htmlInput: {"aria-label": t("serial.commandInput")}}}
                                 value={inputValue}
                                 disabled={!connected}
                                 onChange={event => setInputValue(event.target.value)}

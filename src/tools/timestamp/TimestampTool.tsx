@@ -10,6 +10,7 @@ import {ToolSurface} from "../shared/ToolScaffold";
 type OutputFormat = "ISO-8601" | "RFC-1123" | "Locale";
 
 const formatDate = (timestamp: string, format: OutputFormat, milliseconds: boolean) => {
+    if (!timestamp.trim()) return "";
     const date = new Date(Number(timestamp) * (milliseconds ? 1 : 1000));
     if (Number.isNaN(date.getTime())) return "";
     if (format === "ISO-8601") return date.toISOString();
@@ -73,7 +74,8 @@ const TimestampTool = () => {
                             <MenuItem value="RFC-1123">{t("timestamp.formatOption.rfc1123")}</MenuItem>
                         </Select>
                     </FormControl>
-                    {formatted ? <Alert severity="info">{formatted}</Alert> : <Alert severity="error">{t("timestamp.invalidTimestamp")}</Alert>}
+                    {formatted ? <Alert severity="info">{formatted}</Alert>
+                        : timestampInput.trim() && <Alert severity="error">{t("timestamp.invalidTimestamp")}</Alert>}
                     <Button startIcon={<ContentCopyIcon/>} onClick={() => copyText(formatted)} disabled={!formatted}>{t("timestamp.copyFormatted")}</Button>
                 </Stack>
             </Stack>

@@ -67,7 +67,7 @@ const stringifyData = (data: unknown) => {
 
 const DnsTool = () => {
     const {t} = useTranslation();
-    const [name, setName] = useLocalStorageState("dns.name", "example.com");
+    const [name, setName] = useLocalStorageState("dns.name", "");
     const [type, setType] = useLocalStorageState("dns.type", "A");
     const [dnsClass, setDnsClass] = useLocalStorageState("dns.class", "IN");
     const [serverUrl, setServerUrl] = useLocalStorageState("dns.serverUrl", dnsProviders[0]);
@@ -108,7 +108,8 @@ const DnsTool = () => {
         <ToolSurface>
             <Stack spacing={{xs: 1.5, sm: 2}}>
                 <Stack direction="row" spacing={2} sx={{flexWrap: "wrap", alignItems: "flex-start"}} useFlexGap>
-                    <TextField label={t("dns.domains")} helperText={t("dns.domainsHelp")} value={name} onChange={event => setName(event.target.value)} multiline minRows={1} sx={{flex: "1 1 240px"}}/>
+                    <TextField label={t("dns.domains")} helperText={t("dns.domainsHelp")} value={name} onChange={event => setName(event.target.value)}
+                               placeholder="example.com" slotProps={{inputLabel: {shrink: true}}} multiline minRows={1} sx={{flex: "1 1 240px"}}/>
                     <FormControl sx={{minWidth: 120, flex: "0 0 auto"}}>
                         <InputLabel>{t("dns.type")}</InputLabel>
                         <Select value={type} label={t("dns.type")} onChange={(event: SelectChangeEvent) => setType(event.target.value)}>
@@ -121,7 +122,7 @@ const DnsTool = () => {
                             {dnsClasses.map(value => <MenuItem key={value} value={value}>{value}</MenuItem>)}
                         </Select>
                     </FormControl>
-                    <Button variant="contained" startIcon={<SearchIcon/>} onClick={lookup} sx={{flex: "0 0 auto"}}>{t("dns.lookup")}</Button>
+                    <Button variant="contained" startIcon={<SearchIcon/>} onClick={lookup} disabled={!parseNames(name).length} sx={{flex: "0 0 auto"}}>{t("dns.lookup")}</Button>
                 </Stack>
                 <Stack direction="row" spacing={2} sx={{flexWrap: "wrap"}} useFlexGap>
                     <FormControl sx={{flex: "1 1 240px"}}>

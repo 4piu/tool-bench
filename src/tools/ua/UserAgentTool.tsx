@@ -19,7 +19,7 @@ const uaExamples = [
 const UserAgentTool = () => {
     const {t} = useTranslation();
     const [tab, setTab] = React.useState("mine");
-    const [customUa, setCustomUa] = React.useState(uaExamples[0].value);
+    const [customUa, setCustomUa] = React.useState("");
 
     const navigatorRows = () => {
         const nav = navigator as Navigator & {
@@ -54,7 +54,7 @@ const UserAgentTool = () => {
 
     const rows = navigatorRows();
     const myResult = React.useMemo(() => new UAParser(navigator.userAgent).getResult(), []);
-    const customResult = React.useMemo(() => new UAParser(customUa).getResult(), [customUa]);
+    const customResult = React.useMemo(() => customUa.trim() ? new UAParser(customUa).getResult() : null, [customUa]);
 
     return (
         <ToolSurface>
@@ -95,25 +95,31 @@ const UserAgentTool = () => {
                     <>
                         <TextField
                             label={t("ua.parseInputLabel")}
+                            placeholder={uaExamples[0].value}
+                            slotProps={{inputLabel: {shrink: true}}}
                             value={customUa}
                             onChange={event => setCustomUa(event.target.value)}
                             multiline
                             minRows={4}
                             fullWidth
                         />
-                        <Button startIcon={<ContentCopyIcon/>} onClick={() => copyText(JSON.stringify(customResult, null, 2))}>{t("ua.copyParsedAsJson")}</Button>
-                        <TableContainer component={Paper} variant="outlined">
-                            <Table size="small">
-                                <TableBody>
-                                    {parsedRows(customResult).map(([label, value]) => (
-                                        <TableRow key={label}>
-                                            <TableCell sx={{fontWeight: 700, width: 220}}>{label}</TableCell>
-                                            <TableCell sx={{wordBreak: "break-all"}}>{value}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </TableContainer>
+                        {customResult && (
+                            <>
+                                <Button startIcon={<ContentCopyIcon/>} onClick={() => copyText(JSON.stringify(customResult, null, 2))}>{t("ua.copyParsedAsJson")}</Button>
+                                <TableContainer component={Paper} variant="outlined">
+                                    <Table size="small">
+                                        <TableBody>
+                                            {parsedRows(customResult).map(([label, value]) => (
+                                                <TableRow key={label}>
+                                                    <TableCell sx={{fontWeight: 700, width: 220}}>{label}</TableCell>
+                                                    <TableCell sx={{wordBreak: "break-all"}}>{value}</TableCell>
+                                                </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                </TableContainer>
+                            </>
+                        )}
                     </>
                 )}
                 {tab === "examples" && (

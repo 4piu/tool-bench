@@ -42,7 +42,7 @@ const UuidTool = () => {
     const {t} = useTranslation();
     const [version, setVersion] = useLocalStorageState<UuidVersion>("uuid.version", "v4");
     const [count, setCount] = useLocalStorageState("uuid.count", 8);
-    const [name, setName] = useLocalStorageState("uuid.name", "example.com");
+    const [name, setName] = useLocalStorageState("uuid.name", "");
     const [namespace, setNamespace] = useLocalStorageState("uuid.namespace", namespacePresets.DNS);
     const [outputMode, setOutputMode] = useLocalStorageState<OutputMode>("uuid.outputMode", "lines");
     const [uuids, setUuids] = React.useState<string[]>(() => Array.from({length: count}, () => uuidV4()));
@@ -83,7 +83,8 @@ const UuidTool = () => {
                 )}
                 {usesNamespace && (
                     <>
-                        <TextField label={t("uuid.name")} value={name} onChange={event => setName(event.target.value)}/>
+                        <TextField label={t("uuid.name")} value={name} onChange={event => setName(event.target.value)}
+                                   placeholder="example.com" slotProps={{inputLabel: {shrink: true}}}/>
                         <FormControl>
                             <InputLabel>{t("uuid.namespacePreset")}</InputLabel>
                             <Select value={namespace} label={t("uuid.namespacePreset")} onChange={(event: SelectChangeEvent) => setNamespace(event.target.value)}>

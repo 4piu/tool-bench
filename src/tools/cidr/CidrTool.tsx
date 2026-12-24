@@ -36,9 +36,9 @@ const CidrTool = () => {
     const { t } = useTranslation();
     const [prefixInput, setPrefixInput] = useLocalStorageState("cidr.maskPrefix", "24");
     const [netmaskInput, setNetmaskInput] = useLocalStorageState("cidr.maskNetmask", "255.255.255.0");
-    const [startInput, setStartInput] = useLocalStorageState("cidr.rangeStart", "192.168.1.5");
-    const [endInput, setEndInput] = useLocalStorageState("cidr.rangeEnd", "192.168.1.20");
-    const [cidrInput, setCidrInput] = useLocalStorageState("cidr.cidrInput", "192.168.1.0/24");
+    const [startInput, setStartInput] = useLocalStorageState("cidr.rangeStart", "");
+    const [endInput, setEndInput] = useLocalStorageState("cidr.rangeEnd", "");
+    const [cidrInput, setCidrInput] = useLocalStorageState("cidr.cidrInput", "");
 
     const prefixNum = /^\d+$/.test(prefixInput.trim()) ? Number(prefixInput.trim()) : null;
     const prefixValid = prefixNum !== null && prefixNum <= 32;
@@ -133,17 +133,19 @@ const CidrTool = () => {
                     <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
                         <TextField
                             label={t("cidr.rangeToCidr.startIp")}
+                            placeholder="192.168.1.5"
                             value={startInput}
                             onChange={event => setStartInput(event.target.value)}
                             fullWidth
-                            slotProps={{ htmlInput: { spellCheck: false } }}
+                            slotProps={{ inputLabel: { shrink: true }, htmlInput: { spellCheck: false } }}
                         />
                         <TextField
                             label={t("cidr.rangeToCidr.endIp")}
+                            placeholder="192.168.1.20"
                             value={endInput}
                             onChange={event => setEndInput(event.target.value)}
                             fullWidth
-                            slotProps={{ htmlInput: { spellCheck: false } }}
+                            slotProps={{ inputLabel: { shrink: true }, htmlInput: { spellCheck: false } }}
                         />
                     </Stack>
                     {rangeResult && "error" in rangeResult && <Alert severity="error">{rangeResult.error}</Alert>}
@@ -185,10 +187,11 @@ const CidrTool = () => {
                     <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>{t("cidr.cidrToRange.heading")}</Typography>
                     <TextField
                         label={t("cidr.cidrToRange.input")}
+                        placeholder="192.168.1.0/24"
                         value={cidrInput}
                         onChange={event => setCidrInput(event.target.value)}
                         fullWidth
-                        slotProps={{ htmlInput: { spellCheck: false } }}
+                        slotProps={{ inputLabel: { shrink: true }, htmlInput: { spellCheck: false } }}
                     />
                     {cidrResult && "error" in cidrResult && <Alert severity="error">{cidrResult.error}</Alert>}
                     {cidrResult && "details" in cidrResult && (() => {

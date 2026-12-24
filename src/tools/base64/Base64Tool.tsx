@@ -23,15 +23,7 @@ type Base64Document = {
     error: string;
 };
 
-const createDocument = (): Base64Document => {
-    const plainText = "Hello, ToolBench!";
-    return {
-        plainText,
-        base64: bytesToBase64(encoder.encode(plainText)),
-        urlSafe: false,
-        error: ""
-    };
-};
+const createDocument = (): Base64Document => ({plainText: "", base64: "", urlSafe: false, error: ""});
 
 const Base64Tool = () => {
     const {t} = useTranslation();
@@ -94,17 +86,20 @@ const Base64Tool = () => {
                                 <input hidden type="file" onChange={event => event.target.files?.[0] && encodeFile(event.target.files[0])}/>
                             </IconButton>
                         </Tooltip>
-                        <CopyIconButton onCopy={() => copyText(plainText)}/>
-                        <DownloadIconButton title={t("base64.downloadPlainText")} onDownload={() => downloadText("decoded.txt", plainText)}/>
+                        <CopyIconButton onCopy={() => copyText(plainText)} disabled={!plainText}/>
+                        <DownloadIconButton title={t("base64.downloadPlainText")} onDownload={() => downloadText("decoded.txt", plainText)} disabled={!plainText}/>
                     </FieldLabelRow>
-                    <TextField value={plainText} onChange={event => encode(event.target.value)} multiline minRows={12} fullWidth/>
+                    <TextField value={plainText} onChange={event => encode(event.target.value)} multiline minRows={12} fullWidth
+                               placeholder={t("base64.plainHint")} slotProps={{htmlInput: {"aria-label": t("base64.plainText")}}}/>
                 </Grid>
                 <Grid size={{xs: 12, md: 6}}>
                     <FieldLabelRow label={t("base64.base64")}>
-                        <CopyIconButton onCopy={() => copyText(base64)}/>
-                        <DownloadIconButton title={t("base64.downloadBase64Text")} onDownload={() => downloadText("encoded.txt", base64)}/>
+                        <CopyIconButton onCopy={() => copyText(base64)} disabled={!base64}/>
+                        <DownloadIconButton title={t("base64.downloadBase64Text")} onDownload={() => downloadText("encoded.txt", base64)} disabled={!base64}/>
                     </FieldLabelRow>
-                    <TextField value={base64} onChange={event => decode(event.target.value)} multiline minRows={12} fullWidth error={Boolean(error)} helperText={error}/>
+                    <TextField value={base64} onChange={event => decode(event.target.value)} multiline minRows={12} fullWidth
+                               placeholder="SGVsbG8=" error={Boolean(error)} helperText={error}
+                               slotProps={{htmlInput: {"aria-label": t("base64.base64")}}}/>
                 </Grid>
             </Grid>
         </ToolSurface>

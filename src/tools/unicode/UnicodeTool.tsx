@@ -427,6 +427,7 @@ const UnicodeTool = () => {
                                     }
                                 }}
                                 slotProps={{
+                                    inputLabel: {shrink: true},
                                     input: {startAdornment: <InputAdornment position="start"><SearchIcon fontSize="small"/></InputAdornment>},
                                     htmlInput: {
                                         role: "combobox",
