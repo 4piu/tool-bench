@@ -1,5 +1,7 @@
-export type KeywordKind = "emoji" | "reading" | "definition";
-export type UnicodeKeywordMatch = {text: string; kind: KeywordKind};
+export type KeywordKind = "emoji" | "reading" | "definition" | "alias" | "chartAlias" | "entity" | "romanization"
+    | "signDescription" | "signFunction" | "signReading" | "signCatalog" | "oraccName" | "oraccReading" | "oraccCatalog";
+export type KeywordOrigin = "cldrEmoji" | "kana" | "unihan" | "namesList" | "entities" | "unikemet" | "oracc" | "transliteration" | "unicode";
+export type UnicodeKeywordMatch = {text: string; kind: KeywordKind; origin: KeywordOrigin};
 
 export type KeywordIndex = {
     rows: [point: number, label: string, kind: KeywordKind, priority: number][];
@@ -15,8 +17,11 @@ export function normalizeKeyword(value: string) {
         .replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
 }
 
-export function hanKeywordBucket(query: string) {
-    const longest = normalizeKeyword(query).split(" ").reduce((left, right) => right.length > left.length ? right : left, "");
+const longestWord = (query: string) =>
+    normalizeKeyword(query).split(" ").reduce((left, right) => right.length > left.length ? right : left, "");
+
+export function keywordBucket(query: string) {
+    const longest = longestWord(query);
     const initial = longest[0];
     if (!initial) return undefined;
     if (/^[a-z]$/.test(initial)) {
@@ -25,7 +30,20 @@ export function hanKeywordBucket(query: string) {
         return initial + "-" + group;
     }
     const point = initial.charCodeAt(0);
+    if (0xac00 <= point && point <= 0xd7a3) return "hangul-" + Math.floor(point / 256).toString(16);
     return 0x3040 <= point && point <= 0x30ff ? "kana-" + Math.floor(point / 16).toString(16) : "other";
+}
+
+export const entityQuery = (raw: string) => /^&[A-Za-z][A-Za-z0-9]*;?$/.exec(raw.trim())?.[0];
+
+function originOf(id: string, kind: KeywordKind): KeywordOrigin {
+    if (id === "kana") return "kana";
+    if (id.startsWith("han-")) return "unihan";
+    if (kind === "emoji") return "cldrEmoji";
+    if (kind === "romanization") return "transliteration";
+    if (kind === "chartAlias") return "namesList";
+    if (kind === "entity") return "entities";
+    return kind.startsWith("oracc") ? "oracc" : "unikemet";
 }
 
 function lowerBound(terms: KeywordIndex["terms"], key: string) {
@@ -49,7 +67,7 @@ function postings(terms: KeywordIndex["terms"], key: string, prefix: boolean) {
     return result;
 }
 
-export function keywordHits(query: string, sources: readonly KeywordSource[]) {
+export function keywordHits(query: string, sources: readonly KeywordSource[], entity?: string) {
     const hits = new Map<number, KeywordHit>();
     // Completed words match as typed. The last word can still be a prefix.
     const words = query.split(" ");
@@ -61,15 +79,25 @@ export function keywordHits(query: string, sources: readonly KeywordSource[]) {
         for (const row of relevant[0]) {
             if (!relevant.every(entries => entries.has(row))) continue;
             const [point, text, kind, priority] = rows[row];
+            if (entity && (kind !== "entity" || (entity.endsWith(";") ? text !== entity : !text.startsWith(entity)))) continue;
             const label = normalizeKeyword(text);
             let rank = 8;
-            if (id === "kana" && exact.has(row)) rank = label === query ? 1 : 1.25;
+            if (entity) rank = label === query ? 0 : 4;
+            else if (kind === "entity") {
+                if (label !== query) continue;
+                rank = 6;
+            } else if (id === "kana" && exact.has(row)) rank = label === query ? 1 : 1.25;
             else if (kind === "emoji") rank = label === query ? 1 : label.startsWith(query + " ") ? 2 : exact.has(row) ? 3 : 7.5;
             else if (kind === "reading" && exact.has(row)) rank = 2 + priority * 0.25;
             else if (kind === "definition" && normalizeKeyword(text.split(/[;,]/, 1)[0]) === query) rank = 2 + priority * 0.25;
             else if (kind === "definition" && exact.has(row)) rank = 5.5 + priority * 0.25;
+            else if (kind === "chartAlias" && exact.has(row)) rank = label === query ? 1 : 5;
+            else if (kind === "romanization" && exact.has(row)) rank = label === query ? 3 : 3.25;
+            else if ((kind === "signCatalog" || kind.startsWith("oracc")) && exact.has(row)) rank = 2.75;
+            else if (kind === "signReading" && exact.has(row)) rank = 3;
+            else if (kind === "signDescription" || kind === "signFunction") rank = label.includes(query) ? 4.5 : 9;
             if (fallback) rank += 0.125;
-            if ((hits.get(point)?.rank ?? Infinity) > rank) hits.set(point, {point, rank, match: {kind, text}});
+            if ((hits.get(point)?.rank ?? Infinity) > rank) hits.set(point, {point, rank, match: {kind, text, origin: originOf(id, kind)}});
         }
     }
     return hits;

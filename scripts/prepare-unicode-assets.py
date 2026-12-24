@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import unicodedata
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
@@ -241,6 +242,17 @@ def build_han_sans(source):
         "Credit: The Plangothic Project and upstream contributors.\n"
         "Subset and renamed to ToolBench Han Sans. Converted to WOFF2.\n\n" + license_text,
         encoding="utf-8", newline="\n")
+
+
+def build_han_radicals(source):
+    font_bytes = source.read_bytes()
+    if hashlib.sha256(font_bytes).hexdigest() != HAN_REGIONAL_SHA256:
+        raise ValueError(f"Expected NotoSansCJKjp-Regular.otf from {HAN_REGIONAL_RELEASE}")
+    points = {ord(unicodedata.normalize("NFKC", chr(point))) for point in range(0x2f00, 0x2fd6)}
+    first, last = min(points), max(points)
+    write_font_subsets(UNICODE / "fonts/han-radicals", "ToolBench Han Radicals",
+                       [(font_bytes, [(first, last, "radicals")])], points=points,
+                       chunk_size=last - first + 1, exact_ranges=True)
 
 
 def build_tangut(source):
@@ -637,6 +649,7 @@ def build_emoji_thumbnails():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     builders = {"jigmo": build_jigmo, "jigmo-bmp": build_jigmo_bmp, "han-regional": build_han_regional, "han-sans": build_han_sans,
+                "han-radicals": build_han_radicals,
                 "tangut": build_tangut, "script-fonts": build_script_fonts, "outline-fonts": build_outline_fonts,
                 "tangut-glyphwiki": build_tangut_glyphwiki, "emoji": build_emoji}
     parser.add_argument("kind", choices=[*builders, "emoji-thumbnails"])

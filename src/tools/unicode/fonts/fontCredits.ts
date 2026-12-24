@@ -1,4 +1,4 @@
-import {hanRegionalFamily, hanSansFallbackFamily, hanSansJapaneseFamily, pixelFallbackFamily} from "./fontStacks";
+import {hanRadicalFamily, hanRegionalFamily, hanSansFallbackFamily, hanSansJapaneseFamily, pixelFallbackFamily} from "./fontStacks";
 import outlineFontCredits from "./outline/credits.json";
 
 export type FontCredit = {
@@ -19,7 +19,7 @@ export const fontCredits: readonly FontCredit[] = [
         credit: noto, license: ofl, notices: ["noto-symbols.txt"]},
     {name: "Noto Serif Hentaigana", families: ["Noto Serif Hentaigana"], credit: noto, license: ofl, notices: ["noto-hentaigana.txt"]},
     {name: "Noto Sans JP", families: ["Noto Sans JP"], credit: "Google and Adobe", license: ofl, notices: ["noto-sans-jp.txt"]},
-    {name: "Noto Sans CJK JP", families: [hanSansJapaneseFamily, hanRegionalFamily], credit: "Adobe and the Noto Project Authors",
+    {name: "Noto Sans CJK JP", families: [hanSansJapaneseFamily, hanRegionalFamily, hanRadicalFamily], credit: "Adobe and the Noto Project Authors",
         license: ofl, notices: ["noto-sans-cjk-han.txt", "noto-sans-cjk-regional.txt"]},
     {name: "Plangothic", families: [hanSansFallbackFamily], credit: "The Plangothic Project and upstream contributors",
         license: ofl, notices: ["plangothic.txt"]},

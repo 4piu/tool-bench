@@ -1,4 +1,4 @@
-import {keywordHits, normalizeKeyword, type KeywordSource, type UnicodeKeywordMatch} from "./unicodeKeywords";
+import {entityQuery, keywordHits, normalizeKeyword, type KeywordSource, type UnicodeKeywordMatch} from "./unicodeKeywords";
 import type {UnicodeDetails} from "./unicodeDetails";
 
 type Range = [first: number, last: number];
@@ -10,7 +10,9 @@ type SearchMatch = {range: SearchRange; rank: number; match?: UnicodeKeywordMatc
 export const unicodeCategories = ["S", "L", "emoji", "N", "P", "M", "Z", "C"] as const;
 export type UnicodeCategory = typeof unicodeCategories[number];
 export type UnicodeBrowseScope = UnicodeCategory | `script:${string}` | `type:${string}` | `block:${string}`
-    | `emoji-group:${number}` | `emoji-subgroup:${number}`;
+    | `emoji-group:${number}` | `emoji-subgroup:${number}` | HanShapeScope;
+export type HanShapeScope = `han:${number}:${number}`;
+export type HanShapes = [point: number, radicals: number[], strokes: number[]][];
 export type UnicodeScope = UnicodeBrowseScope | "all";
 export type UnicodeCatalog = {
     version: string;
@@ -22,8 +24,14 @@ export type UnicodeCatalog = {
     emojiSubgroups: [group: number, name: string][];
 };
 
+export const isHanShapeScope = (scope: UnicodeScope): scope is HanShapeScope => scope.startsWith("han:");
+export const hanShapeScope = (radical: number, strokes: number): UnicodeBrowseScope =>
+    radical || strokes ? `han:${radical}:${strokes}` : "script:Han";
+export const hanShapeValues = (scope: UnicodeBrowseScope) =>
+    isHanShapeScope(scope) ? scope.slice(4).split(":").map(Number) as [number, number] : [0, 0] as const;
+
 export function browseCategory(scope: UnicodeBrowseScope): UnicodeCategory {
-    if (scope.startsWith("script:")) return "L";
+    if (scope.startsWith("script:") || isHanShapeScope(scope)) return "L";
     if (scope.startsWith("type:")) return scope[5] as UnicodeCategory;
     if (scope.startsWith("block:")) return "S";
     if (scope.startsWith("emoji-")) return "emoji";
@@ -165,6 +173,8 @@ function intersectRanges<T extends [number, number, ...unknown[]]>(
 }
 
 export function createUnicodeSearch(data: UnicodeData) {
+    let hanShapes: HanShapes | undefined;
+    let shapeIndex: {scope: HanShapeScope; ranges: BrowseRange[]; count: number} | undefined;
     const aliases = new Map(data.aliases);
     const emojiVariation = new Set(data.emojiVariation);
     const scopes = new Map<UnicodeBrowseScope, BrowseRange[]>();
@@ -211,15 +221,12 @@ export function createUnicodeSearch(data: UnicodeData) {
         emojiSubgroups: data.emojiSubgroups
     };
 
-    function browseIndex(scope: UnicodeBrowseScope) {
-        return {ranges: scopes.get(scope) ?? [], count: counts[scope] ?? 0};
-    }
-
     const makeSearchIndex = (ranges: SearchRange[]) => ranges.map(range => {
         const [first, , name] = range;
         const normalizedName = normalize(name);
-        const alternateNames = [...(aliases.get(first) ?? []), ...(keywords[first] ?? [])].map(normalize);
-        return {range, normalizedName, alternateNames, searchable: [normalizedName, ...alternateNames].join(" ")};
+        const alternateNames = [...(aliases.get(first) ?? []), ...(keywords[first] ?? [])]
+            .map(text => ({text, key: normalize(text)}));
+        return {range, normalizedName, alternateNames, searchable: [normalizedName, ...alternateNames.map(alias => alias.key)].join(" ")};
     });
     const scopedSearchIndexes = new Map<UnicodeScope, ReturnType<typeof makeSearchIndex>>();
     let lastQuery = "";
@@ -227,6 +234,33 @@ export function createUnicodeSearch(data: UnicodeData) {
     let lastMatches: SearchMatch[] = [];
     let lastCount = 0;
     let lastSources = "";
+
+    function browseIndex(scope: UnicodeBrowseScope) {
+        if (!isHanShapeScope(scope)) return {ranges: scopes.get(scope) ?? [], count: counts[scope] ?? 0};
+        if (shapeIndex?.scope === scope) return shapeIndex;
+        if (shapeIndex) scopedSearchIndexes.delete(shapeIndex.scope);
+        const [radical, strokes] = hanShapeValues(scope);
+        const ranges: BrowseRange[] = [];
+        const hanRanges = scopes.get("script:Han") ?? [];
+        let count = 0;
+        for (const [point, candidates, totals] of hanShapes ?? []) {
+            if (radical && !candidates.includes(radical) || strokes && !totals.includes(strokes)) continue;
+            const range = findRange(hanRanges, point);
+            if (!range) continue;
+            const previous = ranges[ranges.length - 1];
+            if (previous?.[1] === point - 1 && previous[2] === range[2] && previous[3] === range[3]) previous[1] = point;
+            else ranges.push([point, point, range[2], range[3], count]);
+            count++;
+        }
+        return shapeIndex = {scope, ranges, count};
+    }
+
+    function setHanShapes(data: HanShapes) {
+        hanShapes = data;
+        if (shapeIndex) scopedSearchIndexes.delete(shapeIndex.scope);
+        shapeIndex = undefined;
+        lastQuery = "";
+    }
 
     function describe(codePoint: number, range: NamedRange | BrowseRange): UnicodeCharacter {
         const hex = codePointLabel(codePoint).slice(2);
@@ -247,11 +281,11 @@ export function createUnicodeSearch(data: UnicodeData) {
         };
     }
 
-    function matchKeyword(query: string, scope: UnicodeScope, sources: readonly KeywordSource[], sourceKey: string) {
+    function matchKeyword(query: string, scope: UnicodeScope, sources: readonly KeywordSource[], sourceKey: string, entity?: string) {
         const ranges: SearchRange[] = scope === "all" ? data.names : browseIndex(scope).ranges;
-        const supplemental = keywordHits(query, sources);
+        const supplemental = keywordHits(query, sources, entity);
         let index = scopedSearchIndexes.get(scope);
-        if (!index) {
+        if (!entity && !index) {
             index = makeSearchIndex(ranges);
             scopedSearchIndexes.set(scope, index);
         }
@@ -259,15 +293,19 @@ export function createUnicodeSearch(data: UnicodeData) {
         const ranked: SearchMatch[] = [];
         const canonical: SearchRange[] = [];
         let count = 0;
-        for (const {range, normalizedName, alternateNames, searchable} of index) {
+        for (const {range, normalizedName, alternateNames, searchable} of entity ? [] : index ?? []) {
             if (!words.every(word => searchable.includes(word))) continue;
+            const exactAlias = alternateNames.find(name => name.key === query);
+            const prefixAlias = alternateNames.find(name => name.key.startsWith(query + " "));
             const rank = normalizedName === query ? 0
-                : alternateNames.includes(query) ? 1
+                : exactAlias ? 1
                 : normalizedName.startsWith(query + " ") ? 4
-                : alternateNames.some(name => name.startsWith(query + " ")) ? 5
+                : prefixAlias ? 5
                 : searchable.includes(query) ? 7 : 8.5;
             const extra = range[0] === range[1] ? supplemental.get(range[0]) : undefined;
-            ranked.push(extra && extra.rank <= rank ? {range, rank: extra.rank, match: extra.match} : {range, rank});
+            const alias = rank === 1 ? exactAlias : rank === 5 ? prefixAlias : undefined;
+            ranked.push(extra && extra.rank <= rank ? {range, rank: extra.rank, match: extra.match}
+                : {range, rank, match: alias && {text: alias.text, origin: "unicode", kind: "alias"}});
             canonical.push(range);
             count += range[1] - range[0] + 1;
         }
@@ -298,9 +336,9 @@ export function createUnicodeSearch(data: UnicodeData) {
         }
         if (exact !== undefined) {
             const range = scope === "all" ? findRange(data.names, exact) : findRange(browseIndex(scope).ranges, exact);
-            // A single Latin letter can specify a reading when the user has scoped search to kana.
-            if (!range && (scope === "script:Hiragana" || scope === "script:Katakana") &&
-                /^\p{Script=Latin}$/u.test(raw.trim())) return undefined;
+            // An out-of-scope letter can be a reading in the chosen writing system.
+            if (!range && (scope.startsWith("script:") || isHanShapeScope(scope)) &&
+                /^\p{L}$/u.test(raw.trim())) return undefined;
             return {point: exact, range};
         }
     }
@@ -316,8 +354,9 @@ export function createUnicodeSearch(data: UnicodeData) {
         }
 
         if (!query) return {characters: [], count: 0};
-        const sourceKey = sources.map(source => `${source.id}:${source.fallback ? 1 : 0}`).join(",");
-        if (query !== lastQuery || scope !== lastScope || sourceKey !== lastSources) matchKeyword(query, scope, sources, sourceKey);
+        const entity = entityQuery(raw);
+        const sourceKey = [entity, ...sources.map(source => `${source.id}:${source.fallback ? 1 : 0}`)].join(",");
+        if (query !== lastQuery || scope !== lastScope || sourceKey !== lastSources) matchKeyword(query, scope, sources, sourceKey, entity);
 
         const characters: UnicodeCharacter[] = [];
         for (const {range, match} of lastMatches) {
@@ -367,7 +406,7 @@ export function createUnicodeSearch(data: UnicodeData) {
         if (preferredScope !== "all") {
             if (findRange(browseIndex(preferredScope).ranges, codePoint)) scope = preferredScope;
             else if (browseCategory(preferredScope) === "emoji" && character.emoji) scope = "emoji";
-            else if (preferredScope.startsWith("script:") && character.script) scope = `script:${character.script}`;
+            else if ((preferredScope.startsWith("script:") || isHanShapeScope(preferredScope)) && character.script) scope = `script:${character.script}`;
         }
         const browseRange = findRange(browseIndex(scope).ranges, codePoint)!;
         return {character, scope, index: browseRange[4] + codePoint - browseRange[0]};
@@ -379,5 +418,5 @@ export function createUnicodeSearch(data: UnicodeData) {
     };
     const aliasDetails = (point: number): UnicodeDetails => ({aliases: aliases.get(point), keywords: keywords[point]});
 
-    return {search, browse, locate, catalog, isKeywordSearch, aliasDetails};
+    return {search, browse, locate, catalog, isKeywordSearch, aliasDetails, setHanShapes};
 }

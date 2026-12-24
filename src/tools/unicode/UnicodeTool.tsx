@@ -23,7 +23,8 @@ import {findHanRegionalRange, hanRegions, type HanRegion} from "./hanRegional";
 import {hasUnicodeDetails} from "./unicodeDetails";
 import {UnicodeName, useUnicodeNames} from "./UnicodeName";
 import {
-    browseCategory, characterText, codePointLabel, unicodeCategories, type UnicodeBrowseScope, type UnicodeCatalog, type UnicodeCategory, type UnicodeCharacter,
+    browseCategory, characterText, codePointLabel, isHanShapeScope, unicodeCategories,
+    type UnicodeBrowseScope, type UnicodeCatalog, type UnicodeCategory, type UnicodeCharacter,
     type UnicodeResponse, type UnicodeScope, type UnicodeSearchResult
 } from "./unicodeSearch";
 
@@ -134,6 +135,7 @@ const UnicodeTool = () => {
     const [reply, setReply] = React.useState<SearchReply>();
     const [browseScope, setBrowseScope] = React.useState<UnicodeBrowseScope>("S");
     const [catalog, setCatalog] = React.useState<UnicodeCatalog>();
+    const [shapeTotal, setShapeTotal] = React.useState<{scope: UnicodeBrowseScope; count?: number}>();
     const names = useUnicodeNames(catalog?.scriptCodes);
     const [selection, setSelection] = React.useState<Selection | undefined>({character: suggestions[0]});
     const [reveal, setReveal] = React.useState<{scope: UnicodeBrowseScope; index: number}>();
@@ -151,6 +153,8 @@ const UnicodeTool = () => {
     const hasDetails = selected && hasUnicodeDetails(selected);
     const selectedHanRegion = hanRegions.includes(hanRegion) ? hanRegion : "ja";
     const category = browseCategory(browseScope);
+    const shapeCount = shapeTotal?.scope === browseScope ? shapeTotal : undefined;
+    const browseTotal = isHanShapeScope(browseScope) ? shapeCount?.count ?? 0 : catalog?.counts[browseScope] ?? 0;
     const scope: UnicodeScope = searchCurrent ? browseScope : "all";
     const layout = useDropdownLayout(open, anchorRef);
     const {limit} = layout;
@@ -209,6 +213,13 @@ const UnicodeTool = () => {
     }), [send]);
 
     React.useEffect(() => {
+        if (!isHanShapeScope(browseScope)) return;
+        return send({kind: "browse", scope: browseScope, offset: 0, limit: 0}, response => {
+            setShapeTotal({scope: browseScope, count: response.kind === "browse" ? response.result.count : undefined});
+        });
+    }, [browseScope, send]);
+
+    React.useEffect(() => {
         if (!jump) return;
         return send({kind: "locate", codePoint: jump.codePoint, preferredScope: jump.preferredScope}, response => {
             if (response.kind !== "locate" || !response.location) return;
@@ -229,8 +240,9 @@ const UnicodeTool = () => {
             cancel = send({kind: "search", query, scope, locale, offset: requestedOffset, limit}, response => {
                 if (version !== searchVersion.current) return;
                 const result = response.kind === "search" ? response.result : undefined;
-                setReply({query, scope, locale, offset: requestedOffset, limit, result, pending: response.kind === "search" && response.pending});
-                setActive(0);
+                const pending = response.kind === "search" && response.pending;
+                setReply(previous => pending && previous?.result ? previous : {query, scope, locale, offset: requestedOffset, limit, result, pending});
+                if (!pending) setActive(0);
             });
         };
         let timer: number | undefined;
@@ -267,6 +279,7 @@ const UnicodeTool = () => {
         setJump(undefined);
         setSelection(undefined);
         setBrowseScope(next);
+        setShapeTotal(undefined);
         setReveal({scope: next, index: 0});
         setFeedback(undefined);
         if (searchCurrent) {
@@ -532,8 +545,9 @@ const UnicodeTool = () => {
                                                     <Typography variant="body2" dir="auto" noWrap title={character.match?.text || character.name}>
                                                         {character.match?.text || character.name}
                                                     </Typography>
-                                                    {character.match && <Typography variant="caption" component="div" color="textSecondary" dir="ltr" noWrap>
-                                                        {character.name}
+                                                    {character.match && <Typography variant="caption" component="div" color="textSecondary" dir="auto" noWrap
+                                                        title={`${t(`unicode.searchSources.${character.match.origin}`)} · ${character.name}`}>
+                                                        {t(`unicode.searchSources.${character.match.origin}`)} · <bdi>{character.name}</bdi>
                                                     </Typography>}
                                                 </Box>
                                                 <Typography component="code" variant="caption" color="textSecondary" dir="ltr">
@@ -594,10 +608,11 @@ const UnicodeTool = () => {
                              }
                          }}>
                         <Box sx={{minWidth: 0}}>
-                            {workerFailed ? <Typography role="alert" color="error">{t("unicode.searchFailed")}</Typography> : (
+                            {workerFailed || (shapeCount && shapeCount.count === undefined)
+                                ? <Typography role="alert" color="error">{t("unicode.searchFailed")}</Typography> : (
                                 <UnicodeDictionaryGrid
                                     scope={browseScope}
-                                    total={catalog?.counts[browseScope] ?? 0}
+                                    total={browseTotal}
                                     selectedIndex={selection?.index}
                                     selectFirst={!selection}
                                     reveal={reveal}
@@ -630,7 +645,10 @@ const UnicodeTool = () => {
                                         columnGap: 1, rowGap: 0.5, mt: 0.5}}>
                                         {copyCodeControl(selected)}
                                         {hasDetails && <UnicodeCharacterDetails key={`details-${selected.codePoint}`} codePoint={selected.codePoint}
-                                                                                locale={locale} send={send}/>}
+                                            locale={locale} send={send} onRelated={codePoint => {
+                                                setFeedback(undefined);
+                                                setJump({codePoint, preferredScope: browseScope, focus: true});
+                                            }}/>}
                                     </Box>
                                 </Box>
                                 <Box component="dl" sx={{

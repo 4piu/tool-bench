@@ -9,7 +9,7 @@ import data from "../src/tools/unicode/data/unicode.json";
 import hanRegionalData from "../src/tools/unicode/fonts/han-regional/coverage.json";
 import {fontCredits} from "../src/tools/unicode/fonts/fontCredits";
 import {
-    hanRegionalFamily, hanSansFallbackFamily, hanSansJapaneseFamily, pixelFallbackFamily, textFontFamilies
+    hanRadicalFamily, hanRegionalFamily, hanSansFallbackFamily, hanSansJapaneseFamily, pixelFallbackFamily, textFontFamilies
 } from "../src/tools/unicode/fonts/fontStacks";
 import {emojiPackName, type PreviewCoverage} from "../src/tools/unicode/previewCoverage";
 import {codePointLabel, findRange, type UnicodeData} from "../src/tools/unicode/unicodeSearch";
@@ -285,7 +285,12 @@ readStylesheet(stylesheet);
 const coverage: PreviewCoverage = {faceFamilies, text: buildTextCoverage(), emoji: buildEmojiCoverage(), fittedWidths, fittedTiles};
 assertCoverage(coverage);
 assertRegionalVariants();
-assert.deepEqual(fontCredits.flatMap(item => item.families).sort(), [...textFontFamilies, hanRegionalFamily].sort(),
+const radicalFont = create(readFileSync(new URL("../src/tools/unicode/fonts/han-radicals/radicals-4e00.woff2", import.meta.url)));
+for (let point = 0x2f00; point < 0x2fd6; point++) {
+    const radical = String.fromCodePoint(point).normalize("NFKC").codePointAt(0)!;
+    assert(radicalFont.hasGlyphForCodePoint(radical), `Missing Kangxi radical ${codePointLabel(point)}`);
+}
+assert.deepEqual(fontCredits.flatMap(item => item.families).sort(), [...textFontFamilies, hanRegionalFamily, hanRadicalFamily].sort(),
     "Every bundled font must have a credit");
 for (const item of fontCredits) {
     for (const notice of item.notices) {

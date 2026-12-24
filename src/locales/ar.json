@@ -33,7 +33,11 @@
     "detailsUnavailable": "التفاصيل غير متاحة",
     "detailsEmpty": "لا توجد تفاصيل إضافية",
     "retryDetails": "إعادة المحاولة",
-    "detailFields": {"definition": "التعريف (بالإنجليزية)", "mandarin": "الماندرين", "cantonese": "الكانتونية", "japanese": "اليابانية (كانا)", "japaneseOn": "قراءات أون بالحروف اللاتينية", "japaneseKun": "قراءات كون بالحروف اللاتينية", "kana": "النطق بالحروف اللاتينية", "emojiName": "اسم الرمز التعبيري", "emojiKeywords": "الكلمات المفتاحية للرمز التعبيري", "aliases": "الأسماء البديلة في يونيكود", "keywords": "الكلمات المفتاحية للبحث"},
+    "sources": "المصادر",
+    "allRadicals": "جميع الجذور",
+    "anyStrokeCount": "أي عدد من الخطوط",
+    "searchSources": {"cldrEmoji": "تسميات الإيموجي من CLDR", "kana": "قراءة الكانا", "unihan": "Unihan", "namesList": "جدول يونيكود", "entities": "HTML / MathML", "unikemet": "Unikemet", "oracc": "قائمة علامات Oracc", "transliteration": "النقل الحرفي من ICU وCLDR", "unicode": "اسم يونيكود أو كلمة مفتاحية"},
+    "detailFields": {"definition": "التعريف (بالإنجليزية)", "mandarin": "الماندرين", "cantonese": "الكانتونية", "japanese": "اليابانية (كانا)", "japaneseOn": "قراءات أون بالحروف اللاتينية", "japaneseKun": "قراءات كون بالحروف اللاتينية", "kana": "النطق بالحروف اللاتينية", "emojiName": "اسم الرمز التعبيري", "emojiKeywords": "الكلمات المفتاحية للرمز التعبيري", "aliases": "الأسماء البديلة في يونيكود", "keywords": "الكلمات المفتاحية للبحث", "korean": "القراءة الكورية (هانغول)", "koreanLatin": "القراءة الكورية (نقل لاتيني من ICU)", "koreanYale": "القراءة الكورية (ييل)", "vietnamese": "القراءة الفيتنامية", "hanRadical": "جذر كانغشي", "totalStrokes": "إجمالي عدد الخطوط", "romanization": "النقل الحرفي", "transliterationSystem": "نظام النقل الحرفي", "chartAliases": "الأسماء البديلة في جداول يونيكود", "entities": "كيانات HTML وMathML", "signDescription": "وصف العلامة", "signFunction": "وظيفة العلامة", "signReading": "قراءات العلامة", "signCatalog": "معرّفات الفهارس", "oraccName": "أسماء العلامة", "related": "محارف ذات صلة", "oraccReading": "قراءات العلامة", "oraccCatalog": "معرّفات الفهارس"},
     "scriptNames": {
       "Samaritan": "السامرية",
       "Lisu": "ليسو",

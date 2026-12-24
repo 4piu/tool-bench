@@ -33,7 +33,11 @@
     "detailsUnavailable": "无法加载详情",
     "detailsEmpty": "暂无更多信息",
     "retryDetails": "重试",
-    "detailFields": {"definition": "释义（英文）", "mandarin": "普通话", "cantonese": "粤语", "japanese": "日语（假名）", "japaneseOn": "音读（罗马字）", "japaneseKun": "训读（罗马字）", "kana": "罗马字", "emojiName": "表情符号名称", "emojiKeywords": "表情符号关键词", "aliases": "Unicode 别名", "keywords": "搜索关键词"},
+    "sources": "资料来源",
+    "allRadicals": "所有部首",
+    "anyStrokeCount": "不限笔画数",
+    "searchSources": {"cldrEmoji": "CLDR 表情注释", "kana": "假名读音", "unihan": "Unihan", "namesList": "Unicode 字符表", "entities": "HTML / MathML", "unikemet": "Unikemet", "oracc": "Oracc 楔形文字表", "transliteration": "ICU / CLDR 音译", "unicode": "Unicode 名称或关键词"},
+    "detailFields": {"definition": "释义（英文）", "mandarin": "普通话", "cantonese": "粤语", "japanese": "日语（假名）", "japaneseOn": "音读（罗马字）", "japaneseKun": "训读（罗马字）", "kana": "罗马字", "emojiName": "表情符号名称", "emojiKeywords": "表情符号关键词", "aliases": "Unicode 别名", "keywords": "搜索关键词", "korean": "朝鲜语读音（谚文）", "koreanLatin": "朝鲜语读音（ICU 罗马字）", "koreanYale": "朝鲜语读音（耶鲁式）", "vietnamese": "越南语读音", "hanRadical": "康熙部首", "totalStrokes": "总笔画数", "romanization": "音译", "transliterationSystem": "音译体系", "chartAliases": "Unicode 字符表别名", "entities": "HTML 和 MathML 实体", "signDescription": "符号描述", "signFunction": "符号功能", "signReading": "符号读音", "signCatalog": "目录编号", "oraccName": "符号名称", "related": "相关字符", "oraccReading": "符号读音", "oraccCatalog": "目录编号"},
     "scriptNames": {
       "Samaritan": "撒马利亚文",
       "Lisu": "傈僳文",

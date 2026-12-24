@@ -44,7 +44,11 @@ After changing the Noto Emoji artwork packs, run `python scripts/prepare-unicode
 
 ## Unicode keyword search
 
-Run `bun run update:unicode-keywords` after changing the Unicode data or the pinned CLDR release. The Python script uses CLDR annotations for emoji, romanized kana, and Unihan readings and definitions. The worker loads the search indexes on demand and retrieves character details when the Details dialog opens. Run `bun run test:unicode-keywords` to check localized matches, metadata, exact lookup, filter scope, and pagination.
+Run `bun run update:unicode-keywords` after changing the Unicode data or a pinned search source. The Python generator reads Unicode NamesList, Unikemet and Unihan, CLDR emoji annotations, W3C HTML/MathML entity names, and the Oracc Sign List. It also generates script transliterations using ICU’s CLDR-backed transforms. The committed data was generated with ICU 72.1. The generator uses Windows ICU or a system installation of ICU on macOS and Linux.
+
+The dictionary indexes single-code-point entity names and sign entries. The worker fetches the relevant keyword packs on demand, reads the Han shape data when a radical or stroke count is selected, and fetches sources and related characters when Details opens. Run `bun run test:unicode-keywords` for ranking, localized queries, exact lookup, details, combined Han filters, and pagination.
+
+To rebuild the font used in the Kangxi radical menu, run `python scripts/prepare-unicode-assets.py han-radicals NotoSansCJKjp-Regular.otf` with Noto CJK Sans2.004.
 
 ## Adding Tools
 

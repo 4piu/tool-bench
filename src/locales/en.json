@@ -33,7 +33,11 @@
     "detailsUnavailable": "Details unavailable",
     "detailsEmpty": "No additional details",
     "retryDetails": "Retry",
-    "detailFields": {"definition": "Definition", "mandarin": "Mandarin", "cantonese": "Cantonese", "japanese": "Japanese (kana)", "japaneseOn": "On readings (rōmaji)", "japaneseKun": "Kun readings (rōmaji)", "kana": "Rōmaji", "emojiName": "Emoji name", "emojiKeywords": "Emoji keywords", "aliases": "Unicode aliases", "keywords": "Search keywords"},
+    "sources": "Sources",
+    "allRadicals": "All radicals",
+    "anyStrokeCount": "Any stroke count",
+    "searchSources": {"cldrEmoji": "CLDR emoji", "kana": "Kana reading", "unihan": "Unihan", "namesList": "Unicode chart", "entities": "HTML / MathML", "unikemet": "Unikemet", "oracc": "Oracc Sign List", "transliteration": "ICU / CLDR transliteration", "unicode": "Unicode name or keyword"},
+    "detailFields": {"definition": "Definition", "mandarin": "Mandarin", "cantonese": "Cantonese", "japanese": "Japanese (kana)", "japaneseOn": "On readings (rōmaji)", "japaneseKun": "Kun readings (rōmaji)", "kana": "Rōmaji", "emojiName": "Emoji name", "emojiKeywords": "Emoji keywords", "aliases": "Unicode aliases", "keywords": "Search keywords", "korean": "Korean (Hangul)", "koreanLatin": "Korean (ICU romanization)", "koreanYale": "Korean (Yale)", "vietnamese": "Vietnamese", "hanRadical": "Kangxi radical", "totalStrokes": "Total strokes", "romanization": "Transliteration", "transliterationSystem": "Transliteration system", "chartAliases": "Chart aliases", "entities": "HTML and MathML entities", "signDescription": "Sign description", "signFunction": "Sign function", "signReading": "Sign readings", "signCatalog": "Catalog identifiers", "oraccName": "Sign names", "related": "Related characters", "oraccReading": "Sign readings", "oraccCatalog": "Catalog identifiers"},
     "scriptNames": {
       "Seal": "Seal script"
     },

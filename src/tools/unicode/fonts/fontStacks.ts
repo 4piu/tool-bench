@@ -2,6 +2,7 @@ import outlineFontCredits from "./outline/credits.json";
 
 export const pixelFallbackFamily = "ToolBench Unicode Fallback";
 export const hanRegionalFamily = "ToolBench Han Regional";
+export const hanRadicalFamily = "ToolBench Han Radicals";
 export const hanSansJapaneseFamily = "ToolBench Han Sans JP";
 export const hanSansFallbackFamily = "ToolBench Han Sans";
 

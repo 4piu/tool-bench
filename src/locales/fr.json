@@ -33,7 +33,11 @@
     "detailsUnavailable": "Détails indisponibles",
     "detailsEmpty": "Aucun détail supplémentaire",
     "retryDetails": "Réessayer",
-    "detailFields": {"definition": "Définition (en anglais)", "mandarin": "Mandarin", "cantonese": "Cantonais", "japanese": "Japonais (kana)", "japaneseOn": "Lectures on (rōmaji)", "japaneseKun": "Lectures kun (rōmaji)", "kana": "Rōmaji", "emojiName": "Nom de l’emoji", "emojiKeywords": "Mots-clés de l’emoji", "aliases": "Alias Unicode", "keywords": "Mots-clés de recherche"},
+    "sources": "Sources",
+    "allRadicals": "Tous les radicaux",
+    "anyStrokeCount": "Tout nombre de traits",
+    "searchSources": {"cldrEmoji": "Émoji CLDR", "kana": "Lecture kana", "unihan": "Unihan", "namesList": "Tableau Unicode", "entities": "HTML / MathML", "unikemet": "Unikemet", "oracc": "Liste des signes Oracc", "transliteration": "Translittération ICU / CLDR", "unicode": "Nom ou mot-clé Unicode"},
+    "detailFields": {"definition": "Définition (en anglais)", "mandarin": "Mandarin", "cantonese": "Cantonais", "japanese": "Japonais (kana)", "japaneseOn": "Lectures on (rōmaji)", "japaneseKun": "Lectures kun (rōmaji)", "kana": "Rōmaji", "emojiName": "Nom de l’emoji", "emojiKeywords": "Mots-clés de l’emoji", "aliases": "Alias Unicode", "keywords": "Mots-clés de recherche", "korean": "Coréen (hangeul)", "koreanLatin": "Coréen (romanisation ICU)", "koreanYale": "Coréen (Yale)", "vietnamese": "Vietnamien", "hanRadical": "Radical Kangxi", "totalStrokes": "Nombre total de traits", "romanization": "Translittération", "transliterationSystem": "Système de translittération", "chartAliases": "Alias des tableaux Unicode", "entities": "Entités HTML et MathML", "signDescription": "Description du signe", "signFunction": "Fonction du signe", "signReading": "Lectures du signe", "signCatalog": "Identifiants de catalogue", "oraccName": "Noms du signe", "related": "Caractères associés", "oraccReading": "Lectures du signe", "oraccCatalog": "Identifiants de catalogue"},
     "scriptNames": {
       "Samaritan": "Samaritain",
       "Lisu": "Écriture lissou",

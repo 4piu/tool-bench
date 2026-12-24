@@ -33,7 +33,11 @@
     "detailsUnavailable": "Detalles no disponibles",
     "detailsEmpty": "No hay más detalles",
     "retryDetails": "Reintentar",
-    "detailFields": {"definition": "Definición (en inglés)", "mandarin": "Mandarín", "cantonese": "Cantonés", "japanese": "Japonés (kana)", "japaneseOn": "Lecturas on (rōmaji)", "japaneseKun": "Lecturas kun (rōmaji)", "kana": "Rōmaji", "emojiName": "Nombre del emoji", "emojiKeywords": "Palabras clave del emoji", "aliases": "Alias de Unicode", "keywords": "Palabras clave de búsqueda"},
+    "sources": "Fuentes",
+    "allRadicals": "Todos los radicales",
+    "anyStrokeCount": "Cualquier número de trazos",
+    "searchSources": {"cldrEmoji": "Emoji de CLDR", "kana": "Lectura de kana", "unihan": "Unihan", "namesList": "Tabla Unicode", "entities": "HTML / MathML", "unikemet": "Unikemet", "oracc": "Lista de signos Oracc", "transliteration": "Transliteración ICU / CLDR", "unicode": "Nombre o palabra clave Unicode"},
+    "detailFields": {"definition": "Definición (en inglés)", "mandarin": "Mandarín", "cantonese": "Cantonés", "japanese": "Japonés (kana)", "japaneseOn": "Lecturas on (rōmaji)", "japaneseKun": "Lecturas kun (rōmaji)", "kana": "Rōmaji", "emojiName": "Nombre del emoji", "emojiKeywords": "Palabras clave del emoji", "aliases": "Alias de Unicode", "keywords": "Palabras clave de búsqueda", "korean": "Coreano (hangul)", "koreanLatin": "Coreano (romanización ICU)", "koreanYale": "Coreano (Yale)", "vietnamese": "Vietnamita", "hanRadical": "Radical Kangxi", "totalStrokes": "Total de trazos", "romanization": "Transliteración", "transliterationSystem": "Sistema de transliteración", "chartAliases": "Alias de las tablas Unicode", "entities": "Entidades HTML y MathML", "signDescription": "Descripción del signo", "signFunction": "Función del signo", "signReading": "Lecturas del signo", "signCatalog": "Identificadores de catálogo", "oraccName": "Nombres del signo", "related": "Caracteres relacionados", "oraccReading": "Lecturas del signo", "oraccCatalog": "Identificadores de catálogo"},
     "scriptNames": {
       "Samaritan": "Samaritano",
       "Lisu": "Lisu",

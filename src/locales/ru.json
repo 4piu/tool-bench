@@ -33,7 +33,11 @@
     "detailsUnavailable": "Сведения недоступны",
     "detailsEmpty": "Дополнительных сведений нет",
     "retryDetails": "Повторить",
-    "detailFields": {"definition": "Определение (на английском)", "mandarin": "Путунхуа", "cantonese": "Кантонский", "japanese": "Японский (кана)", "japaneseOn": "Онные чтения (ромадзи)", "japaneseKun": "Кунные чтения (ромадзи)", "kana": "Ромадзи", "emojiName": "Название эмодзи", "emojiKeywords": "Ключевые слова эмодзи", "aliases": "Альтернативные названия Юникода", "keywords": "Поисковые слова"},
+    "sources": "Источники",
+    "allRadicals": "Все ключи",
+    "anyStrokeCount": "Любое число черт",
+    "searchSources": {"cldrEmoji": "Эмодзи CLDR", "kana": "Чтение каны", "unihan": "Unihan", "namesList": "Таблица Юникода", "entities": "HTML / MathML", "unikemet": "Unikemet", "oracc": "Список знаков Oracc", "transliteration": "Транслитерация ICU / CLDR", "unicode": "Имя или ключевое слово Юникода"},
+    "detailFields": {"definition": "Определение (на английском)", "mandarin": "Путунхуа", "cantonese": "Кантонский", "japanese": "Японский (кана)", "japaneseOn": "Онные чтения (ромадзи)", "japaneseKun": "Кунные чтения (ромадзи)", "kana": "Ромадзи", "emojiName": "Название эмодзи", "emojiKeywords": "Ключевые слова эмодзи", "aliases": "Альтернативные названия Юникода", "keywords": "Поисковые слова", "korean": "Корейское чтение (хангыль)", "koreanLatin": "Корейское чтение (романизация ICU)", "koreanYale": "Корейское чтение (Йель)", "vietnamese": "Вьетнамское чтение", "hanRadical": "Ключ Канси", "totalStrokes": "Всего черт", "romanization": "Транслитерация", "transliterationSystem": "Система транслитерации", "chartAliases": "Другие названия из таблиц Юникода", "entities": "Сущности HTML и MathML", "signDescription": "Описание знака", "signFunction": "Функция знака", "signReading": "Чтения знака", "signCatalog": "Номера по каталогам", "oraccName": "Названия знака", "related": "Связанные символы", "oraccReading": "Чтения знака", "oraccCatalog": "Номера по каталогам"},
     "scriptNames": {
       "Samaritan": "Самаритянское письмо",
       "Lisu": "Письмо лису",

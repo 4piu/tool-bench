@@ -1,0 +1,6 @@
+Unicode 18.0.0 NamesList, Unikemet, and Unihan. See unicode.txt.
+ICU script-to-Latin transforms based on CLDR. See cldr-keywords.txt.
+Oracc Sign List, CC0 1.0, https://github.com/oracc/osl/blob/9b5f358c29636a3c23c505e19a2f58dd2e9687ef/00lib/osl.asl
+HTML-MathML entities, Copyright 1998–2016 W3C. Source:
+https://github.com/w3c/xml-entities/blob/2e5be48097319a2210cdfd19ea2da55586483f80/docs/2007/htmlmathml-f.ent
+Permission under the WHATWG HTML license: You are granted a license to use, reproduce and create derivative works of this document.

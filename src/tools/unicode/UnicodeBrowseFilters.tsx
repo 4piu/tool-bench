@@ -1,14 +1,19 @@
 import React from "react";
-import {ListSubheader, MenuItem, Stack, TextField} from "@mui/material";
+import {Box, ListSubheader, MenuItem, Stack, TextField} from "@mui/material";
 import {useTranslation} from "react-i18next";
+import hanBrowseOptions from "./data/han-browse-options.json";
+import {hanRadicalFamily} from "./fonts/fontStacks";
 import {UnicodeName, useUnicodeNames} from "./UnicodeName";
-import {browseCategory, type UnicodeBrowseScope, type UnicodeCatalog} from "./unicodeSearch";
+import {browseCategory, hanShapeScope, hanShapeValues, isHanShapeScope, type UnicodeBrowseScope, type UnicodeCatalog} from "./unicodeSearch";
+import "./fonts/han-radicals/index.css";
 
 const commonScripts = ["Latin", "Greek", "Cyrillic", "Arabic", "Hebrew", "Devanagari", "Han", "Hangul", "Hiragana", "Katakana"];
 
 const menuProps = {slotProps: {paper: {sx: {maxHeight: 360}}}};
 const selectProps = {select: {MenuProps: menuProps}, inputLabel: {shrink: true}};
 const filterWidth = {width: {xs: "100%", sm: "16rem"}};
+const hanOptions = hanBrowseOptions as Record<string, number[]>;
+const radicals = Object.keys(hanOptions).map(Number).filter(Boolean);
 
 export const UnicodeBrowseFilters = ({scope, catalog, onChange}: {
     scope: UnicodeBrowseScope;
@@ -20,6 +25,8 @@ export const UnicodeBrowseFilters = ({scope, catalog, onChange}: {
     const id = React.useId();
     const category = browseCategory(scope);
     if (category === "L") {
+        const [radical, strokes] = hanShapeValues(scope);
+        const isHan = scope === "script:Han" || isHanShapeScope(scope);
         const scripts = catalog.scripts.map(script => ({script, name: names.script(script)}));
         const ordered = [
             ...commonScripts.flatMap(script => scripts.filter(option => option.script === script)),
@@ -27,16 +34,37 @@ export const UnicodeBrowseFilters = ({scope, catalog, onChange}: {
                 .sort((left, right) => left.name.primary.localeCompare(right.name.primary, names.locale))
         ];
         return (
-            <TextField
-                id={id} select size="small" label={t("unicode.writingSystem")} value={scope}
-                onChange={event => onChange(event.target.value as UnicodeBrowseScope)} slotProps={selectProps}
-                sx={{...filterWidth, mb: 1.5}}
-            >
-                <MenuItem value="L">{t("unicode.allWritingSystems")}</MenuItem>
-                {ordered.map(({script, name}) => (
-                    <MenuItem key={script} value={`script:${script}`}><UnicodeName name={name}/></MenuItem>
-                ))}
-            </TextField>
+            <Stack direction={{xs: "column", sm: "row"}} useFlexGap sx={{gap: 1, mb: 1.5, flexWrap: "wrap"}}>
+                <TextField
+                    id={id} select size="small" label={t("unicode.writingSystem")} value={isHan ? "script:Han" : scope}
+                    onChange={event => onChange(event.target.value as UnicodeBrowseScope)} slotProps={selectProps} sx={filterWidth}
+                >
+                    <MenuItem value="L">{t("unicode.allWritingSystems")}</MenuItem>
+                    {ordered.map(({script, name}) => (
+                        <MenuItem key={script} value={`script:${script}`}><UnicodeName name={name}/></MenuItem>
+                    ))}
+                </TextField>
+                {isHan && <>
+                    <TextField id={`${id}-radical`} select size="small" label={t("unicode.detailFields.hanRadical")}
+                               value={radical} slotProps={selectProps} sx={filterWidth} onChange={event => {
+                        const next = Number(event.target.value);
+                        onChange(hanShapeScope(next, hanOptions[next].includes(strokes) ? strokes : 0));
+                    }}>
+                        <MenuItem value={0}>{t("unicode.allRadicals")}</MenuItem>
+                        {radicals.map(number => <MenuItem value={number} key={number}>
+                            <bdi><Box component="span" sx={{fontFamily: JSON.stringify(hanRadicalFamily), fontSynthesis: "none"}}>
+                                {String.fromCodePoint(0x2f00 + number - 1).normalize("NFKC")}
+                            </Box> · {number}</bdi>
+                        </MenuItem>)}
+                    </TextField>
+                    <TextField id={`${id}-strokes`} select size="small" label={t("unicode.detailFields.totalStrokes")}
+                               value={strokes} onChange={event => onChange(hanShapeScope(radical, Number(event.target.value)))}
+                               slotProps={selectProps} sx={filterWidth}>
+                        <MenuItem value={0}>{t("unicode.anyStrokeCount")}</MenuItem>
+                        {hanOptions[radical].map(number => <MenuItem value={number} key={number}>{number}</MenuItem>)}
+                    </TextField>
+                </>}
+            </Stack>
         );
     }
 
