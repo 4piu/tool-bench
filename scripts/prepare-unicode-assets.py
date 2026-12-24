@@ -18,6 +18,11 @@ JIGMO_SHA256 = "5744c7386d129475d87607ca66d043c8793c65448adeaedc921b6931890e5d0b
 HAN_REGIONAL_RELEASE = "Sans2.004"
 HAN_REGIONAL_SHA256 = "68a3fc98800b2a27b371f2fb79991daf3633bd89309d4ffaa6946fd587f375b5"
 HAN_REGIONS = ("zh-Hans", "zh-Hant-TW", "zh-Hant-HK", "ja", "ko")
+PLANGOTHIC_RELEASE = "V2.9.5795"
+PLANGOTHIC_FILES = {
+    "PlangothicP1-Regular.ttf": "550b5d0775b15405946b18f4843df439a51e69508d7e6778d94c1f7a53dc5ad6",
+    "PlangothicP2-Regular.ttf": "681933370adfe0fc7253f77735275a82fea09fe4f8adba907bdeb46c110daf8f",
+}
 TANGUT_REVISION = "be9ae8fb34cd762b94c8f5f9aa74f8058a42b632"
 TANGUT_LICENSE_REVISION = "8a255e6b2c15a18949e9f44eacd640d6baaa0d85"
 TANGUT_SHA256 = "33356a3db2843de97ecd1bca68a195199b1cf8a758400de8db97fdbcdd815e1b"
@@ -32,7 +37,7 @@ def unicode_data():
 
 
 def write_font_subsets(out, family, sources, *, keep_layout=False, chunk_size=FONT_CHUNK, reserved_name=None,
-                       points=None, layout_features=None):
+                       points=None, layout_features=None, exact_ranges=False):
     from fontTools import subset
     from fontTools.ttLib import TTFont
 
@@ -44,6 +49,8 @@ def write_font_subsets(out, family, sources, *, keep_layout=False, chunk_size=FO
         options.layout_features = layout_features
     elif not keep_layout:
         options.layout_features = []
+    reserved_names = (reserved_name,) if isinstance(reserved_name, str) else reserved_name
+    claimed = set()
     for font_bytes, blocks in sources:
         with TTFont(io.BytesIO(font_bytes), lazy=True) as source:
             cmap = {point for point, glyph in source.getBestCmap().items() if glyph != ".notdef"}
@@ -53,6 +60,8 @@ def write_font_subsets(out, family, sources, *, keep_layout=False, chunk_size=FO
             for first in range(block_first, block_last + 1, chunk_size):
                 last = min(first + chunk_size - 1, block_last)
                 code_points = cmap.intersection(range(first, last + 1))
+                if exact_ranges:
+                    code_points.difference_update(claimed)
                 if not code_points:
                     continue
                 with TTFont(io.BytesIO(font_bytes), recalcTimestamp=False, lazy=True) as font:
@@ -60,23 +69,36 @@ def write_font_subsets(out, family, sources, *, keep_layout=False, chunk_size=FO
                     subsetter = subset.Subsetter(options=options)
                     subsetter.populate(unicodes=code_points)
                     subsetter.subset(font)
-                    if reserved_name:
+                    if reserved_names:
                         for record in font["name"].names:
                             if record.nameID in {1, 3, 4, 6, 16, 21}:
                                 replacement = family.replace(" ", "") if record.nameID in {3, 6} else family
-                                record.string = record.toUnicode().replace(reserved_name, replacement)
+                                name = record.toUnicode()
+                                for reserved in reserved_names:
+                                    name = name.replace(reserved, replacement)
+                                record.string = name
                     font.flavor = "woff2"
                     filename = f"{prefix}-{first:x}.woff2"
                     path = out / filename
                     font.save(path)
                 generated.add(path)
+                css_ranges = f"U+{min(code_points):X}-{max(code_points):X}"
+                if exact_ranges:
+                    claimed.update(code_points)
+                    runs = []
+                    for point in sorted(code_points):
+                        if runs and point == runs[-1][1] + 1:
+                            runs[-1][1] = point
+                        else:
+                            runs.append([point, point])
+                    css_ranges = ", ".join(f"U+{a:X}-{b:X}" if a != b else f"U+{a:X}" for a, b in runs)
                 rules.append(f"""@font-face {{
     font-family: "{family}";
     src: url("./{filename}") format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: block;
-    unicode-range: U+{min(code_points):X}-{max(code_points):X};
+    unicode-range: {css_ranges};
 }}""")
     (out / "index.css").write_text("\n\n".join(rules) + "\n", encoding="utf-8", newline="\n")
     for previous in out.glob("*.woff2"):
@@ -178,6 +200,47 @@ def build_han_regional(source):
         + license_text, encoding="utf-8", newline="\n"
     )
     print(f"Verified regional variants for {len(points):,} Han characters.")
+
+
+def build_han_sans(source):
+    from fontTools.ttLib import TTFont
+
+    def read_font(filename, digest):
+        payload = (source / filename).read_bytes()
+        if hashlib.sha256(payload).hexdigest() != digest:
+            raise ValueError(f"Unexpected source font for {filename}")
+        return payload
+
+    noto = read_font("NotoSansCJKjp-Regular.otf", HAN_REGIONAL_SHA256)
+    plan = [read_font(name, digest) for name, digest in PLANGOTHIC_FILES.items()]
+    points = {point for first, last, script in unicode_data()["scripts"] if script == "Han"
+              for point in range(first, last + 1)}
+    blocks = [(first, last) for first, last, name in unicode_data()["blocks"]
+              if name.startswith(("CJK Unified Ideographs", "CJK Compatibility Ideographs"))]
+    base = UNICODE / "fonts/han-sans"
+    write_font_subsets(base / "noto", "ToolBench Han Sans JP",
+                       [(noto, [(a, b, "jp") for a, b in blocks])], points=points, exact_ranges=True)
+    with TTFont(io.BytesIO(noto), lazy=True) as font:
+        points.difference_update(point for point, glyph in font.getBestCmap().items() if glyph != ".notdef")
+    sources = [(font, [(a, b, f"han-{i}") for a, b in blocks]) for i, font in enumerate(plan, 1)]
+    write_font_subsets(base / "fallback", "ToolBench Han Sans",
+                       sources, points=points, exact_ranges=True, reserved_name=("Plangothic", "遍黑"))
+
+    regional_notice = (LICENSES / "noto-sans-cjk-regional.txt").read_text(encoding="utf-8")
+    (LICENSES / "noto-sans-cjk-han.txt").write_text(
+        regional_notice.replace("Subset to Han characters with localized forms, retaining locl, and converted to WOFF2 for ToolBench.",
+                                "Subset to default Japanese Han forms for ToolBench. Converted to WOFF2."),
+        encoding="utf-8", newline="\n")
+    base_url = "https://github.com/Fitzgerald-Porthmouth-Koenigsegg/Plangothic_Project"
+    with urlopen(f"https://raw.githubusercontent.com/Fitzgerald-Porthmouth-Koenigsegg/Plangothic_Project/"
+                 f"{PLANGOTHIC_RELEASE}/LICENSE-OFL.txt", timeout=30) as response:
+        license_text = response.read().decode("utf-8-sig")
+    (LICENSES / "plangothic.txt").write_text(
+        f"Plangothic P1 and P2, {PLANGOTHIC_RELEASE}. Source: {base_url}/releases/tag/{PLANGOTHIC_RELEASE}\n"
+        "Copyright (c) 2024 by Fitzgerald P. Köeingsegg. All rights reserved.\n"
+        "Credit: The Plangothic Project and upstream contributors.\n"
+        "Subset and renamed to ToolBench Han Sans. Converted to WOFF2.\n\n" + license_text,
+        encoding="utf-8", newline="\n")
 
 
 def build_tangut(source):
@@ -573,7 +636,7 @@ def build_emoji_thumbnails():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    builders = {"jigmo": build_jigmo, "jigmo-bmp": build_jigmo_bmp, "han-regional": build_han_regional,
+    builders = {"jigmo": build_jigmo, "jigmo-bmp": build_jigmo_bmp, "han-regional": build_han_regional, "han-sans": build_han_sans,
                 "tangut": build_tangut, "script-fonts": build_script_fonts, "outline-fonts": build_outline_fonts,
                 "tangut-glyphwiki": build_tangut_glyphwiki, "emoji": build_emoji}
     parser.add_argument("kind", choices=[*builders, "emoji-thumbnails"])

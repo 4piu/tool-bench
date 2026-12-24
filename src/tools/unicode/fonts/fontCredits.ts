@@ -1,4 +1,4 @@
-import {hanRegionalFamily, pixelFallbackFamily} from "./fontStacks";
+import {hanRegionalFamily, hanSansFallbackFamily, hanSansJapaneseFamily, pixelFallbackFamily} from "./fontStacks";
 import outlineFontCredits from "./outline/credits.json";
 
 export type FontCredit = {
@@ -19,10 +19,10 @@ export const fontCredits: readonly FontCredit[] = [
         credit: noto, license: ofl, notices: ["noto-symbols.txt"]},
     {name: "Noto Serif Hentaigana", families: ["Noto Serif Hentaigana"], credit: noto, license: ofl, notices: ["noto-hentaigana.txt"]},
     {name: "Noto Sans JP", families: ["Noto Sans JP"], credit: "Google and Adobe", license: ofl, notices: ["noto-sans-jp.txt"]},
-    {name: "Noto Sans CJK JP", families: [hanRegionalFamily], credit: "Adobe and the Noto Project Authors",
-        license: ofl, notices: ["noto-sans-cjk-regional.txt"]},
-    {name: "Jigmo, Jigmo2 and Jigmo3", families: ["ToolBench Jigmo"], credit: "Koichi Kamichi and GlyphWiki contributors",
-        license: cc0, notices: ["jigmo-bmp.txt", "jigmo.txt", "cc0-1.0.txt"]},
+    {name: "Noto Sans CJK JP", families: [hanSansJapaneseFamily, hanRegionalFamily], credit: "Adobe and the Noto Project Authors",
+        license: ofl, notices: ["noto-sans-cjk-han.txt", "noto-sans-cjk-regional.txt"]},
+    {name: "Plangothic", families: [hanSansFallbackFamily], credit: "The Plangothic Project and upstream contributors",
+        license: ofl, notices: ["plangothic.txt"]},
     {name: "Noto Serif Tangut", families: ["Noto Serif Tangut"], credit: noto, license: ofl, notices: ["noto-serif-tangut.txt"]},
     {name: "GlyphWiki Tangut outlines", families: ["ToolBench Tangut GlyphWiki"], credit: "GlyphWiki contributors",
         license: "GlyphWiki data license", notices: ["glyphwiki-tangut.txt"]},

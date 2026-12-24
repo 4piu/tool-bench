@@ -8,7 +8,9 @@ import {create} from "fontkit";
 import data from "../src/tools/unicode/data/unicode.json";
 import hanRegionalData from "../src/tools/unicode/fonts/han-regional/coverage.json";
 import {fontCredits} from "../src/tools/unicode/fonts/fontCredits";
-import {hanRegionalFamily, pixelFallbackFamily, textFontFamilies} from "../src/tools/unicode/fonts/fontStacks";
+import {
+    hanRegionalFamily, hanSansFallbackFamily, hanSansJapaneseFamily, pixelFallbackFamily, textFontFamilies
+} from "../src/tools/unicode/fonts/fontStacks";
 import {emojiPackName, type PreviewCoverage} from "../src/tools/unicode/previewCoverage";
 import {codePointLabel, findRange, type UnicodeData} from "../src/tools/unicode/unicodeSearch";
 
@@ -165,12 +167,11 @@ function assertCoverage(coverage: PreviewCoverage) {
         assert.equal(firstBundledFont(coverage, codePoint), "Noto Serif Hentaigana", codePointLabel(codePoint));
     }
     assert.equal(firstBundledFont(coverage, 0x3042), "Noto Sans JP", "Hiragana should use an outline font");
-    assert.equal(firstBundledFont(coverage, 0x4e00), "Noto Sans JP", "Use the bundled sans face for common Han");
-    assert.equal(firstBundledFont(coverage, 0x95f5), "ToolBench Jigmo", "Use an outline for U+95F5");
-    assert.equal(firstBundledFont(coverage, 0x3400), "ToolBench Jigmo", "Extension A should use Jigmo");
-    assert.equal(firstBundledFont(coverage, 0x20838), "ToolBench Jigmo", "Preserve new Extension B coverage");
-    for (const point of [0x2a700, 0x2b820, 0x2ceb0, 0x30200, 0x31350, 0x323b0]) {
-        assert.equal(firstBundledFont(coverage, point), "ToolBench Jigmo", codePointLabel(point));
+    for (const point of [0x4e00, 0x95f5, 0x3400]) {
+        assert.equal(firstBundledFont(coverage, point), hanSansJapaneseFamily, codePointLabel(point));
+    }
+    for (const point of [0x20838, 0x2a700, 0x2b81e, 0x2b820, 0x2ceb0, 0x30200, 0x31350, 0x323b0]) {
+        assert.equal(firstBundledFont(coverage, point), hanSansFallbackFamily, codePointLabel(point));
     }
     for (const point of [0x17000, 0x18800, 0x18d00]) {
         assert.equal(firstBundledFont(coverage, point), "Noto Serif Tangut", codePointLabel(point));

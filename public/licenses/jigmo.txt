@@ -1,4 +1,0 @@
-Jigmo2 and Jigmo3, release 2025-09-12, by Koichi Kamichi and GlyphWiki contributors.
-Source: https://kamichikoichi.github.io/jigmo/
-CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
-Supplementary CJK subsets converted to WOFF2 for ToolBench.

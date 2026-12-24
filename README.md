@@ -38,7 +38,7 @@ Run `python scripts/prepare-unicode-assets.py script-fonts <download-cache>` to 
 
 Run `python scripts/prepare-unicode-assets.py outline-fonts <download-cache>` to regenerate the outline fallback subsets listed in `scripts/unicode-outline-fonts.json`. Pass `--font <id>` to rebuild a single family. The generator uses the default weight from existing fonts and splits the Hangul syllables into Unicode ranges so the browser can load them as needed. Run `bun run update:unicode-fonts` after regenerating subsets.
 
-For the Han grid, run `python scripts/prepare-unicode-assets.py jigmo-bmp Jigmo-20250912.zip`. For the regional showcase, run `python scripts/prepare-unicode-assets.py han-regional NotoSansCJKjp-Regular.otf` with Noto CJK Sans2.004. The regional step uses uharfbuzz to identify characters with different localized forms and retains the font's OpenType `locl` substitutions.
+For Han previews, run `python scripts/prepare-unicode-assets.py han-sans <source-directory>` with `NotoSansCJKjp-Regular.otf` from Noto CJK Sans2.004 and `PlangothicP1-Regular.ttf` and `PlangothicP2-Regular.ttf` from Plangothic V2.9.5795. Plangothic supplies Han glyphs outside the Noto font's coverage. For the regional showcase, run `python scripts/prepare-unicode-assets.py han-regional NotoSansCJKjp-Regular.otf`. The regional step uses uharfbuzz to identify characters with different localized forms and retains the font's OpenType `locl` substitutions.
 
 After changing the Noto Emoji artwork packs, run `python scripts/prepare-unicode-assets.py emoji-thumbnails` to refresh the WebP sheets used by the grid, search results, and history. The thumbnail step uses Pillow 12.2.0 and resvg-py 0.6.0.
 

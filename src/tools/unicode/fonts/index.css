@@ -3,8 +3,8 @@
 @import "@fontsource/noto-sans/400.css";
 @import "@fontsource/noto-serif-hentaigana/kana-extended-400.css";
 @import "@fontsource/noto-sans-jp/400.css";
-@import "./jigmo/index.css";
-@import "./jigmo-bmp/index.css";
+@import "./han-sans/noto/index.css";
+@import "./han-sans/fallback/index.css";
 @import "./tangut/index.css";
 @import "./unihieroglyphica/index.css";
 @import "./cuneiform/index.css";
