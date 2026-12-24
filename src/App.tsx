@@ -36,6 +36,7 @@ import {useThemeMode, type ThemeMode} from "./lib/theme";
 
 const toolFromHash = () => {
     const toolId = window.location.hash.replace(/^#\/?/, "");
+    if (toolId === "sound") return "tone-generator";
     return findTool(toolId as ToolId) ? toolId as ToolId : "home";
 };
 
@@ -344,7 +345,11 @@ const App = () => {
     }, [title]);
 
     React.useEffect(() => {
-        const handleHashChange = () => setActiveTool(toolFromHash());
+        const handleHashChange = () => {
+            if (/^#\/?sound$/.test(window.location.hash)) window.history.replaceState(window.history.state, "", "#/tone-generator");
+            setActiveTool(toolFromHash());
+        };
+        handleHashChange();
         window.addEventListener("hashchange", handleHashChange);
         return () => window.removeEventListener("hashchange", handleHashChange);
     }, []);

@@ -421,7 +421,7 @@
     "dns": {"title": "DNS", "description": "Consulta DNS over HTTPS"},
     "hash": {"title": "Hash de archivo", "description": "Calcular sumas de verificación"},
     "ua": {"title": "User Agent", "description": "Inspeccionar tu navegador"},
-    "sound": {"title": "Sonido", "description": "Generar un tono"},
+    "toneGenerator": {"title": "Generador de tonos", "description": "Generar un tono"},
     "noise": {"title": "Generador de ruido", "description": "Da forma y combina ruido ambiental"},
     "ruler": {"title": "Regla de pantalla", "description": "Mide distancias reales en pantalla"},
     "angle": {"title": "Buscador de ángulos", "description": "Mide ángulos en pantalla"},
@@ -531,6 +531,7 @@
     "class": "Clase",
     "lookup": "Buscar",
     "dohProvider": "Proveedor de DoH",
+    "customProvider": "Personalizado",
     "method": "Método",
     "customDohUrl": "URL de DoH personalizada",
     "showAdvanced": "Mostrar tipos de registro avanzados",
@@ -703,8 +704,8 @@
     },
     "parse": "Analizar"
   },
-  "sound": {
-    "title": "Onda de sonido",
+  "toneGenerator": {
+    "title": "Generador de tonos",
     "description": "Genera tonos de oscilador simples.",
     "waveform": "Forma de onda",
     "waveformOption": {

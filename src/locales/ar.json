@@ -421,7 +421,7 @@
     "dns": {"title": "DNS", "description": "استعلام DNS عبر HTTPS"},
     "hash": {"title": "بصمة الملف", "description": "حساب مجاميع التحقق"},
     "ua": {"title": "وكيل المستخدم", "description": "فحص متصفحك"},
-    "sound": {"title": "الصوت", "description": "إنشاء نغمة"},
+    "toneGenerator": {"title": "مولّد النغمات", "description": "إنشاء نغمة"},
     "noise": {"title": "مولّد الضوضاء", "description": "شكّل ودمج الضوضاء المحيطة"},
     "ruler": {"title": "مسطرة الشاشة", "description": "قياس المسافات الواقعية على الشاشة"},
     "angle": {"title": "مكتشف الزوايا", "description": "قس الزوايا على الشاشة"},
@@ -531,6 +531,7 @@
     "class": "الفئة",
     "lookup": "بحث",
     "dohProvider": "مزوّد DoH",
+    "customProvider": "مخصّص",
     "method": "الطريقة",
     "customDohUrl": "رابط DoH مخصص",
     "showAdvanced": "إظهار أنواع السجلات المتقدمة",
@@ -703,8 +704,8 @@
     },
     "parse": "تحليل"
   },
-  "sound": {
-    "title": "الموجة الصوتية",
+  "toneGenerator": {
+    "title": "مولّد النغمات",
     "description": "يُنشئ نغمات مذبذب بسيطة.",
     "waveform": "شكل الموجة",
     "waveformOption": {

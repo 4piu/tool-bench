@@ -219,7 +219,7 @@
     "dns": {"title": "DNS", "description": "DNS over HTTPS lookup"},
     "hash": {"title": "File Hash", "description": "Calculate checksums"},
     "ua": {"title": "User Agent", "description": "Inspect your browser"},
-    "sound": {"title": "Sound", "description": "Generate a tone"},
+    "toneGenerator": {"title": "Tone Generator", "description": "Generate a tone"},
     "noise": {"title": "Noise Generator", "description": "Shape and layer ambient noise"},
     "ruler": {"title": "Screen Ruler", "description": "Measure real-world distances on screen"},
     "angle": {"title": "Angle Finder", "description": "Measure angles on screen"},
@@ -329,6 +329,7 @@
     "class": "Class",
     "lookup": "Lookup",
     "dohProvider": "DoH provider",
+    "customProvider": "Custom",
     "method": "Method",
     "customDohUrl": "Custom DoH URL",
     "showAdvanced": "Show advanced record types",
@@ -501,8 +502,8 @@
     },
     "parse": "Parse"
   },
-  "sound": {
-    "title": "Sound Wave",
+  "toneGenerator": {
+    "title": "Tone Generator",
     "description": "Generate simple oscillator tones.",
     "waveform": "Waveform",
     "waveformOption": {

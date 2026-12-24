@@ -421,7 +421,7 @@
     "dns": {"title": "DNS", "description": "Запрос DNS over HTTPS"},
     "hash": {"title": "Хеш файла", "description": "Вычисление контрольных сумм"},
     "ua": {"title": "User Agent", "description": "Информация о вашем браузере"},
-    "sound": {"title": "Звук", "description": "Генерация тона"},
+    "toneGenerator": {"title": "Генератор тона", "description": "Генерация тона"},
     "noise": {"title": "Генератор шума", "description": "Формируйте и накладывайте фоновый шум"},
     "ruler": {"title": "Экранная линейка", "description": "Измеряйте реальные расстояния на экране"},
     "angle": {"title": "Измеритель углов", "description": "Измеряйте углы на экране"},
@@ -531,6 +531,7 @@
     "class": "Класс",
     "lookup": "Найти",
     "dohProvider": "Провайдер DoH",
+    "customProvider": "Другой провайдер",
     "method": "Метод",
     "customDohUrl": "Пользовательский URL DoH",
     "showAdvanced": "Показать дополнительные типы записей",
@@ -703,8 +704,8 @@
     },
     "parse": "Разобрать"
   },
-  "sound": {
-    "title": "Звуковая волна",
+  "toneGenerator": {
+    "title": "Генератор тона",
     "description": "Генерирует простые тона осциллятора.",
     "waveform": "Форма волны",
     "waveformOption": {

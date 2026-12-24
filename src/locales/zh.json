@@ -421,7 +421,7 @@
     "dns": {"title": "DNS", "description": "DNS over HTTPS 查询"},
     "hash": {"title": "文件哈希", "description": "计算文件校验和"},
     "ua": {"title": "User Agent", "description": "查看你的浏览器信息"},
-    "sound": {"title": "音频", "description": "生成音调"},
+    "toneGenerator": {"title": "音调生成器", "description": "生成音调"},
     "noise": {"title": "噪音生成器", "description": "塑造并叠加环境噪音"},
     "ruler": {"title": "屏幕标尺", "description": "测量屏幕上的真实距离"},
     "angle": {"title": "量角器", "description": "测量屏幕上的角度"},
@@ -531,6 +531,7 @@
     "class": "类",
     "lookup": "查询",
     "dohProvider": "DoH 服务商",
+    "customProvider": "自定义",
     "method": "方法",
     "customDohUrl": "自定义 DoH URL",
     "showAdvanced": "显示高级记录类型",
@@ -703,8 +704,8 @@
     },
     "parse": "解析"
   },
-  "sound": {
-    "title": "音频波形",
+  "toneGenerator": {
+    "title": "音调生成器",
     "description": "生成简单的振荡器音调。",
     "waveform": "波形",
     "waveformOption": {

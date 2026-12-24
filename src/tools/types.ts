@@ -12,7 +12,7 @@ export type ToolId =
     | "dns"
     | "hash"
     | "ua"
-    | "sound"
+    | "tone-generator"
     | "noise"
     | "ruler"
     | "angle"

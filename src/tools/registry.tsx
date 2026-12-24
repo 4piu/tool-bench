@@ -1,8 +1,9 @@
 import React from "react";
-import CableIcon from "@mui/icons-material/Cable";
+import BarChartIcon from "@mui/icons-material/BarChart";
 import CurrencyExchangeIcon from "@mui/icons-material/CurrencyExchange";
-import EqualizerIcon from "@mui/icons-material/Equalizer";
-import ExploreIcon from "@mui/icons-material/Explore";
+import DataObjectIcon from "@mui/icons-material/DataObject";
+import DnsOutlinedIcon from "@mui/icons-material/DnsOutlined";
+import FingerprintIcon from "@mui/icons-material/Fingerprint";
 import GpsFixedIcon from "@mui/icons-material/GpsFixed";
 import GraphicEqIcon from "@mui/icons-material/GraphicEq";
 import KeyIcon from "@mui/icons-material/Key";
@@ -12,14 +13,13 @@ import QrCodeIcon from "@mui/icons-material/QrCode";
 import QrCodeScannerIcon from "@mui/icons-material/QrCodeScanner";
 import SearchIcon from "@mui/icons-material/Search";
 import SettingsEthernetIcon from "@mui/icons-material/SettingsEthernet";
-import SsidChartIcon from "@mui/icons-material/SsidChart";
 import StraightenIcon from "@mui/icons-material/Straighten";
 import TagIcon from "@mui/icons-material/Tag";
 import TerminalIcon from "@mui/icons-material/Terminal";
 import TextFieldsIcon from "@mui/icons-material/TextFields";
 import TimerIcon from "@mui/icons-material/Timer";
-import TravelExploreIcon from "@mui/icons-material/TravelExplore";
 import VideocamIcon from "@mui/icons-material/Videocam";
+import SvgIcon from "@mui/material/SvgIcon";
 import type {ToolDefinition, ToolId} from "./types";
 
 export const tools: ToolDefinition[] = [
@@ -55,7 +55,7 @@ export const tools: ToolDefinition[] = [
         id: "json",
         titleKey: "tools.json.title",
         descriptionKey: "tools.json.description",
-        icon: <TerminalIcon/>,
+        icon: <DataObjectIcon/>,
         loader: () => import("./json/JsonTool")
     },
     {
@@ -83,14 +83,14 @@ export const tools: ToolDefinition[] = [
         id: "dns",
         titleKey: "tools.dns.title",
         descriptionKey: "tools.dns.description",
-        icon: <TravelExploreIcon/>,
+        icon: <DnsOutlinedIcon/>,
         loader: () => import("./dns/DnsTool")
     },
     {
         id: "hash",
         titleKey: "tools.hash.title",
         descriptionKey: "tools.hash.description",
-        icon: <TagIcon/>,
+        icon: <FingerprintIcon/>,
         loader: () => import("./hash/HashTool")
     },
     {
@@ -101,17 +101,22 @@ export const tools: ToolDefinition[] = [
         loader: () => import("./ua/UserAgentTool")
     },
     {
-        id: "sound",
-        titleKey: "tools.sound.title",
-        descriptionKey: "tools.sound.description",
-        icon: <GraphicEqIcon/>,
-        loader: () => import("./sound/SoundTool")
+        id: "tone-generator",
+        titleKey: "tools.toneGenerator.title",
+        descriptionKey: "tools.toneGenerator.description",
+        icon: (
+            <SvgIcon>
+                <path d="M2 12c1.5 0 2.5-6 5-6s3.5 6 5 6 2.5 6 5 6 3.5-6 5-6"
+                      fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round"/>
+            </SvgIcon>
+        ),
+        loader: () => import("./tone-generator/ToneGeneratorTool")
     },
     {
         id: "noise",
         titleKey: "tools.noise.title",
         descriptionKey: "tools.noise.description",
-        icon: <EqualizerIcon/>,
+        icon: <GraphicEqIcon/>,
         loader: () => import("./noise/NoiseTool")
     },
     {
@@ -126,7 +131,12 @@ export const tools: ToolDefinition[] = [
         id: "angle",
         titleKey: "tools.angle.title",
         descriptionKey: "tools.angle.description",
-        icon: <ExploreIcon/>,
+        icon: (
+            <SvgIcon>
+                <path d="M18 4 4 19h16M10.8 12a9.8 9.8 0 0 1 3.2 7"
+                      fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"/>
+            </SvgIcon>
+        ),
         loader: () => import("./angle/AngleTool"),
         fullBleed: true
     },
@@ -141,7 +151,7 @@ export const tools: ToolDefinition[] = [
         id: "spectrum",
         titleKey: "tools.spectrum.title",
         descriptionKey: "tools.spectrum.description",
-        icon: <SsidChartIcon/>,
+        icon: <BarChartIcon/>,
         loader: () => import("./spectrum/SpectrumTool"),
         fullBleed: true
     },
@@ -170,7 +180,7 @@ export const tools: ToolDefinition[] = [
         id: "serial",
         titleKey: "tools.serial.title",
         descriptionKey: "tools.serial.description",
-        icon: <CableIcon/>,
+        icon: <TerminalIcon/>,
         loader: () => import("./serial/SerialTool")
     },
     {

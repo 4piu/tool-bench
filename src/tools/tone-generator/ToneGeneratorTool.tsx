@@ -25,7 +25,7 @@ const notePresets = [
     ["C5", 523.25]
 ] as const;
 
-const SoundTool = () => {
+const ToneGeneratorTool = () => {
     const {t} = useTranslation();
     const {palette} = useTheme();
     const [frequency, setFrequency] = useLocalStorageState("sound.frequency", 440);
@@ -172,12 +172,12 @@ const SoundTool = () => {
         <ToolSurface>
             <Stack spacing={{xs: 1.5, sm: 3}}>
                 <FormControl>
-                    <InputLabel>{t("sound.waveform")}</InputLabel>
-                    <Select value={waveform} label={t("sound.waveform")} onChange={(event: SelectChangeEvent) => setWaveform(event.target.value as OscillatorWaveform)}>
-                        <MenuItem value="sine">{t("sound.waveformOption.sine")}</MenuItem>
-                        <MenuItem value="square">{t("sound.waveformOption.square")}</MenuItem>
-                        <MenuItem value="triangle">{t("sound.waveformOption.triangle")}</MenuItem>
-                        <MenuItem value="sawtooth">{t("sound.waveformOption.sawtooth")}</MenuItem>
+                    <InputLabel>{t("toneGenerator.waveform")}</InputLabel>
+                    <Select value={waveform} label={t("toneGenerator.waveform")} onChange={(event: SelectChangeEvent) => setWaveform(event.target.value as OscillatorWaveform)}>
+                        <MenuItem value="sine">{t("toneGenerator.waveformOption.sine")}</MenuItem>
+                        <MenuItem value="square">{t("toneGenerator.waveformOption.square")}</MenuItem>
+                        <MenuItem value="triangle">{t("toneGenerator.waveformOption.triangle")}</MenuItem>
+                        <MenuItem value="sawtooth">{t("toneGenerator.waveformOption.sawtooth")}</MenuItem>
                     </Select>
                 </FormControl>
                 <Stack direction={{xs: "column", sm: "row"}} spacing={1}>
@@ -188,14 +188,14 @@ const SoundTool = () => {
                     ))}
                 </Stack>
                 <TextField
-                    label={t("sound.frequencyHz")}
+                    label={t("toneGenerator.frequencyHz")}
                     type="number"
                     value={frequency}
                     slotProps={{htmlInput: {min: minFrequency, max: maxFrequency}}}
                     onChange={event => setFrequency(Math.max(minFrequency, Math.min(maxFrequency, Number(event.target.value) || 440)))}
                 />
                 <Box>
-                    <Typography gutterBottom>{t("sound.frequency", {frequency})}</Typography>
+                    <Typography gutterBottom>{t("toneGenerator.frequency", {frequency})}</Typography>
                     <Slider
                         value={linearScale ? frequency : toLogSlider(frequency)}
                         min={linearScale ? minFrequency : 0}
@@ -203,55 +203,55 @@ const SoundTool = () => {
                         onChange={(_, value) => setFrequency(linearScale ? value as number : fromLogSlider(value as number))}
                     />
                 </Box>
-                <FormControlLabel control={<Switch checked={linearScale} onChange={event => setLinearScale(event.target.checked)}/>} label={t("sound.linearScale")}/>
+                <FormControlLabel control={<Switch checked={linearScale} onChange={event => setLinearScale(event.target.checked)}/>} label={t("toneGenerator.linearScale")}/>
                 <Box>
-                    <Typography gutterBottom>{t("sound.volume", {percent: Math.round(volume * 100)})}</Typography>
+                    <Typography gutterBottom>{t("toneGenerator.volume", {percent: Math.round(volume * 100)})}</Typography>
                     <Slider value={volume} min={0} max={1} step={0.01} onChange={(_, value) => setVolume(value as number)}/>
                 </Box>
                 <Box>
                     <Typography gutterBottom>
-                        {t("sound.pan", {
+                        {t("toneGenerator.pan", {
                             direction: pan === 0
-                                ? t("sound.panCenter")
+                                ? t("toneGenerator.panCenter")
                                 : pan < 0
-                                    ? t("sound.panLeft", {percent: Math.round(Math.abs(pan) * 100)})
-                                    : t("sound.panRight", {percent: Math.round(pan * 100)})
+                                    ? t("toneGenerator.panLeft", {percent: Math.round(Math.abs(pan) * 100)})
+                                    : t("toneGenerator.panRight", {percent: Math.round(pan * 100)})
                         })}
                     </Typography>
                     <Slider value={pan} min={-1} max={1} step={0.01} onChange={(_, value) => setPan(value as number)}/>
                 </Box>
                 <Stack direction={{xs: "column", sm: "row"}} spacing={2}>
                     <Box sx={{flex: 1}}>
-                        <Typography gutterBottom>{t("sound.attack", {value: attack.toFixed(2)})}</Typography>
+                        <Typography gutterBottom>{t("toneGenerator.attack", {value: attack.toFixed(2)})}</Typography>
                         <Slider value={attack} min={0} max={2} step={0.01} onChange={(_, value) => setAttack(value as number)}/>
                     </Box>
                     <Box sx={{flex: 1}}>
-                        <Typography gutterBottom>{t("sound.decay", {value: decay.toFixed(2)})}</Typography>
+                        <Typography gutterBottom>{t("toneGenerator.decay", {value: decay.toFixed(2)})}</Typography>
                         <Slider value={decay} min={0} max={2} step={0.01} onChange={(_, value) => setDecay(value as number)}/>
                     </Box>
                 </Stack>
                 <Stack direction={{xs: "column", sm: "row"}} spacing={2}>
                     <Box sx={{flex: 1}}>
-                        <Typography gutterBottom>{t("sound.sustain", {percent: Math.round(sustain * 100)})}</Typography>
+                        <Typography gutterBottom>{t("toneGenerator.sustain", {percent: Math.round(sustain * 100)})}</Typography>
                         <Slider value={sustain} min={0} max={1} step={0.01} onChange={(_, value) => setSustain(value as number)}/>
                     </Box>
                     <Box sx={{flex: 1}}>
-                        <Typography gutterBottom>{t("sound.release", {value: release.toFixed(2)})}</Typography>
+                        <Typography gutterBottom>{t("toneGenerator.release", {value: release.toFixed(2)})}</Typography>
                         <Slider value={release} min={0} max={2} step={0.01} onChange={(_, value) => setRelease(value as number)}/>
                     </Box>
                 </Stack>
                 <Box>
                     <Box component="canvas" ref={canvasRef} width={720} height={160} sx={{width: "100%", bgcolor: "grey.950", borderRadius: 2}}/>
                     <Typography variant="caption" color="textSecondary">
-                        {playing ? t("sound.liveAnalyser") : t("sound.waveformPreview")}
+                        {playing ? t("toneGenerator.liveAnalyser") : t("toneGenerator.waveformPreview")}
                     </Typography>
                 </Box>
                 <Button variant="contained" startIcon={playing ? <StopIcon/> : <PlayArrowIcon/>} onClick={playing ? stop : play}>
-                    {playing ? t("sound.stop") : t("sound.play")}
+                    {playing ? t("toneGenerator.stop") : t("toneGenerator.play")}
                 </Button>
             </Stack>
         </ToolSurface>
     );
 };
 
-export default SoundTool;
+export default ToneGeneratorTool;
