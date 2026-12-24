@@ -22,6 +22,8 @@ const families = new Map<string, Map<number, number>>();
 const faceFamilies: string[] = [];
 const seenStylesheets = new Set<string>();
 const fittedWidths: PreviewCoverage["fittedWidths"] = {};
+const tileFitsByFace = new Map<number, Set<number>>();
+const fittedTiles: PreviewCoverage["fittedTiles"] = [];
 
 function parseRanges(value: string): Range[] {
     return value.split(",").map(range => {
@@ -51,17 +53,31 @@ function readStylesheet(path: string) {
         let codePoints = families.get(family);
         if (!codePoints) families.set(family, codePoints = new Map());
         const faceId = faceFamilies.push(family) - 1;
+        const tileFits = new Set<number>();
         const fitWidth = family === "Noto Sans Cuneiform" || family === "ToolBench Archaic Cuneiform";
+        const midpoint = (font.ascent + font.descent) / 2;
+        const verticalLimit = 0.64 * font.unitsPerEm;
         for (const codePoint of font.characterSet) {
             if (font.hasGlyphForCodePoint(codePoint) && ranges.some(([first, last]) => codePoint >= first && codePoint <= last)) {
                 codePoints.set(codePoint, faceId);
+                const glyph = font.glyphForCodePoint(codePoint);
+                if (family === "ToolBench Outline znamenny" && codePoint === 0x1cf00) {
+                    assert(glyph.type === "COLR" && glyph.layers.length, "Keep the Mezenets cinnabar mark color layers");
+                }
+                if (glyph.type === "COLR") {
+                    tileFits.add(codePoint);
+                    continue;
+                }
+                const {minX, maxX, minY, maxY} = glyph.bbox;
+                if (maxY - midpoint > verticalLimit || midpoint - minY > verticalLimit ||
+                    maxX - minX > 1.8 * font.unitsPerEm) tileFits.add(codePoint);
                 if (fitWidth) {
-                    const glyph = font.glyphForCodePoint(codePoint);
-                    const width = Math.max(glyph.advanceWidth, glyph.bbox.maxX - glyph.bbox.minX) / font.unitsPerEm;
+                    const width = Math.max(glyph.advanceWidth, maxX - minX) / font.unitsPerEm;
                     if (Number.isFinite(width) && width > 0) fittedWidths[codePoint] = Math.ceil(width * 100) / 100;
                 }
             }
         }
+        if (tileFits.size) tileFitsByFace.set(faceId, tileFits);
     }
 }
 
@@ -80,6 +96,11 @@ function buildTextCoverage() {
             const family = orderedFamilies.find(faces => faces.has(codePoint) && (!combining || faces.has(0x25cc)));
             if (!family) continue;
             const face = family.get(codePoint)!;
+            if (tileFitsByFace.get(face)?.has(codePoint)) {
+                const previousTile = fittedTiles.at(-1);
+                if (previousTile && previousTile[1] + 1 === codePoint) previousTile[1] = codePoint;
+                else fittedTiles.push([codePoint, codePoint]);
+            }
             const previous = ranges.at(-1);
             if (previous && previous[1] + 1 === codePoint && previous[2] === face) previous[1] = codePoint;
             else ranges.push([codePoint, codePoint, face]);
@@ -170,11 +191,17 @@ function assertCoverage(coverage: PreviewCoverage) {
         ["ToolBench Outline legacy-computing", [0x1cd00]],
         ["ToolBench Outline cherokee", [0x13a0]],
         ["ToolBench Outline old-italic", [0x10300]],
-        ["ToolBench Outline runic", [0x16a0]]
+        ["ToolBench Outline runic", [0x16a0]],
+        ["ToolBench Outline jurchen", [0x18e00, 0x19191]],
+        ["ToolBench Outline mongolian", [0x1800, 0x1830]],
+        ["ToolBench Outline znamenny", [0x1cf00, 0x1cf50]],
+        ["ToolBench Outline tulu-tigalari", [0x113b4, 0x113c2]]
     ] as const) {
         for (const point of points) assert.equal(firstBundledFont(coverage, point), family, codePointLabel(point));
     }
-    assert(firstBundledFont(coverage, 0x18e00), "Preserve Jurchen coverage");
+    for (const point of [0x1b69, 0x1b6a]) {
+        assert(findRange(coverage.fittedTiles, point), `Fit the ink of ${codePointLabel(point)} into the index slot`);
+    }
     assert(firstBundledFont(coverage, 0x0301), "Preserve combining acute accent preview");
     for (let point = 0xac00; point <= 0xd7a3; point++) {
         assert.equal(firstBundledFont(coverage, point), "ToolBench Outline hangul", codePointLabel(point));
@@ -244,7 +271,7 @@ function describeQuery(coverage: PreviewCoverage, input: string) {
 }
 
 readStylesheet(stylesheet);
-const coverage: PreviewCoverage = {faceFamilies, text: buildTextCoverage(), emoji: buildEmojiCoverage(), fittedWidths};
+const coverage: PreviewCoverage = {faceFamilies, text: buildTextCoverage(), emoji: buildEmojiCoverage(), fittedWidths, fittedTiles};
 assertCoverage(coverage);
 assertRegionalVariants();
 assert.deepEqual(fontCredits.flatMap(item => item.families).sort(), [...textFontFamilies, hanRegionalFamily].sort(),

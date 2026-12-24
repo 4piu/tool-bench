@@ -1692,5 +1692,49 @@
     "notices": [
       "unicode-outline/meroitic.txt"
     ]
+  },
+  {
+    "name": "Alari Xuwasun Jurchen",
+    "families": [
+      "ToolBench Outline jurchen"
+    ],
+    "credit": "Sulfa, Dooran, and Raxon7",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/jurchen.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Mongolian",
+    "families": [
+      "ToolBench Outline mongolian"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/mongolian.txt"
+    ]
+  },
+  {
+    "name": "Mezenets",
+    "families": [
+      "ToolBench Outline znamenny"
+    ],
+    "credit": "The Mezenets Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/znamenny.txt"
+    ]
+  },
+  {
+    "name": "Mallige Unicode",
+    "families": [
+      "ToolBench Outline tulu-tigalari"
+    ],
+    "credit": "Prahlad Prasad Tantry",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/tulu-tigalari.txt"
+    ]
   }
 ]

@@ -46,7 +46,7 @@ const DictionaryRow = React.memo(function DictionaryRow({row, columns, gridId, c
                          aria-selected={index === selectedIndex}
                          onMouseDown={event => event.preventDefault()}
                          onClick={() => onSelect(character, index)}>
-                        <UnicodeGlyph character={character} emojiStyle={emoji}/>
+                        <UnicodeGlyph character={character} emojiStyle={emoji} tile/>
                         <code dir="ltr">{code}</code>
                     </div>
                 );

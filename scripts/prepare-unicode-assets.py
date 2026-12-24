@@ -287,7 +287,34 @@ def build_script_fonts(source):
         )
 
 
-def build_outline_fonts(cache):
+def add_dotted_circle(font):
+    from math import cos, pi, sin
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+
+    name = "toolbenchDottedCircle"
+    em = font["head"].unitsPerEm
+    advance = round(em * 0.62)
+    radius = round(em * 0.032)
+    pen = TTGlyphPen(None)
+    for dot in range(8):
+        angle = dot * pi / 4
+        x = round(advance / 2 + em * 0.22 * cos(angle))
+        y = round(em * (0.32 + 0.22 * sin(angle)))
+        pen.moveTo((x + radius, y))
+        pen.qCurveTo((x + radius, y + radius), (x, y + radius))
+        pen.qCurveTo((x - radius, y + radius), (x - radius, y))
+        pen.qCurveTo((x - radius, y - radius), (x, y - radius))
+        pen.qCurveTo((x + radius, y - radius), (x + radius, y))
+        pen.closePath()
+    font.setGlyphOrder([*font.getGlyphOrder(), name])
+    font["glyf"][name] = pen.glyph()
+    font["hmtx"].metrics[name] = (advance, round(advance / 2 - em * 0.22) - radius)
+    for table in font["cmap"].tables:
+        if table.isUnicode() and table.format != 14:
+            table.cmap[0x25CC] = name
+
+
+def build_outline_fonts(cache, selected=()):
     from fontTools.pens.boundsPen import BoundsPen
     from fontTools.ttLib import TTFont
     from fontTools.varLib.instancer import instantiateVariableFont
@@ -302,12 +329,24 @@ def build_outline_fonts(cache):
     notices.mkdir(parents=True, exist_ok=True)
     imports = []
     credits = []
+    unknown = set(selected).difference(catalog["fonts"])
+    if unknown:
+        raise ValueError(f"Unknown outline fonts: {', '.join(sorted(unknown))}")
 
     def download(url):
         with urlopen(url, timeout=60) as response:
             return response.read()
 
     for key, spec in catalog["fonts"].items():
+        family = f"ToolBench Outline {key}"
+        imports.append(f'@import "./{key}/index.css";')
+        credits.append({"name": spec["name"], "families": [family],
+                        "credit": spec.get("credit", "The Noto Project Authors"),
+                        "license": "SIL Open Font License 1.1", "notices": [f"unicode-outline/{key}.txt"]})
+        if selected and key not in selected:
+            if not (out / key / "index.css").is_file() or not (notices / f"{key}.txt").is_file():
+                raise ValueError(f"Generate all outline fonts before selecting a subset. Missing {key} assets.")
+            continue
         font_path = spec["font"]
         google_directory = Path(font_path).parent.as_posix()
         url = font_path if font_path.startswith("https://") else google_fonts + quote(font_path)
@@ -330,17 +369,21 @@ def build_outline_fonts(cache):
         if not cached.exists():
             cached.write_bytes(downloaded)
 
-        family = f"ToolBench Outline {key}"
         ranges = [(first, last, key) for first, last, name in blocks if name.startswith(tuple(spec["blocks"]))]
         with TTFont(io.BytesIO(font_bytes), recalcTimestamp=False) as font, io.BytesIO() as prepared:
+            if spec.get("dottedCircle") and 0x25CC not in font.getBestCmap():
+                add_dotted_circle(font)
             cmap = font.getBestCmap()
             glyphs = font.getGlyphSet()
+            color_layers = getattr(font.get("COLR"), "ColorLayers", {})
             points = {point for first, last, _ in ranges for point in range(first, last + 1)}
             points.intersection_update(cmap)
             glyphs_with_ink = set()
             for glyph in {cmap[point] for point in points} - {".notdef"}:
                 pen = BoundsPen(glyphs)
-                glyphs[glyph].draw(pen)
+                layers = color_layers.get(glyph)
+                for outline in (layer.name for layer in layers) if layers else (glyph,):
+                    glyphs[outline].draw(pen)
                 if pen.bounds is not None:
                     glyphs_with_ink.add(glyph)
             points = {point for point in points if cmap[point] in glyphs_with_ink}
@@ -370,12 +413,9 @@ def build_outline_fonts(cache):
         source = spec.get("source", f"https://github.com/google/fonts/tree/{revision}/ofl/{google_directory}")
         (notices / f"{key}.txt").write_text(
             f"{spec['name']}, subset and converted to WOFF2 for ToolBench.\nSource: {source}\n\n"
+            + ("ToolBench added a dotted circle for standalone combining mark previews.\n\n" if spec.get("dottedCircle") else "")
             + license_text.decode("utf-8-sig"), encoding="utf-8", newline="\n"
         )
-        imports.append(f'@import "./{key}/index.css";')
-        credits.append({"name": spec["name"], "families": [family],
-                        "credit": spec.get("credit", "The Noto Project Authors"),
-                        "license": "SIL Open Font License 1.1", "notices": [f"unicode-outline/{key}.txt"]})
 
     (out / "credits.json").write_text(json.dumps(credits, indent=2) + "\n", encoding="utf-8", newline="\n")
     (out / "index.css").write_text("\n".join(imports) + "\n", encoding="utf-8", newline="\n")
@@ -526,10 +566,15 @@ if __name__ == "__main__":
                 "tangut-glyphwiki": build_tangut_glyphwiki, "emoji": build_emoji}
     parser.add_argument("kind", choices=[*builders, "emoji-thumbnails"])
     parser.add_argument("source", type=Path, nargs="?")
+    parser.add_argument("--font", action="append", default=[], help="Rebuild a named outline font. Repeat for multiple fonts.")
     arguments = parser.parse_args()
+    if arguments.font and arguments.kind != "outline-fonts":
+        parser.error("--font applies only to outline-fonts")
     if arguments.kind == "emoji-thumbnails":
         build_emoji_thumbnails()
     elif arguments.source is None:
         parser.error(f"{arguments.kind} requires a source path")
+    elif arguments.kind == "outline-fonts":
+        build_outline_fonts(arguments.source, arguments.font)
     else:
         builders[arguments.kind](arguments.source)

@@ -1280,6 +1280,43 @@
         "Meroitic Hieroglyphs",
         "Meroitic Cursive"
       ]
+    },
+    "jurchen": {
+      "name": "Alari Xuwasun Jurchen",
+      "source": "https://fonts.zeoseven.com/items/2403/",
+      "font": "https://raw.githubusercontent.com/mkpoli/jurchen-input/6360ed7a22b06c6fa05b390fa5a914ea400a908a/data/alari/AlariXuwasunJurchen-Regular.otf",
+      "sha256": "41c71fc276e80044034e9719779c7cbcb2ec9f4329e49eae9e37d27b06469df7",
+      "blocks": ["Jurchen"],
+      "license": "https://raw.githubusercontent.com/mkpoli/jurchen-input/6360ed7a22b06c6fa05b390fa5a914ea400a908a/app/public/fonts/OFL-AlariXuwasunJurchen.txt",
+      "credit": "Sulfa, Dooran, and Raxon7"
+    },
+    "mongolian": {
+      "name": "Noto Sans Mongolian",
+      "source": "https://github.com/notofonts/mongolian/releases/tag/NotoSansMongolian-v3.103",
+      "font": "https://github.com/notofonts/mongolian/releases/download/NotoSansMongolian-v3.103/NotoSansMongolian-v3.103.zip",
+      "sha256": "10f9066fe5cedcaa41c17d471bcadc7fb22880ce81ff2c06578671768ff44fbb",
+      "blocks": ["Mongolian"],
+      "archiveFont": "NotoSansMongolian/hinted/ttf/NotoSansMongolian-Regular.ttf",
+      "archiveLicense": "OFL.txt"
+    },
+    "znamenny": {
+      "name": "Mezenets",
+      "source": "https://github.com/slavonic/Mezenets/tree/24a7a64afd6a425caa27e0e217dc3a7168bbf841",
+      "font": "https://raw.githubusercontent.com/slavonic/Mezenets/24a7a64afd6a425caa27e0e217dc3a7168bbf841/fonts/ttf/Mezenets-Regular.ttf",
+      "sha256": "1dc0c0889505e7b989d79a6a4e6105ede5aec1b7a25398469a25c338bebc6fb5",
+      "blocks": ["Znamenny Musical Notation"],
+      "license": "https://raw.githubusercontent.com/slavonic/Mezenets/24a7a64afd6a425caa27e0e217dc3a7168bbf841/OFL.txt",
+      "credit": "The Mezenets Authors"
+    },
+    "tulu-tigalari": {
+      "name": "Mallige Unicode",
+      "source": "https://github.com/TantryTuluFonts/Mallige_unicode/tree/be241ec0735e019d500b7d812664218a4ec0879b",
+      "font": "https://raw.githubusercontent.com/TantryTuluFonts/Mallige_unicode/be241ec0735e019d500b7d812664218a4ec0879b/Mallige_Unicode_v2.ttf",
+      "sha256": "73f5ff743fe3eb4bd2fc998841c51ab0764e20006ca0d526ac35c23fd27506fd",
+      "blocks": ["Tulu-Tigalari"],
+      "license": "https://raw.githubusercontent.com/TantryTuluFonts/Mallige_unicode/be241ec0735e019d500b7d812664218a4ec0879b/OFL.txt",
+      "credit": "Prahlad Prasad Tantry",
+      "dottedCircle": true
     }
   }
 }

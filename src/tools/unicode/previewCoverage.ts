@@ -3,6 +3,7 @@ export type PreviewCoverage = {
     text: [first: number, last: number, face: number][];
     emoji: [first: number, last: number][];
     fittedWidths: Record<number, number>;
+    fittedTiles: [first: number, last: number][];
 };
 
 export const emojiSheetColumns = 8;

@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline jurchen";
+    src: url("./jurchen-18e00.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+18E00-191D2;
+}
