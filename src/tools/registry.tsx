@@ -44,6 +44,13 @@ export const tools: ToolDefinition[] = [
         loader: () => import("./base64/Base64Tool")
     },
     {
+        id: "unicode",
+        titleKey: "tools.unicode.title",
+        descriptionKey: "tools.unicode.description",
+        icon: <TextFieldsIcon/>,
+        loader: () => import("./unicode/UnicodeTool")
+    },
+    {
         id: "json",
         titleKey: "tools.json.title",
         descriptionKey: "tools.json.description",

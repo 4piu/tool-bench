@@ -1,0 +1,53 @@
+@font-face {
+    font-family: "ToolBench Egyptian Hieroglyphs";
+    src: url("./unihieroglyphica-13000.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+13000-133FF;
+}
+
+@font-face {
+    font-family: "ToolBench Egyptian Hieroglyphs";
+    src: url("./unihieroglyphica-13400.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+13400-1342F;
+}
+
+@font-face {
+    font-family: "ToolBench Egyptian Hieroglyphs";
+    src: url("./unihieroglyphica-13460.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+13460-1385F;
+}
+
+@font-face {
+    font-family: "ToolBench Egyptian Hieroglyphs";
+    src: url("./unihieroglyphica-13860.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+13860-13C5F;
+}
+
+@font-face {
+    font-family: "ToolBench Egyptian Hieroglyphs";
+    src: url("./unihieroglyphica-13c60.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+13C60-1405F;
+}
+
+@font-face {
+    font-family: "ToolBench Egyptian Hieroglyphs";
+    src: url("./unihieroglyphica-14060.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+14060-143FA;
+}

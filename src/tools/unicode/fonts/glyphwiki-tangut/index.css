@@ -1,0 +1,26 @@
+@font-face {
+    font-family: "ToolBench Tangut GlyphWiki";
+    src: url("./glyphwiki-tangut-187f8.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+187F8-187FF;
+}
+
+@font-face {
+    font-family: "ToolBench Tangut GlyphWiki";
+    src: url("./glyphwiki-tangut-18d09.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+18D09-18D20;
+}
+
+@font-face {
+    font-family: "ToolBench Tangut GlyphWiki";
+    src: url("./glyphwiki-tangut-18d80.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+18D80-18DF2;
+}

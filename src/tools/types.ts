@@ -4,6 +4,7 @@ export type ToolId =
     | "uuid"
     | "password"
     | "base64"
+    | "unicode"
     | "json"
     | "timestamp"
     | "qr"

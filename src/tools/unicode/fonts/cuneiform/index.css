@@ -1,0 +1,26 @@
+@font-face {
+    font-family: "Noto Sans Cuneiform";
+    src: url("./cuneiform-12000.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+12000-12399;
+}
+
+@font-face {
+    font-family: "Noto Sans Cuneiform";
+    src: url("./cuneiform-12480.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+12480-12543;
+}
+
+@font-face {
+    font-family: "Noto Sans Cuneiform";
+    src: url("./cuneiform-12400.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+12400-12474;
+}

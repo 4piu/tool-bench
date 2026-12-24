@@ -1,0 +1,71 @@
+@font-face {
+    font-family: "Noto Serif Tangut";
+    src: url("./tangut-17000.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+17000-173FF;
+}
+
+@font-face {
+    font-family: "Noto Serif Tangut";
+    src: url("./tangut-17400.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+17400-177FF;
+}
+
+@font-face {
+    font-family: "Noto Serif Tangut";
+    src: url("./tangut-17800.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+17800-17BFF;
+}
+
+@font-face {
+    font-family: "Noto Serif Tangut";
+    src: url("./tangut-17c00.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+17C00-17FFF;
+}
+
+@font-face {
+    font-family: "Noto Serif Tangut";
+    src: url("./tangut-18000.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+18000-183FF;
+}
+
+@font-face {
+    font-family: "Noto Serif Tangut";
+    src: url("./tangut-18400.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+18400-187F7;
+}
+
+@font-face {
+    font-family: "Noto Serif Tangut";
+    src: url("./tangut-18800.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+18800-18AFF;
+}
+
+@font-face {
+    font-family: "Noto Serif Tangut";
+    src: url("./tangut-18d00.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+18D00-18D08;
+}

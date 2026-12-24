@@ -1,0 +1,16 @@
+@import "@fontsource/noto-sans-symbols-2/400.css";
+@import "@fontsource/noto-sans-symbols/400.css";
+@import "@fontsource/noto-sans/400.css";
+@import "@fontsource/noto-serif-hentaigana/kana-extended-400.css";
+@import "@fontsource/noto-sans-jp/400.css";
+@import "./jigmo/index.css";
+@import "./jigmo-bmp/index.css";
+@import "./tangut/index.css";
+@import "./unihieroglyphica/index.css";
+@import "./cuneiform/index.css";
+@import "./anatolian/index.css";
+@import "./bamum/index.css";
+@import "./sealie/index.css";
+@import "./glyphwiki-tangut/index.css";
+@import "./archaic-cuneiform/index.css";
+@import "./fallback.css";

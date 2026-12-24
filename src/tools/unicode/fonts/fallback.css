@@ -1,0 +1,17 @@
+@font-face {
+    font-family: "ToolBench Unicode Fallback";
+    src: url("./unifont-bmp-18.0.02.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0000-FFFF;
+}
+
+@font-face {
+    font-family: "ToolBench Unicode Fallback";
+    src: url("./unifont-upper-18.0.02.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+10000-10FFFF;
+}

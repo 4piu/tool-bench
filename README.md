@@ -26,6 +26,24 @@ bun run build
 
 The active app is written in TypeScript and uses MUI's modern `sx` styling. Some legacy source files remain parked in the repo for reference, but they are no longer part of the Vite runtime path.
 
+## Unicode font coverage
+
+Run `bun run test:unicode-fonts` to check bundled fonts, color emoji artwork, and which characters need the pixel-style fallback. Pass code points such as `bun run test:unicode-fonts -- U+1B002 U+18E00` to inspect specific characters. Use `--strict` to fail on any coverage gap.
+
+When font or Unicode data changes, run `bun run update:unicode-fonts` to refresh the coverage manifest. It checks that existing previews retain their coverage and that outline glyphs keep an outline font.
+
+`scripts/prepare-unicode-assets.py` builds the Jigmo and Tangut WOFF2 subsets and packages the pinned Noto Emoji artwork. Use `python scripts/prepare-unicode-assets.py jigmo Jigmo-20250912.zip` or `python scripts/prepare-unicode-assets.py tangut NotoSerifTangut-Regular.ttf` with the versions pinned in the script. The font steps use Python FontTools and Brotli.
+
+Run `python scripts/prepare-unicode-assets.py script-fonts <download-cache>` to regenerate the other script fonts from pinned upstream files. Run `python scripts/prepare-unicode-assets.py tangut-glyphwiki <typdex-checkout>` with the pinned [typdex/unicode-font](https://github.com/typdex/unicode-font) checkout to regenerate the supplemental Tangut outlines.
+
+For the Han grid, run `python scripts/prepare-unicode-assets.py jigmo-bmp Jigmo-20250912.zip`. For the regional showcase, run `python scripts/prepare-unicode-assets.py han-regional NotoSansCJKjp-Regular.otf` with Noto CJK Sans2.004. The regional step uses uharfbuzz to identify characters with different localized forms and retains the font's OpenType `locl` substitutions.
+
+After changing the Noto Emoji artwork packs, run `python scripts/prepare-unicode-assets.py emoji-thumbnails` to refresh the WebP sheets used by the grid, search results, and history. The thumbnail step uses Pillow 12.2.0 and resvg-py 0.6.0.
+
+## Unicode keyword search
+
+Run `bun run update:unicode-keywords` after changing the Unicode data or the pinned CLDR release. The Python script uses CLDR annotations for emoji, romanized kana, and Unihan readings and definitions. The worker loads the search indexes on demand and retrieves character details when the Details dialog opens. Run `bun run test:unicode-keywords` to check localized matches, metadata, exact lookup, filter scope, and pagination.
+
 ## Adding Tools
 
 Tools are modular and lazy-loaded:

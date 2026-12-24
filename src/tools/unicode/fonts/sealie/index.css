@@ -1,0 +1,206 @@
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3d000.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3D000-3D1FF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3d200.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3D200-3D3FF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3d400.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3D400-3D5FF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3d600.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3D600-3D7FF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3d800.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3D800-3D9FF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3da00.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3DA00-3DBFF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3dc00.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3DC00-3DDFF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3de00.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3DE00-3DFFF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3e000.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3E000-3E1FF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3e200.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3E200-3E3FF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3e400.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3E400-3E5FF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3e600.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3E600-3E7FF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3e800.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3E800-3E9FF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3ea00.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3EA00-3EBFF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3ec00.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3EC00-3EDFF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3ee00.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3EE00-3EFFF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3f000.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3F000-3F1FF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3f200.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3F200-3F3FF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3f400.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3F400-3F5FF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3f600.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3F600-3F7FF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3f800.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3F800-3F9FF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3fa00.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3FA00-3FBFF;
+}
+
+@font-face {
+    font-family: "Sealie";
+    src: url("./sealie-3fc00.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3FC00-3FC3F;
+}

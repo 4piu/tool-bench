@@ -1,0 +1,9 @@
+export const pixelFallbackFamily = "ToolBench Unicode Fallback";
+export const hanRegionalFamily = "ToolBench Han Regional";
+
+export const textFontFamilies = [
+    "Noto Sans Symbols 2", "Noto Sans Symbols", "Noto Sans", "Noto Serif Hentaigana",
+    "ToolBench Jigmo", "Noto Sans JP", "Noto Serif Tangut", "ToolBench Egyptian Hieroglyphs",
+    "Noto Sans Cuneiform", "Noto Sans Anatolian Hieroglyphs", "Noto Sans Bamum", "Sealie",
+    "ToolBench Tangut GlyphWiki", "ToolBench Archaic Cuneiform", pixelFallbackFamily
+];

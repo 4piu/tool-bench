@@ -3,20 +3,25 @@ import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import DoneIcon from "@mui/icons-material/Done";
 import DownloadIcon from "@mui/icons-material/Download";
 import RefreshIcon from "@mui/icons-material/Refresh";
-import {Box, Button, Container, IconButton, Paper, Stack, Tooltip, Typography} from "@mui/material";
+import {Box, Button, Container, IconButton, Paper, Stack, Tooltip, Typography, type ContainerProps} from "@mui/material";
 import {useTranslation} from "react-i18next";
 
-export const ToolSurface = ({children}: { children: React.ReactNode }) => (
-    <Container maxWidth="md" sx={{py: 4}}>
+export const ToolSurface = ({children, maxWidth = "md"}: { children: React.ReactNode; maxWidth?: ContainerProps["maxWidth"] }) => (
+    <Container maxWidth={maxWidth} sx={{py: 4}}>
         <Paper variant="outlined" sx={{p: {xs: 2, sm: 3}, borderRadius: 3}}>
             {children}
         </Paper>
     </Container>
 );
 
-export const ToolHeader = ({title, description}: { title: string; description: string }) => (
+export const ToolHeader = ({title, description, action}: { title: string; description: string; action?: React.ReactNode }) => (
     <Box sx={{mb: 3}}>
-        <Typography variant="h4" component="h1" gutterBottom>{title}</Typography>
+        {action ? (
+            <Stack direction="row" sx={{alignItems: "start", justifyContent: "space-between", gap: 1}}>
+                <Typography variant="h4" component="h1" gutterBottom>{title}</Typography>
+                {action}
+            </Stack>
+        ) : <Typography variant="h4" component="h1" gutterBottom>{title}</Typography>}
         <Typography color="text.secondary">{description}</Typography>
     </Box>
 );

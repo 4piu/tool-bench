@@ -27,12 +27,26 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Typecheck
         run: bun run typecheck
+      - name: Check Unicode preview coverage
+        run: |
+          previous="HEAD^:src/tools/unicode/data/preview-coverage.json"
+          if git cat-file -e "$previous" 2>/dev/null; then
+            baseline="$RUNNER_TEMP/toolbench-unicode-coverage.json"
+            git show "$previous" > "$baseline"
+            bun run test:unicode-fonts --baseline="$baseline"
+          else
+            bun run test:unicode-fonts
+          fi
+      - name: Check Unicode keyword search
+        run: bun run test:unicode-keywords
       - name: Build
         run: bun run build
       - name: Setup Pages
