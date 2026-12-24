@@ -1,0 +1,4 @@
+Quivira, subset and converted to WOFF2 for ToolBench.
+Source: https://www.quivira-font.com/
+
+Alexander Lange declares Quivira and its existing characters to be in the public domain. See https://www.quivira-font.com/.

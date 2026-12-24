@@ -7,7 +7,7 @@ import io
 import json
 from pathlib import Path
 from urllib.parse import quote
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
 
@@ -334,7 +334,8 @@ def build_outline_fonts(cache, selected=()):
         raise ValueError(f"Unknown outline fonts: {', '.join(sorted(unknown))}")
 
     def download(url):
-        with urlopen(url, timeout=60) as response:
+        request = Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urlopen(request, timeout=60) as response:
             return response.read()
 
     for key, spec in catalog["fonts"].items():
@@ -342,7 +343,8 @@ def build_outline_fonts(cache, selected=()):
         imports.append(f'@import "./{key}/index.css";')
         credits.append({"name": spec["name"], "families": [family],
                         "credit": spec.get("credit", "The Noto Project Authors"),
-                        "license": "SIL Open Font License 1.1", "notices": [f"unicode-outline/{key}.txt"]})
+                        "license": spec.get("licenseName", "SIL Open Font License 1.1"),
+                        "notices": [f"unicode-outline/{key}.txt"]})
         if selected and key not in selected:
             if not (out / key / "index.css").is_file() or not (notices / f"{key}.txt").is_file():
                 raise ValueError(f"Generate all outline fonts before selecting a subset. Missing {key} assets.")
@@ -356,6 +358,9 @@ def build_outline_fonts(cache, selected=()):
             with ZipFile(io.BytesIO(downloaded)) as archive:
                 font_bytes = archive.read(spec["archiveFont"])
                 license_text = archive.read(spec["archiveLicense"])
+        elif "licenseNotice" in spec:
+            font_bytes = downloaded
+            license_text = (spec["licenseNotice"] + "\n").encode("utf-8")
         else:
             font_bytes = downloaded
             license_url = spec.get("license", f"{google_fonts}{google_directory}/OFL.txt")
@@ -369,7 +374,8 @@ def build_outline_fonts(cache, selected=()):
         if not cached.exists():
             cached.write_bytes(downloaded)
 
-        ranges = [(first, last, key) for first, last, name in blocks if name.startswith(tuple(spec["blocks"]))]
+        ranges = ([(first, last, key) for first, last in spec["ranges"]] if "ranges" in spec else
+                  [(first, last, key) for first, last, name in blocks if name.startswith(tuple(spec["blocks"]))])
         with TTFont(io.BytesIO(font_bytes), recalcTimestamp=False) as font, io.BytesIO() as prepared:
             if spec.get("dottedCircle") and 0x25CC not in font.getBestCmap():
                 add_dotted_circle(font)
@@ -405,6 +411,12 @@ def build_outline_fonts(cache, selected=()):
                     record.string = f"{family} Regular"
                 elif record.nameID in {3, 6, 20, 25}:
                     record.string = postscript_name
+            if "CFF " in font:
+                cff = font["CFF "].cff
+                cff.fontNames[0] = postscript_name
+                top_dict = cff.topDictIndex[0]
+                top_dict.FamilyName = family
+                top_dict.FullName = f"{family} Regular"
             font.save(prepared)
             chunk_size = FONT_CHUNK if spec.get("chunked") else max(points) - min(points) + 1
             write_font_subsets(out / key, family, [(prepared.getvalue(), ranges)], points=points,

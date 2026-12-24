@@ -1736,5 +1736,115 @@
     "notices": [
       "unicode-outline/tulu-tigalari.txt"
     ]
+  },
+  {
+    "name": "Noto Sans Gurung Khema",
+    "families": [
+      "ToolBench Outline gurung-khema"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/gurung-khema.txt"
+    ]
+  },
+  {
+    "name": "Noto Serif Ol Onal",
+    "families": [
+      "ToolBench Outline ol-onal"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/ol-onal.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Indic Siyaq Numbers",
+    "families": [
+      "ToolBench Outline indic-siyaq"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/indic-siyaq.txt"
+    ]
+  },
+  {
+    "name": "Noto Serif Ottoman Siyaq",
+    "families": [
+      "ToolBench Outline ottoman-siyaq"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/ottoman-siyaq.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans PhagsPa",
+    "families": [
+      "ToolBench Outline phags-pa"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/phags-pa.txt"
+    ]
+  },
+  {
+    "name": "Kanchenjunga",
+    "families": [
+      "ToolBench Outline kirat-rai"
+    ],
+    "credit": "SIL Global",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/kirat-rai.txt"
+    ]
+  },
+  {
+    "name": "Kedebideri",
+    "families": [
+      "ToolBench Outline beria-erfe"
+    ],
+    "credit": "SIL Global",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/beria-erfe.txt"
+    ]
+  },
+  {
+    "name": "Andika",
+    "families": [
+      "ToolBench Outline andika"
+    ],
+    "credit": "SIL Global",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/andika.txt"
+    ]
+  },
+  {
+    "name": "Catrinity",
+    "families": [
+      "ToolBench Outline catrinity"
+    ],
+    "credit": "Alexander Lange",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/catrinity.txt"
+    ]
+  },
+  {
+    "name": "Quivira",
+    "families": [
+      "ToolBench Outline quivira"
+    ],
+    "credit": "Alexander Lange",
+    "license": "Public domain",
+    "notices": [
+      "unicode-outline/quivira.txt"
+    ]
   }
 ]

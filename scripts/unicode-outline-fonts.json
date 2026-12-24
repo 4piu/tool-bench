@@ -1286,7 +1286,9 @@
       "source": "https://fonts.zeoseven.com/items/2403/",
       "font": "https://raw.githubusercontent.com/mkpoli/jurchen-input/6360ed7a22b06c6fa05b390fa5a914ea400a908a/data/alari/AlariXuwasunJurchen-Regular.otf",
       "sha256": "41c71fc276e80044034e9719779c7cbcb2ec9f4329e49eae9e37d27b06469df7",
-      "blocks": ["Jurchen"],
+      "blocks": [
+        "Jurchen"
+      ],
       "license": "https://raw.githubusercontent.com/mkpoli/jurchen-input/6360ed7a22b06c6fa05b390fa5a914ea400a908a/app/public/fonts/OFL-AlariXuwasunJurchen.txt",
       "credit": "Sulfa, Dooran, and Raxon7"
     },
@@ -1295,7 +1297,9 @@
       "source": "https://github.com/notofonts/mongolian/releases/tag/NotoSansMongolian-v3.103",
       "font": "https://github.com/notofonts/mongolian/releases/download/NotoSansMongolian-v3.103/NotoSansMongolian-v3.103.zip",
       "sha256": "10f9066fe5cedcaa41c17d471bcadc7fb22880ce81ff2c06578671768ff44fbb",
-      "blocks": ["Mongolian"],
+      "blocks": [
+        "Mongolian"
+      ],
       "archiveFont": "NotoSansMongolian/hinted/ttf/NotoSansMongolian-Regular.ttf",
       "archiveLicense": "OFL.txt"
     },
@@ -1304,7 +1308,9 @@
       "source": "https://github.com/slavonic/Mezenets/tree/24a7a64afd6a425caa27e0e217dc3a7168bbf841",
       "font": "https://raw.githubusercontent.com/slavonic/Mezenets/24a7a64afd6a425caa27e0e217dc3a7168bbf841/fonts/ttf/Mezenets-Regular.ttf",
       "sha256": "1dc0c0889505e7b989d79a6a4e6105ede5aec1b7a25398469a25c338bebc6fb5",
-      "blocks": ["Znamenny Musical Notation"],
+      "blocks": [
+        "Znamenny Musical Notation"
+      ],
       "license": "https://raw.githubusercontent.com/slavonic/Mezenets/24a7a64afd6a425caa27e0e217dc3a7168bbf841/OFL.txt",
       "credit": "The Mezenets Authors"
     },
@@ -1313,10 +1319,239 @@
       "source": "https://github.com/TantryTuluFonts/Mallige_unicode/tree/be241ec0735e019d500b7d812664218a4ec0879b",
       "font": "https://raw.githubusercontent.com/TantryTuluFonts/Mallige_unicode/be241ec0735e019d500b7d812664218a4ec0879b/Mallige_Unicode_v2.ttf",
       "sha256": "73f5ff743fe3eb4bd2fc998841c51ab0764e20006ca0d526ac35c23fd27506fd",
-      "blocks": ["Tulu-Tigalari"],
+      "blocks": [
+        "Tulu-Tigalari"
+      ],
       "license": "https://raw.githubusercontent.com/TantryTuluFonts/Mallige_unicode/be241ec0735e019d500b7d812664218a4ec0879b/OFL.txt",
       "credit": "Prahlad Prasad Tantry",
       "dottedCircle": true
+    },
+    "gurung-khema": {
+      "source": "https://github.com/notofonts/gurung-khema/releases/tag/NotoSansGurungKhema-v1.000",
+      "font": "https://github.com/notofonts/gurung-khema/releases/download/NotoSansGurungKhema-v1.000/NotoSansGurungKhema-v1.000.zip",
+      "blocks": [
+        "Gurung Khema"
+      ],
+      "archiveFont": "NotoSansGurungKhema/hinted/ttf/NotoSansGurungKhema-Regular.ttf",
+      "archiveLicense": "OFL.txt",
+      "name": "Noto Sans Gurung Khema",
+      "sha256": "27b8095c10c3ca5ab127c44c14041696b5f39d8709879f6ea9799c9d6c5070c5"
+    },
+    "ol-onal": {
+      "source": "https://github.com/notofonts/ol-onal/releases/tag/NotoSerifOlOnal-v1.000",
+      "font": "https://github.com/notofonts/ol-onal/releases/download/NotoSerifOlOnal-v1.000/NotoSerifOlOnal-v1.000.zip",
+      "blocks": [
+        "Ol Onal"
+      ],
+      "archiveFont": "NotoSerifOlOnal/hinted/ttf/NotoSerifOlOnal-Regular.ttf",
+      "archiveLicense": "OFL.txt",
+      "name": "Noto Serif Ol Onal",
+      "sha256": "61bd88936bb2bdc24864c264e76eabb2d91df1eef827e3cfe9008e90f5c43b3f"
+    },
+    "indic-siyaq": {
+      "source": "https://github.com/notofonts/indic-siyaq-numbers/releases/tag/NotoSansIndicSiyaqNumbers-v2.002",
+      "font": "https://github.com/notofonts/indic-siyaq-numbers/releases/download/NotoSansIndicSiyaqNumbers-v2.002/NotoSansIndicSiyaqNumbers-v2.002.zip",
+      "blocks": [
+        "Indic Siyaq Numbers"
+      ],
+      "archiveFont": "NotoSansIndicSiyaqNumbers/hinted/ttf/NotoSansIndicSiyaqNumbers-Regular.ttf",
+      "archiveLicense": "../OFL.txt",
+      "name": "Noto Sans Indic Siyaq Numbers",
+      "sha256": "68f41d31c85653a9c45d6d7e903c4329a791aee3a8559c2d19ecc88fa28090ae"
+    },
+    "ottoman-siyaq": {
+      "source": "https://github.com/notofonts/ottoman-siyaq-numbers/releases/tag/NotoSerifOttomanSiyaq-v1.006",
+      "font": "https://github.com/notofonts/ottoman-siyaq-numbers/releases/download/NotoSerifOttomanSiyaq-v1.006/NotoSerifOttomanSiyaq-v1.006.zip",
+      "blocks": [
+        "Ottoman Siyaq Numbers"
+      ],
+      "archiveFont": "NotoSerifOttomanSiyaq/hinted/ttf/NotoSerifOttomanSiyaq-Regular.ttf",
+      "archiveLicense": "OFL.txt",
+      "name": "Noto Serif Ottoman Siyaq",
+      "sha256": "e5fdc7649582757942504e81b5bf29d03c9c5327bd61b2732297cb6a3afae856"
+    },
+    "phags-pa": {
+      "source": "https://github.com/notofonts/phags-pa/releases/tag/NotoSansPhagsPa-v2.004",
+      "font": "https://github.com/notofonts/phags-pa/releases/download/NotoSansPhagsPa-v2.004/NotoSansPhagsPa-v2.004.zip",
+      "blocks": [
+        "Phags-pa"
+      ],
+      "archiveFont": "NotoSansPhagsPa/hinted/ttf/NotoSansPhagsPa-Regular.ttf",
+      "archiveLicense": "OFL.txt",
+      "name": "Noto Sans PhagsPa",
+      "sha256": "ad1d57202a3d71241822d984d53b4f458a89fa403c73e56010ea65fb367a9299"
+    },
+    "kirat-rai": {
+      "source": "https://github.com/silnrsi/font-kanchenjunga/releases/tag/v2.001",
+      "font": "https://github.com/silnrsi/font-kanchenjunga/releases/download/v2.001/Kanchenjunga-2.001.zip",
+      "blocks": [
+        "Kirat Rai"
+      ],
+      "credit": "SIL Global",
+      "archiveFont": "Kanchenjunga-2.001/Kanchenjunga-Regular.ttf",
+      "archiveLicense": "Kanchenjunga-2.001/OFL.txt",
+      "name": "Kanchenjunga",
+      "sha256": "45609f8cc90d4733d3d1665346d359afc1a659def340d0f369121af034322ef9"
+    },
+    "beria-erfe": {
+      "source": "https://github.com/silnrsi/font-kedebideri/releases/tag/v3.001",
+      "font": "https://github.com/silnrsi/font-kedebideri/releases/download/v3.001/Kedebideri-3.001.zip",
+      "blocks": [
+        "Beria Erfe"
+      ],
+      "credit": "SIL Global",
+      "archiveFont": "Kedebideri-3.001/Kedebideri-Regular.ttf",
+      "archiveLicense": "Kedebideri-3.001/OFL.txt",
+      "name": "Kedebideri",
+      "sha256": "f95907a8c39c68d557c2264fcf593a858eb4751cd5e0c3c7c53e1ef354444064"
+    },
+    "andika": {
+      "source": "https://github.com/silnrsi/font-andika/releases/tag/v7.000",
+      "font": "https://github.com/silnrsi/font-andika/releases/download/v7.000/Andika-7.000.zip",
+      "blocks": [
+        "Combining Diacritical Marks Extended",
+        "Cyrillic Extended-C",
+        "Combining Diacritical Marks for Symbols",
+        "Supplemental Punctuation",
+        "Latin Extended-D",
+        "Latin Extended-G",
+        "Cyrillic Extended-D"
+      ],
+      "credit": "SIL Global",
+      "archiveFont": "Andika-7.000/Andika-Regular.ttf",
+      "archiveLicense": "Andika-7.000/OFL.txt",
+      "name": "Andika",
+      "sha256": "27484fdc98d0d63f90407f8266e28295f6fb16d2b13c5024df0214f17152919a"
+    },
+    "catrinity": {
+      "name": "Catrinity",
+      "source": "https://catrinity-font.de/",
+      "font": "https://catrinity-font.de/downloads/Catrinity.otf",
+      "sha256": "a2d923b9f6caa6215674a7b92bc55ca32859126d1e7c67dcdcfd47a81ed4fb95",
+      "ranges": [
+        [717, 717],
+        [728, 728],
+        [731, 731],
+        [1368, 1368],
+        [1419, 1420],
+        [1480, 1481],
+        [2191, 2191],
+        [2199, 2199],
+        [6849, 6852],
+        [6863, 6896],
+        [7674, 7674],
+        [8215, 8215],
+        [8219, 8219],
+        [8223, 8223],
+        [8227, 8228],
+        [8241, 8241],
+        [8244, 8244],
+        [8246, 8248],
+        [8253, 8257],
+        [8259, 8259],
+        [8261, 8262],
+        [8266, 8272],
+        [8274, 8286],
+        [8335, 8335],
+        [8349, 8351],
+        [8385, 8388],
+        [8400, 8412],
+        [8417, 8417],
+        [8422, 8427],
+        [8689, 8690],
+        [8976, 8976],
+        [8985, 8985],
+        [8992, 8993],
+        [9014, 9082],
+        [9109, 9109],
+        [9115, 9134],
+        [9138, 9143],
+        [9180, 9185],
+        [9200, 9200],
+        [9255, 9257],
+        [10186, 10186],
+        [10190, 10191],
+        [11022, 11025],
+        [11158, 11158],
+        [11262, 11262],
+        [11311, 11311],
+        [11359, 11359],
+        [11790, 11794],
+        [11798, 11798],
+        [11800, 11809],
+        [11814, 11815],
+        [11818, 11833],
+        [11836, 11836],
+        [11839, 11869],
+        [11872, 11875],
+        [42752, 42783],
+        [42958, 42959],
+        [42962, 42962],
+        [42964, 42964],
+        [42973, 42973],
+        [42978, 42978],
+        [42993, 42993],
+        [43884, 43885],
+        [65532, 65532],
+        [67515, 67519],
+        [67904, 67929],
+        [69314, 69319],
+        [69328, 69328],
+        [69370, 69371],
+        [118010, 118012],
+        [118458, 118480],
+        [118482, 118484],
+        [118493, 118525],
+        [120486, 120486],
+        [121600, 121628],
+        [122655, 122660],
+        [122667, 122753],
+        [122768, 122774],
+        [122829, 122879],
+        [122954, 122954],
+        [122988, 122988],
+        [127406, 127406],
+        [128683, 128684],
+        [128686, 128689],
+        [128691, 128691],
+        [128695, 128696],
+        [128699, 128699],
+        [128701, 128702],
+        [128706, 128709],
+        [128720, 128721],
+        [128732, 128732],
+        [128734, 128735],
+        [128747, 128748],
+        [128887, 128890],
+        [128986, 128987],
+        [129008, 129023],
+        [129202, 129211],
+        [129216, 129217],
+        [129232, 129240],
+        [129620, 129623],
+        [129675, 129675],
+        [129769, 129771],
+        [129785, 129786],
+        [130042, 130042]
+      ],
+      "license": "https://catrinity-font.de/downloads/Catrinity-OFL.txt",
+      "credit": "Alexander Lange"
+    },
+    "quivira": {
+      "name": "Quivira",
+      "source": "https://www.quivira-font.com/",
+      "font": "https://raw.githubusercontent.com/GravityPDF/mpdf-core-fonts/76b7d7a85a399f81fcda266aaf27a5fa026e4d4e/Quivira.otf",
+      "sha256": "1bd014113883716a090e4332d088cb7544233de987de59bf38782dd099483abe",
+      "ranges": [
+        [2070, 2073],
+        [2075, 2083],
+        [2085, 2087],
+        [2089, 2093],
+        [127462, 127487]
+      ],
+      "licenseName": "Public domain",
+      "licenseNotice": "Alexander Lange declares Quivira and its existing characters to be in the public domain. See https://www.quivira-font.com/.",
+      "credit": "Alexander Lange"
     }
   }
 }

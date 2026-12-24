@@ -20,6 +20,7 @@ const coverage: PreviewCoverage = {
 };
 
 let measurementContext: CanvasRenderingContext2D | null | undefined;
+const verticalFamilies = new Set(["ToolBench Outline mongolian", "ToolBench Outline phags-pa"]);
 
 type Props = {
     character: UnicodeCharacter;
@@ -41,7 +42,7 @@ export const UnicodeGlyph = React.memo(function UnicodeGlyph({character, large =
     const family = regionalRange ? hanRegionalFamily : range ? coverage.faceFamilies[range[2]] : undefined;
     const width = family && coverage.fittedWidths[codePoint];
     const combining = presentation === "combining";
-    const vertical = family === "ToolBench Outline mongolian";
+    const vertical = family !== undefined && verticalFamilies.has(family);
     const fitTile = tile && (combining || Boolean(findRange(coverage.fittedTiles, codePoint)));
     const alignInk = (centerInk || fitTile) && !vertical;
     const glyph = (combining ? "\u25cc" : "") + String.fromCodePoint(codePoint);

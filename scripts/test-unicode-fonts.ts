@@ -165,7 +165,7 @@ function assertCoverage(coverage: PreviewCoverage) {
         assert.equal(firstBundledFont(coverage, codePoint), "Noto Serif Hentaigana", codePointLabel(codePoint));
     }
     assert.equal(firstBundledFont(coverage, 0x3042), "Noto Sans JP", "Hiragana should use an outline font");
-    assert.equal(firstBundledFont(coverage, 0x4e00), "ToolBench Jigmo", "Basic Han should use Jigmo");
+    assert.equal(firstBundledFont(coverage, 0x4e00), "Noto Sans JP", "Use the bundled sans face for common Han");
     assert.equal(firstBundledFont(coverage, 0x95f5), "ToolBench Jigmo", "Use an outline for U+95F5");
     assert.equal(firstBundledFont(coverage, 0x3400), "ToolBench Jigmo", "Extension A should use Jigmo");
     assert.equal(firstBundledFont(coverage, 0x20838), "ToolBench Jigmo", "Preserve new Extension B coverage");
@@ -195,7 +195,17 @@ function assertCoverage(coverage: PreviewCoverage) {
         ["ToolBench Outline jurchen", [0x18e00, 0x19191]],
         ["ToolBench Outline mongolian", [0x1800, 0x1830]],
         ["ToolBench Outline znamenny", [0x1cf00, 0x1cf50]],
-        ["ToolBench Outline tulu-tigalari", [0x113b4, 0x113c2]]
+        ["ToolBench Outline tulu-tigalari", [0x113b4, 0x113c2]],
+        ["ToolBench Outline gurung-khema", [0x16100]],
+        ["ToolBench Outline ol-onal", [0x1e5d0]],
+        ["ToolBench Outline indic-siyaq", [0x1ec71]],
+        ["ToolBench Outline ottoman-siyaq", [0x1ed01]],
+        ["ToolBench Outline phags-pa", [0xa840]],
+        ["ToolBench Outline kirat-rai", [0x16d40]],
+        ["ToolBench Outline beria-erfe", [0x16ea0]],
+        ["ToolBench Outline andika", [0x1c89]],
+        ["ToolBench Outline catrinity", [0x0558, 0x1ac1]],
+        ["ToolBench Outline quivira", [0x0816]]
     ] as const) {
         for (const point of points) assert.equal(firstBundledFont(coverage, point), family, codePointLabel(point));
     }
