@@ -3,7 +3,6 @@ import BrightnessAutoIcon from "@mui/icons-material/BrightnessAuto";
 import CheckIcon from "@mui/icons-material/Check";
 import CloseIcon from "@mui/icons-material/Close";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
-import HomeIcon from "@mui/icons-material/Home";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import SearchIcon from "@mui/icons-material/Search";
 import TranslateIcon from "@mui/icons-material/Translate";
@@ -360,13 +359,19 @@ const App = () => {
         <Box sx={{minHeight: "100dvh", display: "flex", flexDirection: "column"}}>
             <AppBar position="sticky" elevation={0} sx={{borderBottom: 1, borderColor: "divider"}}>
                 <Toolbar>
-                    {activeTool !== "home" && (
-                        <IconButton color="inherit" edge="start" onClick={() => selectTool("home")} sx={{mr: 1}}>
-                            <HomeIcon/>
-                        </IconButton>
-                    )}
-                    <Typography variant="h6" sx={{display: {xs: "none", sm: "block"}, flex: 1}}>ToolBench</Typography>
-                    <Box sx={{display: {xs: "block", sm: "none"}, flex: 1}}/>
+                    <Box component="a" href="#" aria-label="ToolBench" sx={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 1,
+                        mr: "auto",
+                        color: "inherit",
+                        textDecoration: "none"
+                    }}>
+                        <img src={`${import.meta.env.BASE_URL}favicon.png`} alt="" width={32} height={32}/>
+                        <Typography component="span" variant="h6" sx={{display: {xs: "none", sm: "block"}}}>
+                            ToolBench
+                        </Typography>
+                    </Box>
                     <SearchIcon sx={{ml: 2, mr: 1, display: {xs: "none", sm: "block"}}}/>
                     <ToolSearch activeTool={activeTool} onSelectTool={selectTool}/>
                     <LanguageToggle/>
