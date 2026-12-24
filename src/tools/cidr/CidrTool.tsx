@@ -133,19 +133,20 @@ const CidrTool = () => {
                     <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
                         <TextField
                             label={t("cidr.rangeToCidr.startIp")}
-                            placeholder="192.168.1.5"
+                            placeholder={t("cidr.addressExamples", {v4: "192.0.2.0", v6: "2001:db8::"})}
                             value={startInput}
                             onChange={event => setStartInput(event.target.value)}
                             fullWidth
-                            slotProps={{ inputLabel: { shrink: true }, htmlInput: { spellCheck: false } }}
+                            slotProps={{ inputLabel: { shrink: true }, htmlInput: { dir: "ltr", spellCheck: false } }}
                         />
                         <TextField
                             label={t("cidr.rangeToCidr.endIp")}
-                            placeholder="192.168.1.20"
+                            placeholder={t("cidr.addressExamples", {v4: "192.0.2.255", v6: "2001:db8::ff"})}
+                            helperText={t("cidr.rangeToCidr.sameVersionHelp")}
                             value={endInput}
                             onChange={event => setEndInput(event.target.value)}
                             fullWidth
-                            slotProps={{ inputLabel: { shrink: true }, htmlInput: { spellCheck: false } }}
+                            slotProps={{ inputLabel: { shrink: true }, htmlInput: { dir: "ltr", spellCheck: false } }}
                         />
                     </Stack>
                     {rangeResult && "error" in rangeResult && <Alert severity="error">{rangeResult.error}</Alert>}
@@ -187,11 +188,11 @@ const CidrTool = () => {
                     <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>{t("cidr.cidrToRange.heading")}</Typography>
                     <TextField
                         label={t("cidr.cidrToRange.input")}
-                        placeholder="192.168.1.0/24"
+                        placeholder={t("cidr.addressExamples", {v4: "192.0.2.0/24", v6: "2001:db8::/120"})}
                         value={cidrInput}
                         onChange={event => setCidrInput(event.target.value)}
                         fullWidth
-                        slotProps={{ inputLabel: { shrink: true }, htmlInput: { spellCheck: false } }}
+                        slotProps={{ inputLabel: { shrink: true }, htmlInput: { dir: "ltr", spellCheck: false } }}
                     />
                     {cidrResult && "error" in cidrResult && <Alert severity="error">{cidrResult.error}</Alert>}
                     {cidrResult && "details" in cidrResult && (() => {

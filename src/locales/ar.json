@@ -935,6 +935,7 @@
     "close": "إغلاق"
   },
   "cidr": {
+    "addressExamples": "{{v4}} أو {{v6}}",
     "title": "حاسبة CIDR",
     "description": "حوّل نطاق عناوين IP إلى أصغر مجموعة من كتل CIDR، أو وسّع كتلة CIDR إلى نطاق عناوينها. يدعم IPv4 وIPv6.",
     "error": {
@@ -944,7 +945,7 @@
       "startAfterEnd": "يجب ألا يكون عنوان البداية بعد عنوان النهاية."
     },
     "maskConvert": {
-      "heading": "قناع الشبكة ↔ طول البادئة",
+      "heading": "قناع شبكة IPv4 ↔ طول البادئة",
       "prefixLength": "طول البادئة (CIDR)",
       "netmask": "قناع الشبكة",
       "prefixHelp": "0–32",
@@ -953,6 +954,7 @@
       "invalidNetmask": "أدخل قناع شبكة IPv4 متجاورًا صالحًا، مثل 255.255.255.0."
     },
     "rangeToCidr": {
+      "sameVersionHelp": "استخدم IPv4 لكلا العنوانين أو IPv6 لكليهما.",
       "heading": "نطاق IP → CIDR",
       "startIp": "عنوان IP للبداية",
       "endIp": "عنوان IP للنهاية",

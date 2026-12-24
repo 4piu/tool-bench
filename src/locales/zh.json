@@ -935,6 +935,7 @@
     "close": "关闭"
   },
   "cidr": {
+    "addressExamples": "{{v4}} 或 {{v6}}",
     "title": "CIDR 计算器",
     "description": "将 IP 地址范围转换为最少数量的 CIDR 块，或将 CIDR 块展开为其地址范围。支持 IPv4 和 IPv6。",
     "error": {
@@ -944,7 +945,7 @@
       "startAfterEnd": "起始地址不能晚于结束地址。"
     },
     "maskConvert": {
-      "heading": "子网掩码 ↔ 前缀长度",
+      "heading": "IPv4 子网掩码 ↔ 前缀长度",
       "prefixLength": "前缀长度（CIDR）",
       "netmask": "子网掩码",
       "prefixHelp": "0–32",
@@ -953,6 +954,7 @@
       "invalidNetmask": "请输入有效的连续 IPv4 子网掩码，例如 255.255.255.0。"
     },
     "rangeToCidr": {
+      "sameVersionHelp": "两个地址必须同为 IPv4 或同为 IPv6。",
       "heading": "IP 范围 → CIDR",
       "startIp": "起始 IP",
       "endIp": "结束 IP",

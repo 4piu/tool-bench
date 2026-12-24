@@ -733,6 +733,7 @@
     "close": "Close"
   },
   "cidr": {
+    "addressExamples": "{{v4}} or {{v6}}",
     "title": "CIDR Calculator",
     "description": "Convert an IP address range into minimal CIDR blocks, or expand a CIDR block into its address range. Supports IPv4 and IPv6.",
     "error": {
@@ -742,7 +743,7 @@
       "startAfterEnd": "Start address must not be after the end address."
     },
     "maskConvert": {
-      "heading": "Netmask ↔ Prefix Length",
+      "heading": "IPv4 netmask ↔ prefix length",
       "prefixLength": "Prefix length (CIDR)",
       "netmask": "Netmask",
       "prefixHelp": "0–32",
@@ -751,6 +752,7 @@
       "invalidNetmask": "Enter a valid contiguous IPv4 netmask, e.g. 255.255.255.0."
     },
     "rangeToCidr": {
+      "sameVersionHelp": "Use IPv4 for both addresses or IPv6 for both.",
       "heading": "IP Range → CIDR",
       "startIp": "Start IP",
       "endIp": "End IP",

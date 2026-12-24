@@ -935,6 +935,7 @@
     "close": "Fermer"
   },
   "cidr": {
+    "addressExamples": "{{v4}} ou {{v6}}",
     "title": "Calculateur CIDR",
     "description": "Convertissez une plage d'adresses IP en blocs CIDR minimaux, ou développez un bloc CIDR en sa plage d'adresses. Prend en charge IPv4 et IPv6.",
     "error": {
@@ -944,7 +945,7 @@
       "startAfterEnd": "L'adresse de début ne doit pas être postérieure à l'adresse de fin."
     },
     "maskConvert": {
-      "heading": "Masque de sous-réseau ↔ Longueur de préfixe",
+      "heading": "Masque IPv4 ↔ longueur du préfixe",
       "prefixLength": "Longueur de préfixe (CIDR)",
       "netmask": "Masque de sous-réseau",
       "prefixHelp": "0–32",
@@ -953,6 +954,7 @@
       "invalidNetmask": "Saisissez un masque de sous-réseau IPv4 contigu valide, par ex. 255.255.255.0."
     },
     "rangeToCidr": {
+      "sameVersionHelp": "Utilisez IPv4 pour les deux adresses ou IPv6 pour les deux.",
       "heading": "Plage IP → CIDR",
       "startIp": "IP de début",
       "endIp": "IP de fin",
