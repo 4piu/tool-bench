@@ -26,6 +26,8 @@
   "unicode": {
     "fontCredits": {"title": "字体署名与许可证", "close": "关闭", "loading": "正在加载许可证文本…", "loadFailed": "无法加载许可证文本。请直接打开许可声明。", "regionalHan": "此字体包含以下语言或地区的汉字字形：{{regions}}。"},
     "copyCodePoint": "复制 {{code}}",
+    "dataVersion": "Unicode 数据版本 {{version}}",
+    "addedInVersion": "收录于 Unicode",
     "details": "详情",
     "detailsLoading": "正在加载详情…",
     "detailsUnavailable": "无法加载详情",

@@ -26,6 +26,8 @@
   "unicode": {
     "fontCredits": {"title": "Créditos y licencias de fuentes", "close": "Cerrar", "loading": "Cargando el texto de la licencia…", "loadFailed": "No se pudo cargar el texto de la licencia. Abre el aviso directamente.", "regionalHan": "Esta fuente incluye formas regionales de los caracteres han para {{regions}}."},
     "copyCodePoint": "Copiar {{code}}",
+    "dataVersion": "Versión de los datos de Unicode {{version}}",
+    "addedInVersion": "Añadido en Unicode",
     "details": "Detalles",
     "detailsLoading": "Cargando detalles…",
     "detailsUnavailable": "Detalles no disponibles",

@@ -26,6 +26,8 @@
   "unicode": {
     "fontCredits": {"title": "Font credits and licenses", "close": "Close", "loading": "Loading license text…", "loadFailed": "Couldn’t load the license text. Open the notice directly.", "regionalHan": "This font contains regional Han forms for {{regions}}."},
     "copyCodePoint": "Copy {{code}}",
+    "dataVersion": "Unicode data version {{version}}",
+    "addedInVersion": "Added in Unicode",
     "details": "Details",
     "detailsLoading": "Loading details…",
     "detailsUnavailable": "Details unavailable",

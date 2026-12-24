@@ -37,10 +37,11 @@ function mergeRanges(ranges: Range[]) {
     return merged;
 }
 
-const [namesText, aliasesText, blocksText, categoriesText, propertiesText, scriptsText, propertyAliases, emojiText, emojiTest, license] = await Promise.all([
+const [namesText, aliasesText, blocksText, agesText, categoriesText, propertiesText, scriptsText, propertyAliases, emojiText, emojiTest, license] = await Promise.all([
     download("extracted/DerivedName.txt"),
     download("NameAliases.txt"),
     download("Blocks.txt"),
+    download("DerivedAge.txt"),
     download("extracted/DerivedGeneralCategory.txt"),
     download("DerivedCoreProperties.txt"),
     download("Scripts.txt"),
@@ -66,6 +67,21 @@ if (!names.length || names.some(([first], index) => index > 0 && first <= names[
 }
 
 const blocks = records(blocksText).map(([points, name]) => [...range(points), name]);
+const ages: [first: number, last: number, version: string][] = records(agesText).map(([points, age]) => [...range(points), age]);
+ages.sort(([left], [right]) => left - right);
+if (ages.some(([first, last, age], index) => !/^\d+\.\d+$/.test(age) || last < first ||
+    (index > 0 && first <= ages[index - 1][1]))) {
+    throw new Error("Derived Age contains invalid or overlapping ranges");
+}
+let ageIndex = 0;
+for (const [first, last] of names) {
+    for (let point = first; point <= last;) {
+        while (ages[ageIndex]?.[1] < point) ageIndex++;
+        const age = ages[ageIndex];
+        if (!age || age[0] > point) throw new Error(`Missing Unicode age for U+${point.toString(16)}`);
+        point = age[1] + 1;
+    }
+}
 const categories = records(categoriesText);
 const categoryRanges: NamedRange[] = categories.map(([points, category]) => [...range(points), category]);
 categoryRanges.sort(([left], [right]) => left - right);
@@ -124,7 +140,7 @@ if (!emojiMembership.size) throw new Error("Missing Basic Emoji group assignment
 const emojiClassification = [...emojiMembership].sort(([left], [right]) => left - right)
     .map(([point, [group, subgroup]]) => [point, point, group, subgroup]);
 const data = {
-    version, names: categorizedNames, aliases: [...aliases], blocks, invisible, marks, scripts, scriptCodes, emoji, emojiVariation,
+    version, names: categorizedNames, aliases: [...aliases], blocks, ages, invisible, marks, scripts, scriptCodes, emoji, emojiVariation,
     emojiGroups, emojiSubgroups, emojiClassification
 };
 

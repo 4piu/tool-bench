@@ -26,6 +26,8 @@
   "unicode": {
     "fontCredits": {"title": "Crédits et licences des polices", "close": "Fermer", "loading": "Chargement du texte de la licence…", "loadFailed": "Impossible de charger le texte de la licence. Ouvrez la notice directement.", "regionalHan": "Cette police contient des formes régionales des caractères han pour {{regions}}."},
     "copyCodePoint": "Copier {{code}}",
+    "dataVersion": "Version des données Unicode {{version}}",
+    "addedInVersion": "Ajouté dans Unicode",
     "details": "Détails",
     "detailsLoading": "Chargement des détails…",
     "detailsUnavailable": "Détails indisponibles",

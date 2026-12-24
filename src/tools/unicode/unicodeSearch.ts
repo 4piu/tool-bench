@@ -13,6 +13,7 @@ export type UnicodeBrowseScope = UnicodeCategory | `script:${string}` | `type:${
     | `emoji-group:${number}` | `emoji-subgroup:${number}`;
 export type UnicodeScope = UnicodeBrowseScope | "all";
 export type UnicodeCatalog = {
+    version: string;
     counts: Partial<Record<UnicodeBrowseScope, number>>;
     scripts: string[];
     scriptCodes: Record<string, string>;
@@ -34,6 +35,7 @@ export type UnicodeData = {
     names: NamedRange[];
     aliases: [codePoint: number, names: string[]][];
     blocks: [first: number, last: number, name: string][];
+    ages: [first: number, last: number, version: string][];
     invisible: Range[];
     marks: Range[];
     scripts: [first: number, last: number, name: string][];
@@ -51,6 +53,7 @@ export type UnicodeCharacter = {
     block: string;
     presentation: "glyph" | "invisible" | "combining";
     generalCategory?: string;
+    age?: string;
     script?: string;
     emoji?: "default" | "variation";
     emojiStyle?: boolean;
@@ -199,6 +202,7 @@ export function createUnicodeSearch(data: UnicodeData) {
     });
 
     const catalog: UnicodeCatalog = {
+        version: data.version,
         counts,
         scripts: [...scripts],
         scriptCodes: data.scriptCodes,
@@ -232,6 +236,7 @@ export function createUnicodeSearch(data: UnicodeData) {
             name: range[2].replace("*", hex),
             hasAliases: aliases.has(codePoint) || Boolean(keywords[codePoint]),
             generalCategory: range[3],
+            age: findRange(data.ages, codePoint)?.[2],
             script: range[3][0] === "L" ? findRange(data.scripts, codePoint)?.[2] : undefined,
             emoji: emojiVariation.has(codePoint) ? "variation" : findRange(data.emoji, codePoint) ? "default" : undefined,
             emojiGroup: emojiClassification?.[2],

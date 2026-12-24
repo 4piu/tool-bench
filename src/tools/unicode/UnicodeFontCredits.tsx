@@ -84,7 +84,7 @@ const CreditItem = ({item}: {item: FontCredit}) => {
     );
 };
 
-export const UnicodeFontCredits = () => {
+export const UnicodeFontCredits = ({version}: {version?: string}) => {
     const {t} = useTranslation();
     const titleId = React.useId();
     const [open, setOpen] = React.useState(false);
@@ -99,6 +99,11 @@ export const UnicodeFontCredits = () => {
             <Dialog open={open} onClose={() => setOpen(false)} aria-labelledby={titleId} fullWidth maxWidth="sm" scroll="paper">
                 <DialogTitle id={titleId}>{title}</DialogTitle>
                 <DialogContent dividers>
+                    {version && (
+                        <Typography variant="body2" color="textSecondary" sx={{mb: 1.5}}>
+                            {t("unicode.dataVersion", {version})}
+                        </Typography>
+                    )}
                     {fontCredits.map(item => <CreditItem key={item.name} item={item}/>)}
                 </DialogContent>
                 <DialogActions>

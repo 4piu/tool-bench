@@ -51,11 +51,16 @@ for (const locale of locales) {
     assert(messages.placeholder.includes("han4") && messages.placeholder.includes("love"), "Search examples in " + locale);
     const labels = [messages.hanGlyphRegion, ...Object.values(messages.hanRegions), messages.previewUnavailable,
         messages.retryPreview, messages.searching, messages.copyCodePoint, messages.details, messages.fontCredits.regionalHan,
+        messages.dataVersion, messages.addedInVersion,
         ...Object.values(messages.detailFields),
         ...Object.values(messages.fontCredits)];
     assert(labels.every(label => typeof label === "string" && !/[?\uFFFD]/u.test(label)), "UTF-8 labels in " + locale);
 }
 assert.equal(expectTop("laugh", "😂", "emoji").match?.kind, "emoji");
+assert.equal(search.catalog.version, data.version);
+assert.equal(expectTop("U+0041", "A").age, "1.1");
+assert.equal(expectTop("U+1F600", "😀").age, "6.1");
+assert.equal(expectTop("U+18E00", "\u{18e00}").age, "18.0");
 assert.equal(expectTop("birthday", "🥳", "emoji", "fr").match?.kind, "emoji");
 expectTop("anniversaire", "🎂", "emoji", "fr");
 expectTop("生日", "🎂", "emoji", "zh");

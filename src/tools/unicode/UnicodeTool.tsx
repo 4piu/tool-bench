@@ -468,7 +468,7 @@ const UnicodeTool = () => {
                                 <FormControlLabel value="all" control={<Radio size="small"/>} label={t("unicode.allCharacters")}/>
                                 <FormControlLabel value="current" control={<Radio size="small"/>} label={t("unicode.currentFilter")}/>
                             </RadioGroup>
-                            <Box sx={{gridArea: "credits"}}><UnicodeFontCredits/></Box>
+                            <Box sx={{gridArea: "credits"}}><UnicodeFontCredits version={catalog?.version}/></Box>
                         </Box>
                         <Popper
                             open={open}
@@ -654,6 +654,12 @@ const UnicodeTool = () => {
                                         <Box>
                                             <Typography variant="caption" component="dt" color="textSecondary">{t("unicode.writingSystem")}</Typography>
                                             <Typography variant="body2" component="dd" sx={{m: 0}}><UnicodeName name={names.script(selected.script)}/></Typography>
+                                        </Box>
+                                    )}
+                                    {selected.age && (
+                                        <Box>
+                                            <Typography variant="caption" component="dt" color="textSecondary">{t("unicode.addedInVersion")}</Typography>
+                                            <Typography variant="body2" component="dd" sx={{m: 0}}><bdi>{selected.age}</bdi></Typography>
                                         </Box>
                                     )}
                                 </Box>

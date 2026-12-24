@@ -26,6 +26,8 @@
   "unicode": {
     "fontCredits": {"title": "اعتمادات الخطوط وتراخيصها", "close": "إغلاق", "loading": "جارٍ تحميل نص الترخيص…", "loadFailed": "تعذّر تحميل نص الترخيص. افتح الإشعار مباشرةً.", "regionalHan": "يضم هذا الخط أشكالًا إقليمية لمحارف هان تشمل {{regions}}."},
     "copyCodePoint": "نسخ {{code}}",
+    "dataVersion": "إصدار بيانات يونيكود {{version}}",
+    "addedInVersion": "أُضيف في يونيكود",
     "details": "التفاصيل",
     "detailsLoading": "جارٍ تحميل التفاصيل…",
     "detailsUnavailable": "التفاصيل غير متاحة",

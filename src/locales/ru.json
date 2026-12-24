@@ -26,6 +26,8 @@
   "unicode": {
     "fontCredits": {"title": "Авторы и лицензии шрифтов", "close": "Закрыть", "loading": "Загрузка текста лицензии…", "loadFailed": "Не удалось загрузить текст лицензии. Откройте уведомление напрямую.", "regionalHan": "Этот шрифт содержит региональные формы иероглифов для следующих регионов и языков: {{regions}}."},
     "copyCodePoint": "Скопировать {{code}}",
+    "dataVersion": "Версия данных Unicode {{version}}",
+    "addedInVersion": "Добавлено в Unicode",
     "details": "Подробности",
     "detailsLoading": "Загрузка сведений…",
     "detailsUnavailable": "Сведения недоступны",
