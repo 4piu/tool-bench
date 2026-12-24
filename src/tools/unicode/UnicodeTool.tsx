@@ -534,13 +534,13 @@ const UnicodeTool = () => {
                                                 sx={{
                                                     alignSelf: "stretch", display: "grid", alignItems: "center",
                                                     gridTemplateColumns: "2.25rem minmax(0, 1fr) auto",
-                                                    gap: {xs: 0.5, sm: 1}, px: 1, py: 0.5, m: 0.25,
+                                                    gap: {xs: 0.5, sm: 1}, px: 1, py: 0.25, m: 0.25,
                                                     borderRadius: 1, cursor: "pointer",
                                                     bgcolor: index === active ? "action.selected" : undefined,
                                                     "&:hover": {bgcolor: index === active ? "action.selected" : "action.hover"}
                                                 }}
                                             >
-                                                <UnicodeGlyph character={character} emojiStyle={isEmojiScope(scope) || character.emojiStyle}/>
+                                                <UnicodeGlyph character={character} tile emojiStyle={isEmojiScope(scope) || character.emojiStyle}/>
                                                 <Box sx={{minWidth: 0, textAlign: "start"}}>
                                                     <Typography variant="body2" dir="auto" noWrap title={character.match?.text || character.name}>
                                                         {character.match?.text || character.name}
@@ -709,7 +709,7 @@ const UnicodeTool = () => {
                                             bgcolor: character.codePoint === selected?.codePoint ? "action.selected" : undefined
                                         }}
                                     >
-                                        <UnicodeGlyph character={character} centerInk emojiStyle={character.emojiStyle}/>
+                                        <UnicodeGlyph character={character} tile centerInk emojiStyle={character.emojiStyle}/>
                                     </IconButton>
                                 </Tooltip>
                             ))}
