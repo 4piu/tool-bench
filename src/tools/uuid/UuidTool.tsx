@@ -5,7 +5,7 @@ import type {SelectChangeEvent} from "@mui/material/Select";
 import {useTranslation} from "react-i18next";
 import {copyText, downloadText} from "../shared/browser";
 import {useLocalStorageState} from "../shared/hooks";
-import {ActionRow, ToolHeader, ToolSurface} from "../shared/ToolScaffold";
+import {ActionRow, ToolSurface} from "../shared/ToolScaffold";
 
 type UuidVersion = "v1" | "v3" | "v4" | "v5" | "v7";
 type OutputMode = "lines" | "json" | "csv";
@@ -61,8 +61,7 @@ const UuidTool = () => {
 
     return (
         <ToolSurface>
-            <ToolHeader title={t("uuid.title")} description={t("uuid.description")}/>
-            <Stack spacing={2}>
+            <Stack spacing={{xs: 1.5, sm: 2}}>
                 <FormControl>
                     <InputLabel>{t("uuid.version")}</InputLabel>
                     <Select value={version} label={t("uuid.version")} onChange={(event: SelectChangeEvent) => setVersion(event.target.value as UuidVersion)}>

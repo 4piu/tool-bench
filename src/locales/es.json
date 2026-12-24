@@ -1,6 +1,6 @@
 {
   "app": {
-    "tagline": "Un pequeño banco de herramientas estático con utilidades nativas del navegador.",
+    "home": "Todas las herramientas",
     "searchLabel": "Buscar herramientas",
     "searchPlaceholder": "Buscar una herramienta",
     "noMatchingTools": "No hay herramientas coincidentes.",
@@ -410,7 +410,7 @@
     "invisible": "Invisible"
   },
   "tools": {
-    "unicode": {"title":"Búsqueda Unicode","description":"Busca y copia caracteres Unicode"},
+    "unicode": {"title":"Diccionario Unicode","description":"Busca y copia caracteres Unicode"},
     "scanner": {"title": "Escáner de códigos", "description": "Escanear códigos 1D y 2D"},
     "uuid": {"title": "UUID", "description": "Generar UUID en lote"},
     "password": {"title": "Contraseña", "description": "Generar contraseñas seguras"},
@@ -424,14 +424,14 @@
     "sound": {"title": "Sonido", "description": "Generar un tono"},
     "noise": {"title": "Generador de ruido", "description": "Da forma y combina ruido ambiental"},
     "ruler": {"title": "Regla de pantalla", "description": "Mide distancias reales en pantalla"},
-    "angle": {"title": "Buscador de ángulos", "description": "Mide o define ángulos precisos con un transportador arrastrable"},
-    "level": {"title": "Nivel de burbuja", "description": "Comprueba superficies planas o verticales con el acelerómetro de tu dispositivo"},
-    "spectrum": {"title": "Espectro de audio", "description": "Espectro de frecuencia y espectrograma del micrófono en tiempo real"},
+    "angle": {"title": "Buscador de ángulos", "description": "Mide ángulos en pantalla"},
+    "level": {"title": "Nivel de burbuja", "description": "Comprueba si una superficie está nivelada"},
+    "spectrum": {"title": "Espectro de audio", "description": "Consulta las frecuencias del micrófono"},
     "oui": {"title": "Búsqueda OUI", "description": "Buscar fabricantes de direcciones MAC"},
-    "cidr": {"title": "Calculadora CIDR", "description": "Convertir entre rangos de IP y bloques CIDR"},
-    "currency": {"title": "Cambio de divisas", "description": "Convertir entre divisas con tasas actualizadas a diario"},
-    "serial": {"title": "Consola serie", "description": "Conéctate a dispositivos serie desde el navegador"},
-    "webcam": {"title": "Webcam", "description": "Visualiza, captura instantáneas y graba con tus cámaras"}
+    "cidr": {"title": "Calculadora CIDR", "description": "Convierte rangos IP y bloques CIDR"},
+    "currency": {"title": "Cambio de divisas", "description": "Convierte divisas con tasas diarias"},
+    "serial": {"title": "Consola serie", "description": "Conéctate a dispositivos serie"},
+    "webcam": {"title": "Webcam", "description": "Visualiza, captura y graba con tus cámaras"}
   },
   "password": {
     "title": "Generador de contraseñas",

@@ -176,7 +176,7 @@ export const CameraView = ({deviceId, devices, onDeviceChange, variant = "single
                         select: {
                             displayEmpty: true,
                             renderValue: value => {
-                                if (!value) return <Typography component="span" color="text.secondary">{t("webcam.noCameraSelected")}</Typography>;
+                                if (!value) return <Typography component="span" color="textSecondary">{t("webcam.noCameraSelected")}</Typography>;
                                 const index = devices.findIndex(device => device.deviceId === value);
                                 if (index === -1) return t("webcam.startingCamera");
                                 return devices[index].label || `${t("webcam.cameraFallbackLabel")} ${index + 1}`;

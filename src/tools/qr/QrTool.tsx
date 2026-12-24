@@ -6,7 +6,7 @@ import {Alert, Box, Button, FormControl, Grid, InputLabel, MenuItem, Select, Sli
 import type {SelectChangeEvent} from "@mui/material/Select";
 import {useTranslation} from "react-i18next";
 import {useLocalStorageState} from "../shared/hooks";
-import {ToolHeader, ToolSurface} from "../shared/ToolScaffold";
+import {ToolSurface} from "../shared/ToolScaffold";
 
 type QrFormat = "image/png" | "image/jpeg" | "image/webp" | "svg";
 type ErrorCorrectionLevel = "L" | "M" | "Q" | "H";
@@ -173,8 +173,7 @@ const QrTool = () => {
 
     return (
         <ToolSurface>
-            <ToolHeader title={t("qr.title")} description={t("qr.description")}/>
-            <Stack spacing={3}>
+            <Stack spacing={{xs: 1.5, sm: 3}}>
                 <FormControl>
                     <InputLabel>{t("qr.presetBuilder")}</InputLabel>
                     <Select value={preset} label={t("qr.presetBuilder")} onChange={(event: SelectChangeEvent) => setPreset(event.target.value as QrPreset)}>

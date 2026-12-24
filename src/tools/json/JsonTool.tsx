@@ -6,7 +6,7 @@ import type {SelectChangeEvent} from "@mui/material/Select";
 import {useTranslation} from "react-i18next";
 import {copyText, downloadText} from "../shared/browser";
 import {DocumentTabsBar, useDocumentTabs} from "../shared/DocumentTabs";
-import {CopyIconButton, DownloadIconButton, FieldLabelRow, ToolHeader, ToolSurface} from "../shared/ToolScaffold";
+import {CopyIconButton, DownloadIconButton, FieldLabelRow, ToolSurface} from "../shared/ToolScaffold";
 
 type QueryMode = "pointer" | "jsonpath" | "jmespath";
 
@@ -136,8 +136,7 @@ const JsonTool = () => {
 
     return (
         <ToolSurface>
-            <ToolHeader title={t("json.title")} description={t("json.description")}/>
-            <Stack spacing={2}>
+            <Stack spacing={{xs: 1.5, sm: 2}}>
                 <DocumentTabsBar
                     documents={documents}
                     activeId={activeId}

@@ -33,7 +33,6 @@ import {
 import {useTheme} from "@mui/material/styles";
 import {useTranslation} from "react-i18next";
 import {useLocalStorageState} from "../shared/hooks";
-import {ToolHeader} from "../shared/ToolScaffold";
 
 type SupportState = "checking" | "unsupported" | "insecure" | "ready";
 type Mode = "command" | "terminal";
@@ -539,13 +538,12 @@ const SerialTool = () => {
 
     const body = (
         <>
-            <ToolHeader title={t("tools.serial.title")} description={t("tools.serial.description")}/>
 
             {supportState === "insecure" && <Alert severity="warning">{t("serial.insecureContext")}</Alert>}
             {supportState === "unsupported" && <Alert severity="warning">{t("serial.unsupported")}</Alert>}
 
             {supportState === "ready" && (
-                <Stack spacing={2} sx={fillViewport ? {flex: 1, minHeight: 0} : undefined}>
+                <Stack spacing={{xs: 1.5, sm: 2}} sx={fillViewport ? {flex: 1, minHeight: 0} : undefined}>
                     {error && <Alert severity="error" onClose={() => setError(null)}>{error}</Alert>}
 
                     {!isSmallScreen && (
@@ -645,7 +643,7 @@ const SerialTool = () => {
                             }}
                         >
                             {log.length === 0 && (
-                                <Typography variant="body2" color="text.disabled">{t("serial.logEmpty")}</Typography>
+                                <Typography variant="body2" color="textDisabled">{t("serial.logEmpty")}</Typography>
                             )}
                             {log.map(entry => (
                                 <Box key={entry.id} sx={{color: logColor(entry.type), whiteSpace: "pre-wrap", wordBreak: "break-all"}}>
@@ -717,7 +715,7 @@ const SerialTool = () => {
         <Container
             maxWidth={false}
             sx={{
-                py: isSmallScreen ? 2 : 4,
+                px: {xs: 1.5, sm: 3}, py: {xs: 1.25, sm: 3},
                 ...(fillViewport ? {display: "flex", flexDirection: "column", flex: 1, minHeight: 0} : {})
             }}
         >
@@ -725,8 +723,8 @@ const SerialTool = () => {
                 variant={isSmallScreen ? "elevation" : "outlined"}
                 elevation={isSmallScreen ? 0 : undefined}
                 sx={{
-                    p: isSmallScreen ? 0 : {xs: 2, sm: 3},
-                    borderRadius: isSmallScreen ? 0 : 3,
+                    p: isSmallScreen ? 0 : 2.5,
+                    borderRadius: isSmallScreen ? 0 : 2,
                     border: isSmallScreen ? "none" : undefined,
                     bgcolor: isSmallScreen ? "transparent" : undefined,
                     width: shrinkWrapCard ? "fit-content" : undefined,

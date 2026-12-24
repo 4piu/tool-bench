@@ -50,7 +50,7 @@ Tools are modular and lazy-loaded:
 
 1. Create a new component under `src/tools/<tool-name>/<ToolName>Tool.tsx`.
 2. Reuse shared browser helpers from `src/tools/shared/browser.ts`.
-3. Reuse `ToolSurface`, `ToolHeader`, and `ActionRow` from `src/tools/shared/ToolScaffold.tsx`.
+3. Reuse `ToolSurface` and `ActionRow` from `src/tools/shared/ToolScaffold.tsx` where they fit. The app bar supplies the tool heading.
 4. Register metadata and a dynamic import in `src/tools/registry.tsx`.
 
 Only the registry metadata ships on initial page load. Tool implementation code is loaded when the user opens that tool.

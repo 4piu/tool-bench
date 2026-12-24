@@ -7,7 +7,7 @@ import VolumeUpIcon from "@mui/icons-material/VolumeUp";
 import {Alert, Box, Button, Stack, Typography} from "@mui/material";
 import {useTranslation} from "react-i18next";
 import {useLocalStorageState} from "../shared/hooks";
-import {ToolHeader, ToolSurface} from "../shared/ToolScaffold";
+import {ToolSurface} from "../shared/ToolScaffold";
 
 type PermissionState = "idle" | "granted" | "denied" | "unsupported" | "insecure";
 type Vector3 = { x: number; y: number; z: number };
@@ -290,13 +290,12 @@ const LevelTool = () => {
 
     return (
         <ToolSurface>
-            <ToolHeader title={t("level.title")} description={t("tools.level.description")}/>
 
             {permissionState !== "granted" && (
                 <Stack spacing={2} sx={{alignItems: "flex-start"}}>
                     {permissionState === "idle" && (
                         <>
-                            <Typography color="text.secondary">{t("level.enableHelp")}</Typography>
+                            <Typography color="textSecondary">{t("level.enableHelp")}</Typography>
                             <Button variant="contained" onClick={() => void requestAccess()}>{t("level.enable")}</Button>
                         </>
                     )}
@@ -393,7 +392,7 @@ const LevelTool = () => {
                         <Typography variant="h5">
                             {`${t("level.axisX")}: ${formatSigned(calibratedRoll)}   ${t("level.axisY")}: ${formatSigned(calibratedPitch)}`}
                         </Typography>
-                        <Typography variant="body1" color="text.secondary">
+                        <Typography variant="body1" color="textSecondary">
                             {`${t("level.rotation")}: ${formatSigned(vialOffset)}`}
                         </Typography>
                     </Stack>

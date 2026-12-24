@@ -38,7 +38,7 @@ const NumericControl = ({field, capabilities, settings, onApply}: {
 
     return (
         <Stack spacing={0.5}>
-            <Typography variant="caption" color="text.secondary">{t(`webcam.capability.${field}`)}</Typography>
+            <Typography variant="caption" color="textSecondary">{t(`webcam.capability.${field}`)}</Typography>
             <Slider
                 size="small"
                 value={value}
@@ -71,7 +71,7 @@ const ModeControl = ({field, capabilities, settings, onApply}: {
 
     return (
         <Stack direction="row" spacing={1} sx={{alignItems: "center", flexWrap: "wrap"}}>
-            <Typography variant="caption" color="text.secondary" sx={{minWidth: 96}}>{t(`webcam.capability.${field}`)}</Typography>
+            <Typography variant="caption" color="textSecondary" sx={{minWidth: 96}}>{t(`webcam.capability.${field}`)}</Typography>
             <ToggleButtonGroup
                 size="small"
                 exclusive
@@ -98,7 +98,7 @@ export const CapabilityControls = ({capabilities, settings, onApply}: Props) => 
     const hasTorch = capabilities.torch === true;
 
     if (!numericFields.length && !modeFields.length && !hasTorch) {
-        return <Typography variant="body2" color="text.secondary">{t("webcam.noAdjustableSettings")}</Typography>;
+        return <Typography variant="body2" color="textSecondary">{t("webcam.noAdjustableSettings")}</Typography>;
     }
 
     return (

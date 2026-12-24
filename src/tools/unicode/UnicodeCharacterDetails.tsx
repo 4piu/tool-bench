@@ -35,17 +35,17 @@ export const UnicodeCharacterDetails = ({codePoint, locale, send}: {
             <Dialog open={open} onClose={() => setOpen(false)} aria-labelledby={titleId} fullWidth maxWidth="sm" scroll="paper">
                 <DialogTitle id={titleId}>{title}</DialogTitle>
                 <DialogContent dividers>
-                    {!current ? <Typography role="status" variant="body2" color="text.secondary">{t("unicode.detailsLoading")}</Typography>
+                    {!current ? <Typography role="status" variant="body2" color="textSecondary">{t("unicode.detailsLoading")}</Typography>
                         : !fields ? (
                             <Box>
-                                <Typography role="status" variant="body2" color="text.secondary">{t("unicode.detailsUnavailable")}</Typography>
+                                <Typography role="status" variant="body2" color="textSecondary">{t("unicode.detailsUnavailable")}</Typography>
                                 <Button size="small" onClick={retry}>{t("unicode.retryDetails")}</Button>
                             </Box>
                         ) : entries.length ? (
                             <Box component="dl" sx={{m: 0, display: "grid", gap: 1.5}}>
                                 {entries.map(key => (
                                     <Box key={key} sx={{minWidth: 0}}>
-                                        <Typography component="dt" variant="caption" color="text.secondary">
+                                        <Typography component="dt" variant="caption" color="textSecondary">
                                             {t(`unicode.detailFields.${key}`)}
                                         </Typography>
                                         <Typography component="dd" variant="body2" dir="auto" sx={{m: 0, overflowWrap: "anywhere"}}>
@@ -54,7 +54,7 @@ export const UnicodeCharacterDetails = ({codePoint, locale, send}: {
                                     </Box>
                                 ))}
                             </Box>
-                        ) : <Typography variant="body2" color="text.secondary">{t("unicode.detailsEmpty")}</Typography>}
+                        ) : <Typography variant="body2" color="textSecondary">{t("unicode.detailsEmpty")}</Typography>}
                 </DialogContent>
                 <DialogActions><Button onClick={() => setOpen(false)}>{t("unicode.dialogClose")}</Button></DialogActions>
             </Dialog>

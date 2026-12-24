@@ -1,7 +1,8 @@
 import React from "react";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
-import {Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Link, Tooltip, Typography} from "@mui/material";
+import {Accordion, AccordionDetails, AccordionSummary, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle,
+    IconButton, Link, Tooltip, Typography} from "@mui/material";
 import {useTranslation} from "react-i18next";
 import {fontCredits, type FontCredit} from "./fonts/fontCredits";
 import {hanRegionalFamily} from "./fonts/fontStacks";
@@ -59,31 +60,27 @@ const CreditItem = ({item}: {item: FontCredit}) => {
     const {t, i18n} = useTranslation();
     const [expanded, setExpanded] = React.useState(false);
     const regional = item.families.includes(hanRegionalFamily);
+    const summaryId = React.useId();
+    const panelId = React.useId();
     return (
-        <Box component="details" onToggle={event => setExpanded(event.currentTarget.open)} sx={{
-            "& + &": {borderTop: 1, borderColor: "divider"},
-            "&[open] .unicode-credit-arrow": {transform: "rotate(180deg)"}
-        }}>
-            <Box component="summary" sx={{
-                display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1, py: 1.25,
-                listStyle: "none", cursor: "pointer", "&::-webkit-details-marker": {display: "none"}
-            }}>
+        <Accordion expanded={expanded} onChange={(_, next) => setExpanded(next)} disableGutters square elevation={0}
+                   sx={{bgcolor: "transparent", "&:not(:first-of-type)": {borderTop: 1, borderColor: "divider"}, "&::before": {display: "none"}}}>
+            <AccordionSummary id={summaryId} aria-controls={panelId} expandIcon={<ExpandMoreIcon fontSize="small"/>} sx={{px: 0}}>
                 <Box component="span" sx={{display: "grid", minWidth: 0}}>
                     <Typography component="span" dir="ltr" variant="subtitle2">{item.name}</Typography>
                     {regional && (
-                        <Typography component="span" variant="body2" color="text.secondary">
+                        <Typography component="span" variant="body2" color="textSecondary">
                             {t("unicode.fontCredits.regionalHan", {
                                 regions: new Intl.ListFormat(i18n.resolvedLanguage).format(hanRegions.map(region => t(`unicode.hanRegions.${region}`)))
                             })}
                         </Typography>
                     )}
-                    <Typography component="span" dir="ltr" variant="body2" color="text.secondary">{item.credit}</Typography>
+                    <Typography component="span" dir="ltr" variant="body2" color="textSecondary">{item.credit}</Typography>
                     <Typography component="span" dir="ltr" variant="caption">{item.license}</Typography>
                 </Box>
-                <ExpandMoreIcon className="unicode-credit-arrow" fontSize="small" aria-hidden="true"/>
-            </Box>
-            {expanded && <LicenseNotices notices={item.notices}/>}
-        </Box>
+            </AccordionSummary>
+            {expanded && <AccordionDetails sx={{p: 0}}><LicenseNotices notices={item.notices}/></AccordionDetails>}
+        </Accordion>
     );
 };
 

@@ -4,7 +4,7 @@ import {FormControlLabel, Grid, IconButton, Stack, Switch, TextField, Tooltip} f
 import {useTranslation} from "react-i18next";
 import {base64ToBytes, bytesToBase64, copyText, downloadText} from "../shared/browser";
 import {DocumentTabsBar, useDocumentTabs} from "../shared/DocumentTabs";
-import {CopyIconButton, DownloadIconButton, FieldLabelRow, ToolHeader, ToolSurface} from "../shared/ToolScaffold";
+import {CopyIconButton, DownloadIconButton, FieldLabelRow, ToolSurface} from "../shared/ToolScaffold";
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -70,8 +70,7 @@ const Base64Tool = () => {
 
     return (
         <ToolSurface>
-            <ToolHeader title={t("base64.title")} description={t("base64.description")}/>
-            <Stack spacing={2}>
+            <Stack spacing={{xs: 1.5, sm: 2}}>
                 <DocumentTabsBar
                     documents={documents}
                     activeId={activeId}

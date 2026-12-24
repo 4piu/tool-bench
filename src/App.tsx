@@ -14,8 +14,8 @@ import {
     CardContent,
     CircularProgress,
     Container,
-    Grid,
     IconButton,
+    ListItemButton,
     ListItemIcon,
     ListItemText,
     Menu,
@@ -24,6 +24,7 @@ import {
     Stack,
     TextField,
     Toolbar,
+    Tooltip,
     Typography
 } from "@mui/material";
 import {useTranslation} from "react-i18next";
@@ -54,7 +55,7 @@ const LoadingTool = () => {
     return (
         <Container maxWidth="md" sx={{py: 6, textAlign: "center"}}>
             <CircularProgress/>
-            <Typography sx={{mt: 2}} color="text.secondary">{t("app.loadingTool")}</Typography>
+            <Typography sx={{mt: 2}} color="textSecondary">{t("app.loadingTool")}</Typography>
         </Container>
     );
 };
@@ -129,29 +130,37 @@ const Home = ({onSelectTool}: { onSelectTool: (toolId: ToolId) => void }) => {
     const {t} = useTranslation();
 
     return (
-        <Container maxWidth="lg" sx={{py: 5}}>
-            <Stack spacing={2} sx={{mb: 4}}>
-                <Typography color="text.secondary">{t("app.tagline")}</Typography>
-            </Stack>
-            <Grid container spacing={2}>
+        <Container maxWidth="lg" sx={{px: {xs: 1.5, sm: 3}, py: {xs: 1.5, sm: 3}}}>
+            <Box component="ul" sx={{
+                listStyle: "none", m: 0, p: 0, display: "grid", gridAutoRows: "1fr", gap: {xs: 1, sm: 1.5},
+                gridTemplateColumns: {xs: "minmax(0, 1fr)", sm: "repeat(2, minmax(0, 1fr))", md: "repeat(3, minmax(0, 1fr))"}
+            }}>
                 {tools.map(tool => (
-                    <Grid key={tool.id} size={{xs: 12, sm: 6, md: 4}}>
-                        <Card variant="outlined" sx={{height: "100%", borderRadius: 3}}>
-                            <CardActionArea onClick={() => onSelectTool(tool.id)} sx={{height: "100%"}}>
-                                <CardContent>
-                                    <Stack direction="row" spacing={2} sx={{alignItems: "center"}}>
-                                        <Box sx={{color: "primary.main", display: "flex"}}>{tool.icon}</Box>
-                                        <Box>
-                                            <Typography variant="h6">{t(tool.titleKey)}</Typography>
-                                            <Typography variant="body2" color="text.secondary">{t(tool.descriptionKey)}</Typography>
-                                        </Box>
-                                    </Stack>
-                                </CardContent>
-                            </CardActionArea>
-                        </Card>
-                    </Grid>
+                    <Card key={tool.id} component="li" variant="outlined" sx={{borderRadius: 2}}>
+                        <CardActionArea href={`#/${tool.id}`} onClick={event => {
+                            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                            event.preventDefault();
+                            onSelectTool(tool.id);
+                        }} sx={{height: "100%", display: "flex", alignItems: "stretch", textAlign: "start"}}>
+                            <CardContent sx={{
+                                flex: 1, display: "flex", alignItems: "flex-start", gap: {xs: 1, sm: 1.5},
+                                p: {xs: 1.25, sm: 1.75}, "&:last-child": {pb: {xs: 1.25, sm: 1.75}}
+                            }}>
+                                <Box sx={{color: "primary.main", display: "flex", flexShrink: 0}}>{tool.icon}</Box>
+                                <Box sx={{minWidth: 0, overflowWrap: "anywhere"}}>
+                                    <Typography component="h2" variant="subtitle1" sx={{fontWeight: 600, lineHeight: 1.4}}>
+                                        {t(tool.titleKey)}
+                                    </Typography>
+                                    <Typography variant="body2" color="textSecondary" sx={{mt: 0.25, display: "-webkit-box",
+                                        WebkitBoxOrient: "vertical", WebkitLineClamp: 2, overflow: "hidden"}}>
+                                        {t(tool.descriptionKey)}
+                                    </Typography>
+                                </Box>
+                            </CardContent>
+                        </CardActionArea>
+                    </Card>
                 ))}
-            </Grid>
+            </Box>
         </Container>
     );
 };
@@ -166,7 +175,6 @@ const ToolSearch = ({activeTool, onSelectTool}: {
     const [expanded, setExpanded] = React.useState(false);
     const containerRef = React.useRef<HTMLDivElement | null>(null);
     const filteredTools = tools.filter(tool => `${t(tool.titleKey)} ${t(tool.descriptionKey)} ${tool.id}`.toLowerCase().includes(query.toLowerCase()));
-    const activeToolDefinition = activeTool !== "home" ? findTool(activeTool) : undefined;
 
     const closeSearch = () => {
         setOpen(false);
@@ -193,36 +201,26 @@ const ToolSearch = ({activeTool, onSelectTool}: {
     const resultRows = (
         <>
             {filteredTools.map(tool => (
-                <Box
+                <ListItemButton
                     key={tool.id}
-                    role="button"
-                    tabIndex={0}
+                    component="button"
+                    type="button"
+                    selected={activeTool === tool.id}
                     onMouseDown={event => event.preventDefault()}
                     onClick={() => selectTool(tool.id)}
-                    onKeyDown={event => {
-                        if (event.key === "Enter") selectTool(tool.id);
-                    }}
-                    sx={{
-                        borderRadius: 1,
-                        cursor: "pointer",
-                        p: 1,
-                        "&:hover, &:focus": {
-                            bgcolor: "action.hover",
-                            outline: "none"
-                        }
-                    }}
+                    sx={{borderRadius: 1, p: 1, width: "100%", textAlign: "start"}}
                 >
                     <Stack direction="row" spacing={1.5} sx={{alignItems: "center"}}>
                         <Box sx={{color: "primary.main", display: "flex"}}>{tool.icon}</Box>
                         <Box>
                             <Typography variant="body2">{t(tool.titleKey)}</Typography>
-                            <Typography variant="caption" color="text.secondary">{t(tool.descriptionKey)}</Typography>
+                            <Typography variant="caption" color="textSecondary">{t(tool.descriptionKey)}</Typography>
                         </Box>
                     </Stack>
-                </Box>
+                </ListItemButton>
             ))}
             {!filteredTools.length && (
-                <Typography variant="body2" color="text.secondary" sx={{p: 1.5}}>
+                <Typography variant="body2" color="textSecondary" sx={{p: 1.5}}>
                     {t("app.noMatchingTools")}
                 </Typography>
             )}
@@ -230,7 +228,7 @@ const ToolSearch = ({activeTool, onSelectTool}: {
     );
 
     return (
-        <Box ref={containerRef} sx={{position: "relative", ml: {xs: "auto", sm: 2}, width: {sm: 280, md: 360}}}>
+        <Box ref={containerRef} sx={{position: "relative", flexShrink: 0, width: {sm: 224, md: 320}}}>
             <IconButton
                 color="inherit"
                 aria-label={t("app.searchLabel")}
@@ -259,7 +257,7 @@ const ToolSearch = ({activeTool, onSelectTool}: {
                     if (event.key === "Enter" && filteredTools[0]) selectTool(filteredTools[0].id);
                     if (event.key === "Escape") closeSearch();
                 }}
-                placeholder={activeToolDefinition ? t(activeToolDefinition.titleKey) : t("app.searchPlaceholder")}
+                placeholder={t("app.searchPlaceholder")}
                 fullWidth
                 sx={{
                     display: {xs: "none", sm: "block"},
@@ -275,7 +273,7 @@ const ToolSearch = ({activeTool, onSelectTool}: {
                         display: {xs: "none", sm: "block"},
                         position: "absolute",
                         top: "calc(100% + 8px)",
-                        right: 0,
+                        insetInlineEnd: 0,
                         zIndex: theme => theme.zIndex.appBar + 1,
                         width: "min(420px, 90vw)",
                         maxHeight: 360,
@@ -315,7 +313,7 @@ const ToolSearch = ({activeTool, onSelectTool}: {
                                 if (event.key === "Enter" && filteredTools[0]) selectTool(filteredTools[0].id);
                                 if (event.key === "Escape") closeSearch();
                             }}
-                            placeholder={activeToolDefinition ? t(activeToolDefinition.titleKey) : t("app.searchPlaceholder")}
+                            placeholder={t("app.searchPlaceholder")}
                             fullWidth
                         />
                         <IconButton aria-label={t("app.closeSearch")} onClick={closeSearch}>
@@ -335,14 +333,15 @@ const App = () => {
     const {t} = useTranslation();
     const [activeTool, setActiveTool] = React.useState<ToolId | "home">(() => toolFromHash());
     const selectedTool = findTool(activeTool);
+    const title = selectedTool ? t(selectedTool.titleKey) : "ToolBench";
     const ActiveComponent = React.useMemo(
         () => selectedTool ? React.lazy(selectedTool.loader) : null,
         [selectedTool]
     );
 
     React.useEffect(() => {
-        document.title = selectedTool ? `ToolBench - ${t(selectedTool.titleKey)}` : "ToolBench";
-    }, [selectedTool, t]);
+        document.title = title;
+    }, [title]);
 
     React.useEffect(() => {
         const handleHashChange = () => setActiveTool(toolFromHash());
@@ -357,25 +356,26 @@ const App = () => {
 
     return (
         <Box sx={{minHeight: "100dvh", display: "flex", flexDirection: "column"}}>
-            <AppBar position="sticky" elevation={0} sx={{borderBottom: 1, borderColor: "divider"}}>
-                <Toolbar>
-                    <Box component="a" href="#" aria-label="ToolBench" sx={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 1,
-                        mr: "auto",
-                        color: "inherit",
-                        textDecoration: "none"
-                    }}>
-                        <img src={`${import.meta.env.BASE_URL}favicon.png`} alt="" width={32} height={32}/>
-                        <Typography component="span" variant="h6" sx={{display: {xs: "none", sm: "block"}}}>
-                            ToolBench
-                        </Typography>
-                    </Box>
-                    <SearchIcon sx={{ml: 2, mr: 1, display: {xs: "none", sm: "block"}}}/>
-                    <ToolSearch activeTool={activeTool} onSelectTool={selectTool}/>
-                    <LanguageToggle/>
-                    <ThemeToggle/>
+            <AppBar position="sticky" color="default" elevation={0} sx={{bgcolor: "background.paper", borderBottom: 1, borderColor: "divider"}}>
+                <Toolbar disableGutters sx={{px: {xs: 1, sm: 2}, gap: {xs: 0.5, sm: 1}, "&&": {minHeight: {xs: 52, sm: 60}}}}>
+                    {selectedTool ? (
+                        <Tooltip title={t("app.home")}>
+                            <IconButton href="#" aria-label={t("app.home")} color="primary" sx={{flexShrink: 0, width: 40, height: 40}}>
+                                {selectedTool.icon}
+                            </IconButton>
+                        </Tooltip>
+                    ) : (
+                        <Box component="img" src={`${import.meta.env.BASE_URL}favicon.png`} alt="" width={32} height={32} sx={{mx: 0.5, flexShrink: 0}}/>
+                    )}
+                    <Typography component="h1" sx={{flex: 1, minWidth: 0, py: 0.5, fontSize: {xs: "1rem", sm: "1.25rem"},
+                        fontWeight: 600, lineHeight: 1.2, overflowWrap: "anywhere"}}>
+                        {title}
+                    </Typography>
+                    <Stack direction="row" sx={{alignItems: "center", flexShrink: 0, gap: {sm: 0.5}}}>
+                        <ToolSearch activeTool={activeTool} onSelectTool={selectTool}/>
+                        <LanguageToggle/>
+                        <ThemeToggle/>
+                    </Stack>
                 </Toolbar>
             </AppBar>
 
@@ -393,11 +393,12 @@ const App = () => {
                 <Box
                     component="footer"
                     sx={{
-                        bgcolor: theme => theme.palette.mode === "dark" ? "grey.950" : "grey.100",
+                        bgcolor: "background.paper",
+                        borderTop: 1, borderColor: "divider",
                         color: "text.secondary"
                     }}
                 >
-                    <Container maxWidth="lg" sx={{py: 3}}>
+                    <Container maxWidth="lg" sx={{px: {xs: 1.5, sm: 3}, py: {xs: 1.5, sm: 2}}}>
                         <Typography variant="body2" color="inherit">
                             {t("app.footer")}
                         </Typography>

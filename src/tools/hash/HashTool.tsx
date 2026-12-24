@@ -10,7 +10,7 @@ import FileHashWorker from "../../workers/fileHash.worker.ts?worker";
 import type {HashWorkerMessage} from "../../workers/fileHash.worker";
 import {copyText, downloadText} from "../shared/browser";
 import {useAsyncTask, useLocalStorageState} from "../shared/hooks";
-import {CopyButton, DownloadButton, ToolHeader, ToolSurface} from "../shared/ToolScaffold";
+import {CopyButton, DownloadButton, ToolSurface} from "../shared/ToolScaffold";
 
 type HashJob = {
     taskId: string;
@@ -149,8 +149,7 @@ const HashTool = () => {
 
     return (
         <ToolSurface>
-            <ToolHeader title={t("hash.title")} description={t("hash.description")}/>
-            <Stack spacing={2}>
+            <Stack spacing={{xs: 1.5, sm: 2}}>
                 <Stack direction="row" spacing={2} sx={{flexWrap: "wrap"}} useFlexGap>
                     <FormControl sx={{minWidth: 220, flex: "0 0 auto"}}>
                         <InputLabel>{t("hash.algorithms")}</InputLabel>

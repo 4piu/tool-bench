@@ -30,7 +30,7 @@ import {
 } from "../../lib/cidr";
 import { copyText, downloadText } from "../shared/browser";
 import { useLocalStorageState } from "../shared/hooks";
-import { CopyButton, DownloadButton, ToolHeader, ToolSurface } from "../shared/ToolScaffold";
+import { CopyButton, DownloadButton, ToolSurface } from "../shared/ToolScaffold";
 
 const CidrTool = () => {
     const { t } = useTranslation();
@@ -92,8 +92,7 @@ const CidrTool = () => {
 
     return (
         <ToolSurface>
-            <ToolHeader title={t("cidr.title")} description={t("cidr.description")} />
-            <Stack spacing={4}>
+            <Stack spacing={{xs: 1.5, sm: 4}}>
                 <Stack spacing={2}>
                     <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>{t("cidr.maskConvert.heading")}</Typography>
                     <Stack direction={{ xs: "column", sm: "row" }} spacing={{ xs: 1, sm: 2 }} sx={{ alignItems: { xs: "center", sm: "flex-start" } }}>
@@ -150,7 +149,7 @@ const CidrTool = () => {
                     {rangeResult && "error" in rangeResult && <Alert severity="error">{rangeResult.error}</Alert>}
                     {rangeResult && "blocks" in rangeResult && (
                         <>
-                            <Typography variant="body2" color="text.secondary">
+                            <Typography variant="body2" color="textSecondary">
                                 {t("cidr.rangeToCidr.summary", {
                                     blockCount: rangeResult.blocks.length,
                                     totalAddresses: rangeResult.totalAddresses.toLocaleString()

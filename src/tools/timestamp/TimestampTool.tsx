@@ -5,7 +5,7 @@ import type {SelectChangeEvent} from "@mui/material/Select";
 import {useTranslation} from "react-i18next";
 import {copyText} from "../shared/browser";
 import {useLocalStorageState} from "../shared/hooks";
-import {ToolHeader, ToolSurface} from "../shared/ToolScaffold";
+import {ToolSurface} from "../shared/ToolScaffold";
 
 type OutputFormat = "ISO-8601" | "RFC-1123" | "Locale";
 
@@ -39,8 +39,7 @@ const TimestampTool = () => {
 
     return (
         <ToolSurface>
-            <ToolHeader title={t("timestamp.title")} description={t("timestamp.description")}/>
-            <Stack spacing={3}>
+            <Stack spacing={{xs: 1.5, sm: 3}}>
                 <Stack spacing={2}>
                     <TextField label={t("timestamp.dateTime")} type="datetime-local" value={dateTime} onChange={event => setDateTime(event.target.value)} slotProps={{inputLabel: {shrink: true}}}/>
                     <FormControl>

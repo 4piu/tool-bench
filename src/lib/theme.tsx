@@ -41,7 +41,34 @@ export const ThemeModeProvider = ({children}: { children: React.ReactNode }) => 
     }, []);
 
     const resolvedMode: "light" | "dark" = mode === "system" ? (systemPrefersDark ? "dark" : "light") : mode;
-    const theme = React.useMemo(() => createTheme({palette: {mode: resolvedMode}, direction}), [resolvedMode, direction]);
+    const theme = React.useMemo(() => createTheme({
+        direction,
+        palette: {
+            mode: resolvedMode,
+            ...(resolvedMode === "dark" ? {
+                background: {default: "#111418", paper: "#1b2027"},
+                text: {secondary: "#a4afbe"}
+            } : {
+                background: {default: "#f4f6f9", paper: "#ffffff"},
+                text: {secondary: "#606c7d"}
+            })
+        },
+        shape: {borderRadius: 6},
+        components: {
+            MuiButton: {
+                defaultProps: {disableElevation: true},
+                styleOverrides: {root: {textTransform: "none"}}
+            },
+            MuiTab: {styleOverrides: {root: {textTransform: "none"}}},
+            MuiButtonBase: {
+                styleOverrides: {
+                    root: ({theme}) => ({
+                        "&.Mui-focusVisible": {outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: -2}
+                    })
+                }
+            }
+        }
+    }), [resolvedMode, direction]);
     const value = React.useMemo(() => ({mode, resolvedMode, setMode}), [mode, resolvedMode, setMode]);
 
     React.useEffect(() => {

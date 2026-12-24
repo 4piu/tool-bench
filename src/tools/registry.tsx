@@ -7,6 +7,7 @@ import GpsFixedIcon from "@mui/icons-material/GpsFixed";
 import GraphicEqIcon from "@mui/icons-material/GraphicEq";
 import KeyIcon from "@mui/icons-material/Key";
 import LanIcon from "@mui/icons-material/Lan";
+import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import QrCodeIcon from "@mui/icons-material/QrCode";
 import QrCodeScannerIcon from "@mui/icons-material/QrCodeScanner";
 import SearchIcon from "@mui/icons-material/Search";
@@ -47,7 +48,7 @@ export const tools: ToolDefinition[] = [
         id: "unicode",
         titleKey: "tools.unicode.title",
         descriptionKey: "tools.unicode.description",
-        icon: <TextFieldsIcon/>,
+        icon: <MenuBookOutlinedIcon/>,
         loader: () => import("./unicode/UnicodeTool")
     },
     {

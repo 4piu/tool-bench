@@ -45,7 +45,7 @@ export const CameraGrid = ({devices, onActive}: { devices: MediaDeviceInfo[]; on
                 </Button>
 
                 <Stack direction="row" spacing={0.5} sx={{alignItems: "center"}}>
-                    <Typography variant="caption" color="text.secondary">{t("webcam.columns")}</Typography>
+                    <Typography variant="caption" color="textSecondary">{t("webcam.columns")}</Typography>
                     <Tooltip title={t("webcam.fewerColumns")}>
                         <span>
                             <IconButton

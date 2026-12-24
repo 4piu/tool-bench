@@ -700,7 +700,7 @@ const RulerTool = () => {
                                         <Typography
                                             key={index}
                                             variant="caption"
-                                            color="text.secondary"
+                                            color="textSecondary"
                                             sx={{position: "absolute", left: `${tick.frac * 100}%`, bottom: 0, transform: "translateX(-50%)"}}
                                         >
                                             {tick.label}
@@ -717,7 +717,7 @@ const RulerTool = () => {
                             />
                         </>
                     )}
-                    <Typography variant="body2" color="text.secondary" sx={{textAlign: "center"}}>
+                    <Typography variant="body2" color="textSecondary" sx={{textAlign: "center"}}>
                         {t("ruler.calibration.currentPpi", {ppi: calibrationPreviewPpi})}
                     </Typography>
                 </DialogContent>

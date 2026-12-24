@@ -1,7 +1,7 @@
 import React from "react";
 import AppsIcon from "@mui/icons-material/Apps";
 import VideocamIcon from "@mui/icons-material/Videocam";
-import {Alert, Box, Container, Tab, Tabs, Typography} from "@mui/material";
+import {Alert, Box, Container, Tab, Tabs} from "@mui/material";
 import {useTranslation} from "react-i18next";
 import {useLocalStorageState} from "../shared/hooks";
 import {useCameraDevices} from "../shared/useCameraDevices";
@@ -26,18 +26,14 @@ const WebcamTool = () => {
 
     return (
         <Box sx={{flex: 1, display: "flex", flexDirection: "column"}}>
-            <Container maxWidth="xl" sx={{py: 3, flex: 1, display: "flex", flexDirection: "column", minHeight: 0}}>
-                <Box sx={{mb: 2}}>
-                    <Typography variant="h4" component="h1" gutterBottom>{t("webcam.title")}</Typography>
-                    <Typography color="text.secondary">{t("webcam.description")}</Typography>
-                </Box>
-
+            <Container maxWidth="xl" sx={{px: {xs: 1.5, sm: 3}, py: {xs: 1.25, sm: 3}, flex: 1,
+                display: "flex", flexDirection: "column", minHeight: 0}}>
                 {supportState === "insecure" && <Alert severity="warning" sx={{mb: 2}}>{t("webcam.insecureContext")}</Alert>}
                 {supportState === "unsupported" && <Alert severity="error" sx={{mb: 2}}>{t("webcam.cameraUnsupported")}</Alert>}
 
                 {supportState === "ready" && (
                     <Box sx={{flex: 1, display: "flex", flexDirection: "column", minHeight: 0}}>
-                        <Tabs value={mode} onChange={(_, value: Mode) => setMode(value)} sx={{mb: 2, borderBottom: 1, borderColor: "divider"}}>
+                        <Tabs value={mode} onChange={(_, value: Mode) => setMode(value)} sx={{mb: {xs: 1, sm: 2}, borderBottom: 1, borderColor: "divider"}}>
                             <Tab value="single" icon={<VideocamIcon/>} iconPosition="start" label={t("webcam.singleTab")}/>
                             <Tab value="grid" icon={<AppsIcon/>} iconPosition="start" label={t("webcam.gridTab")}/>
                         </Tabs>

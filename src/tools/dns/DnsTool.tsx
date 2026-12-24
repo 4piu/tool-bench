@@ -24,7 +24,7 @@ import type {SelectChangeEvent} from "@mui/material/Select";
 import {useTranslation} from "react-i18next";
 import {queryDns} from "../../lib/dns";
 import {useLocalStorageState} from "../shared/hooks";
-import {ToolHeader, ToolSurface} from "../shared/ToolScaffold";
+import {ToolSurface} from "../shared/ToolScaffold";
 
 const dnsProviders = [
     "https://cloudflare-dns.com/dns-query",
@@ -106,8 +106,7 @@ const DnsTool = () => {
 
     return (
         <ToolSurface>
-            <ToolHeader title={t("dns.title")} description={t("dns.description")}/>
-            <Stack spacing={2}>
+            <Stack spacing={{xs: 1.5, sm: 2}}>
                 <Stack direction="row" spacing={2} sx={{flexWrap: "wrap", alignItems: "flex-start"}} useFlexGap>
                     <TextField label={t("dns.domains")} helperText={t("dns.domainsHelp")} value={name} onChange={event => setName(event.target.value)} multiline minRows={1} sx={{flex: "1 1 240px"}}/>
                     <FormControl sx={{minWidth: 120, flex: "0 0 auto"}}>

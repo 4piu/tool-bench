@@ -556,7 +556,7 @@ const SpectrumTool = () => {
                         <Typography variant="h6">{t("spectrum.title")}</Typography>
                         {permissionState === "idle" && (
                             <>
-                                <Typography color="text.secondary" sx={{maxWidth: 420}}>{t("spectrum.enableHelp")}</Typography>
+                                <Typography color="textSecondary" sx={{maxWidth: 420}}>{t("spectrum.enableHelp")}</Typography>
                                 <Button variant="contained" startIcon={<MicIcon/>} onClick={() => void requestMicAccess()}>{t("spectrum.enable")}</Button>
                             </>
                         )}

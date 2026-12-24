@@ -20,7 +20,7 @@ import type {SelectChangeEvent} from "@mui/material/Select";
 import {useTranslation} from "react-i18next";
 import {copyText, downloadText} from "../shared/browser";
 import {useLocalStorageState} from "../shared/hooks";
-import {ActionRow, ToolHeader, ToolSurface} from "../shared/ToolScaffold";
+import {ActionRow, ToolSurface} from "../shared/ToolScaffold";
 
 const charGroups = {
     upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
@@ -150,8 +150,7 @@ const PasswordTool = () => {
 
     return (
         <ToolSurface>
-            <ToolHeader title={t("password.title")} description={t("password.description")}/>
-            <Stack spacing={3}>
+            <Stack spacing={{xs: 1.5, sm: 3}}>
                 <FormControl>
                     <InputLabel>{t("password.mode.label")}</InputLabel>
                     <Select value={mode} label={t("password.mode.label")} onChange={(event: SelectChangeEvent) => setMode(event.target.value as GenerationMode)}>

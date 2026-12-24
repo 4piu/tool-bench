@@ -1,6 +1,6 @@
 {
   "app": {
-    "tagline": "A tiny static workbench of browser-native utilities.",
+    "home": "All tools",
     "searchLabel": "Search tools",
     "searchPlaceholder": "Find a tool",
     "noMatchingTools": "No matching tools.",
@@ -208,7 +208,7 @@
     "invisible": "Invisible"
   },
   "tools": {
-    "unicode": {"title":"Unicode Search","description":"Find and copy Unicode characters"},
+    "unicode": {"title":"Unicode Dictionary","description":"Find and copy Unicode characters"},
     "uuid": {"title": "UUID", "description": "Batch-generate UUIDs"},
     "password": {"title": "Password", "description": "Generate strong passwords"},
     "base64": {"title": "Base64", "description": "Encode and decode text"},
@@ -222,14 +222,14 @@
     "sound": {"title": "Sound", "description": "Generate a tone"},
     "noise": {"title": "Noise Generator", "description": "Shape and layer ambient noise"},
     "ruler": {"title": "Screen Ruler", "description": "Measure real-world distances on screen"},
-    "angle": {"title": "Angle Finder", "description": "Measure or set precise angles with a draggable protractor"},
-    "level": {"title": "Bubble Level", "description": "Check flat or vertical surfaces with your device's accelerometer"},
-    "spectrum": {"title": "Audio Spectrum", "description": "Real-time microphone frequency spectrum and spectrogram"},
+    "angle": {"title": "Angle Finder", "description": "Measure angles on screen"},
+    "level": {"title": "Bubble Level", "description": "Check whether a surface is level"},
+    "spectrum": {"title": "Audio Spectrum", "description": "View live microphone frequencies"},
     "oui": {"title": "OUI Lookup", "description": "Find MAC address vendors"},
-    "cidr": {"title": "CIDR Calculator", "description": "Convert between IP ranges and CIDR blocks"},
-    "currency": {"title": "Currency Exchange", "description": "Convert between currencies with daily updated rates"},
-    "serial": {"title": "Serial Console", "description": "Connect to serial devices from browser"},
-    "webcam": {"title": "Webcam", "description": "View, snapshot, and record cameras, with a customizable multi-camera grid"}
+    "cidr": {"title": "CIDR Calculator", "description": "Convert IP ranges and CIDR blocks"},
+    "currency": {"title": "Currency Exchange", "description": "Convert currencies using daily rates"},
+    "serial": {"title": "Serial Console", "description": "Connect to serial devices"},
+    "webcam": {"title": "Webcam", "description": "View, capture, and record cameras"}
   },
   "password": {
     "title": "Password Generator",

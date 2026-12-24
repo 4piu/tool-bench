@@ -25,7 +25,7 @@ import CodeScannerWorker from "../../workers/codeScanner.worker.ts?worker";
 import type {CodeScannerResponse, CodeScannerResult} from "../../workers/codeScanner.worker";
 import {copyText} from "../shared/browser";
 import {useCameraDevices} from "../shared/useCameraDevices";
-import {CopyButton, ToolHeader, ToolSurface} from "../shared/ToolScaffold";
+import {CopyButton, ToolSurface} from "../shared/ToolScaffold";
 
 type ScannerMode = "camera" | "image";
 
@@ -90,7 +90,7 @@ const ResultList = ({results}: { results: CodeScannerResult[] }) => {
                                     <Chip size="small" color="primary" label={result.format}/>
                                     {result.contentType && <Chip size="small" variant="outlined" label={result.contentType}/>}
                                     {result.orientation !== 0 && (
-                                        <Typography variant="caption" color="text.secondary">
+                                        <Typography variant="caption" color="textSecondary">
                                             {t("scanner.orientation", {degrees: result.orientation})}
                                         </Typography>
                                     )}
@@ -390,8 +390,7 @@ const ScannerTool = () => {
 
     return (
         <ToolSurface>
-            <ToolHeader title={t("scanner.title")} description={t("scanner.description")}/>
-            <Stack spacing={3}>
+            <Stack spacing={{xs: 1.5, sm: 3}}>
                 {noticeVisible && (
                     <Alert severity="info" onClose={() => setNoticeVisible(false)}>
                         {t("scanner.privacy")}
@@ -498,7 +497,7 @@ const ScannerTool = () => {
                         <Stack spacing={1.5} sx={{alignItems: "center"}}>
                             {imageBusy ? <CircularProgress/> : <UploadFileIcon fontSize="large" color="primary"/>}
                             <Typography>{imageBusy ? t("scanner.scanning") : t("scanner.dropPrompt")}</Typography>
-                            {fileName && <Typography variant="body2" color="text.secondary">{fileName}</Typography>}
+                            {fileName && <Typography variant="body2" color="textSecondary">{fileName}</Typography>}
                             <Button component="label" variant="contained" disabled={imageBusy} startIcon={<UploadFileIcon/>}>
                                 {t("scanner.chooseImage")}
                                 <input
@@ -511,7 +510,7 @@ const ScannerTool = () => {
                                     }}
                                 />
                             </Button>
-                            <Typography variant="caption" color="text.secondary">{t("scanner.imageLimits")}</Typography>
+                            <Typography variant="caption" color="textSecondary">{t("scanner.imageLimits")}</Typography>
                         </Stack>
                     </Box>
                 )}

@@ -1,6 +1,6 @@
 {
   "app": {
-    "tagline": "一个小巧的纯浏览器端工具集合。",
+    "home": "所有工具",
     "searchLabel": "搜索工具",
     "searchPlaceholder": "查找工具",
     "noMatchingTools": "没有匹配的工具。",
@@ -410,7 +410,7 @@
     "invisible": "不可见"
   },
   "tools": {
-    "unicode": {"title":"Unicode 字符搜索","description":"查找并复制 Unicode 字符"},
+    "unicode": {"title":"Unicode 字符词典","description":"查找并复制 Unicode 字符"},
     "scanner": {"title": "条码扫描器", "description": "扫描一维码和二维码"},
     "uuid": {"title": "UUID", "description": "批量生成 UUID"},
     "password": {"title": "密码", "description": "生成高强度密码"},
@@ -424,13 +424,13 @@
     "sound": {"title": "音频", "description": "生成音调"},
     "noise": {"title": "噪音生成器", "description": "塑造并叠加环境噪音"},
     "ruler": {"title": "屏幕标尺", "description": "测量屏幕上的真实距离"},
-    "angle": {"title": "量角器", "description": "使用可拖拽的量角器测量或设定精确角度"},
-    "level": {"title": "气泡水平仪", "description": "使用设备的加速度传感器检查水平面或垂直面"},
-    "spectrum": {"title": "音频频谱", "description": "实时麦克风频谱与声谱图"},
+    "angle": {"title": "量角器", "description": "测量屏幕上的角度"},
+    "level": {"title": "气泡水平仪", "description": "检查表面是否水平或垂直"},
+    "spectrum": {"title": "音频频谱", "description": "查看实时麦克风频谱"},
     "oui": {"title": "OUI 查询", "description": "查找 MAC 地址厂商"},
-    "cidr": {"title": "CIDR 计算器", "description": "在 IP 范围与 CIDR 块之间转换"},
-    "currency": {"title": "货币兑换", "description": "使用每日更新的汇率进行货币兑换"},
-    "serial": {"title": "串口控制台", "description": "从浏览器连接串口设备"},
+    "cidr": {"title": "CIDR 计算器", "description": "转换 IP 范围和 CIDR 块"},
+    "currency": {"title": "货币兑换", "description": "按每日汇率换算货币"},
+    "serial": {"title": "串口控制台", "description": "连接串口设备"},
     "webcam": {"title": "网络摄像头", "description": "查看、截图和录制摄像头画面"}
   },
   "password": {

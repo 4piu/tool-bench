@@ -406,7 +406,7 @@ const AngleTool = () => {
                         </Stack>
 
                         <Typography variant="h5">{displayed.toFixed(1)}°</Typography>
-                        <Typography variant="caption" color="text.secondary">
+                        <Typography variant="caption" color="textSecondary">
                             {t(showReflex ? "angle.includedLabel" : "angle.reflexLabel")}: {other.toFixed(1)}°
                         </Typography>
 

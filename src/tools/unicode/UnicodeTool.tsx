@@ -12,7 +12,7 @@ import {useTranslation} from "react-i18next";
 import UnicodeSearchWorker from "../../workers/unicodeSearch.worker?worker";
 import {copyText} from "../shared/browser";
 import {useLocalStorageState} from "../shared/hooks";
-import {ToolHeader, ToolSurface} from "../shared/ToolScaffold";
+import {ToolSurface} from "../shared/ToolScaffold";
 import {UnicodeBrowseFilters} from "./UnicodeBrowseFilters";
 import {UnicodeCharacterDetails} from "./UnicodeCharacterDetails";
 import {UnicodeDictionaryGrid, type SendUnicodeRequest} from "./UnicodeDictionaryGrid";
@@ -378,7 +378,7 @@ const UnicodeTool = () => {
             <Button size="small" dir="ltr" aria-label={label} onClick={() => void copyCharacter(character, "codePoint")}
                     sx={{minWidth: 0, minHeight: {xs: 40, sm: 34}, px: 0, gap: 0.75, textTransform: "none",
                         "&:hover code, &:focus-visible code": {textDecoration: "underline"}}}>
-                <Typography variant="body2" component="code" color="text.secondary">{code}</Typography>
+                <Typography variant="body2" component="code" color="textSecondary">{code}</Typography>
                 {copyIcon(state, true)}
             </Button>
         );
@@ -386,8 +386,7 @@ const UnicodeTool = () => {
 
     return (
         <ToolSurface maxWidth="lg">
-            <ToolHeader title={t("tools.unicode.title")} description={t("unicode.description")} action={<UnicodeFontCredits/>}/>
-            <Stack spacing={2}>
+            <Stack spacing={{xs: 1.5, sm: 2}}>
                 <ClickAwayListener onClickAway={() => setOpen(false)}>
                     <Box
                         ref={anchorRef}
@@ -403,11 +402,13 @@ const UnicodeTool = () => {
                         }}
                     >
                         <Box sx={{
-                            display: "grid", gridTemplateColumns: {xs: "minmax(0, 1fr)", sm: "minmax(0, 1fr) auto"},
+                            display: "grid", gridTemplateColumns: {xs: "minmax(0, 1fr) auto", sm: "minmax(0, 1fr) auto auto"},
+                            gridTemplateAreas: {xs: '"search credits" "scope scope"', sm: '"search scope credits"'},
                             alignItems: "center", gap: 1
                         }}>
                             <TextField
                                 fullWidth
+                                sx={{gridArea: "search"}}
                                 inputRef={inputRef}
                                 label={t("unicode.searchLabel")}
                                 placeholder={t("unicode.placeholder")}
@@ -457,7 +458,7 @@ const UnicodeTool = () => {
                                     if (query) startSearch();
                                 }}
                                 sx={{
-                                    flexDirection: {xs: "row", sm: "column"}, columnGap: 1,
+                                    gridArea: "scope", flexDirection: {xs: "row", sm: "column"}, columnGap: 1,
                                     "& .MuiFormControlLabel-root": {m: 0, minHeight: {xs: 40, sm: 30}},
                                     "& .MuiFormControlLabel-label": {fontSize: "0.875rem"},
                                     "& .MuiRadio-root": {p: {xs: 1, sm: 0.5}, marginInlineEnd: 0.5}
@@ -466,6 +467,7 @@ const UnicodeTool = () => {
                                 <FormControlLabel value="all" control={<Radio size="small"/>} label={t("unicode.allCharacters")}/>
                                 <FormControlLabel value="current" control={<Radio size="small"/>} label={t("unicode.currentFilter")}/>
                             </RadioGroup>
+                            <Box sx={{gridArea: "credits"}}><UnicodeFontCredits/></Box>
                         </Box>
                         <Popper
                             open={open}
@@ -477,15 +479,15 @@ const UnicodeTool = () => {
                             sx={{zIndex: 2}}
                         >
                             <Paper elevation={6} sx={{
-                                bgcolor: theme => theme.palette.mode === "dark" ? theme.palette.grey[900] : theme.palette.grey[50],
+                                bgcolor: "background.default",
                                 border: 1, borderColor: "divider", overflow: "hidden"
                             }}>
                                 <Stack direction="row" sx={{justifyContent: "space-between", gap: 1, px: 1.5, py: 0.75}}>
-                                    <Typography variant="caption" color="text.secondary">
+                                    <Typography variant="caption" color="textSecondary">
                                         {displayingSuggestions ? t(initialMatches === suggestions || fallbackEmoji
                                             ? "unicode.suggestions" : "unicode.recent") : t("unicode.results")}
                                     </Typography>
-                                    <Typography variant="caption" color="text.secondary" role="status">
+                                    <Typography variant="caption" color="textSecondary" role="status">
                                         {failed ? t("unicode.searchFailed")
                                             : count ? t("unicode.resultRange", {first: first + 1, last: first + characters.length, count})
                                                 : updating ? t("unicode.searching")
@@ -529,11 +531,11 @@ const UnicodeTool = () => {
                                                     <Typography variant="body2" dir="auto" noWrap title={character.match?.text || character.name}>
                                                         {character.match?.text || character.name}
                                                     </Typography>
-                                                    {character.match && <Typography variant="caption" component="div" color="text.secondary" dir="ltr" noWrap>
+                                                    {character.match && <Typography variant="caption" component="div" color="textSecondary" dir="ltr" noWrap>
                                                         {character.name}
                                                     </Typography>}
                                                 </Box>
-                                                <Typography component="code" variant="caption" color="text.secondary" dir="ltr">
+                                                <Typography component="code" variant="caption" color="textSecondary" dir="ltr">
                                                     {codePointLabel(character.codePoint)}
                                                 </Typography>
                                             </Box>
@@ -635,7 +637,7 @@ const UnicodeTool = () => {
                                     "& > div": {minWidth: 0, overflowWrap: "anywhere"}
                                 }}>
                                     <Box>
-                                        <Typography variant="caption" component="dt" color="text.secondary">{t("unicode.category")}</Typography>
+                                        <Typography variant="caption" component="dt" color="textSecondary">{t("unicode.category")}</Typography>
                                         <Typography variant="body2" component="dd" sx={{m: 0}}>
                                             <UnicodeName name={names.category(selected.generalCategory
                                                 ? `types.${selected.generalCategory}` : `categories.${category}`)}/>
@@ -643,13 +645,13 @@ const UnicodeTool = () => {
                                     </Box>
                                     {selected.block && (
                                         <Box>
-                                            <Typography variant="caption" component="dt" color="text.secondary">{t("unicode.block")}</Typography>
+                                            <Typography variant="caption" component="dt" color="textSecondary">{t("unicode.block")}</Typography>
                                             <Typography variant="body2" component="dd" sx={{m: 0}}><UnicodeName name={names.block(selected.block)}/></Typography>
                                         </Box>
                                     )}
                                     {selected.script && (
                                         <Box>
-                                            <Typography variant="caption" component="dt" color="text.secondary">{t("unicode.writingSystem")}</Typography>
+                                            <Typography variant="caption" component="dt" color="textSecondary">{t("unicode.writingSystem")}</Typography>
                                             <Typography variant="body2" component="dd" sx={{m: 0}}><UnicodeName name={names.script(selected.script)}/></Typography>
                                         </Box>
                                     )}

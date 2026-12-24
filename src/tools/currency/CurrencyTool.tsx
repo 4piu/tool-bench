@@ -23,7 +23,7 @@ import {
 import {useTranslation} from "react-i18next";
 import {loadCurrencies, loadRates, type CurrencyList, type RatesResult} from "../../lib/currency";
 import {useLocalStorageState} from "../shared/hooks";
-import {ToolHeader, ToolSurface} from "../shared/ToolScaffold";
+import {ToolSurface} from "../shared/ToolScaffold";
 
 type AmountSide = "from" | "to";
 
@@ -251,7 +251,7 @@ const PanelCard = ({
                 {rateEntry?.loading && !rateEntry.result && (
                     <Stack direction="row" spacing={1} sx={{alignItems: "center"}}>
                         <CircularProgress size={16}/>
-                        <Typography variant="body2" color="text.secondary">{t("currency.loading")}</Typography>
+                        <Typography variant="body2" color="textSecondary">{t("currency.loading")}</Typography>
                     </Stack>
                 )}
                 {rateEntry?.result && rate === undefined && <Alert severity="warning">{t("currency.rateUnavailable")}</Alert>}
@@ -508,13 +508,12 @@ const CurrencyTool = () => {
 
     return (
         <ToolSurface>
-            <ToolHeader title={t("currency.title")} description={t("currency.description")}/>
-            <Stack spacing={2}>
+            <Stack spacing={{xs: 1.5, sm: 2}}>
                 {currenciesError && !currencies && <Alert severity="error">{currenciesError}</Alert>}
                 {currenciesLoading && !currencies && (
                     <Stack direction="row" spacing={1} sx={{alignItems: "center"}}>
                         <CircularProgress size={20}/>
-                        <Typography color="text.secondary">{t("currency.loading")}</Typography>
+                        <Typography color="textSecondary">{t("currency.loading")}</Typography>
                     </Stack>
                 )}
 
@@ -524,7 +523,7 @@ const CurrencyTool = () => {
                             <Button startIcon={<RefreshIcon/>} onClick={refreshAll}>{t("currency.refresh")}</Button>
                         </Stack>
 
-                        {!panels.length && <Typography color="text.secondary">{t("currency.empty")}</Typography>}
+                        {!panels.length && <Typography color="textSecondary">{t("currency.empty")}</Typography>}
 
                         <Stack spacing={2}>
                             {panels.map(panel => (
@@ -551,13 +550,13 @@ const CurrencyTool = () => {
                             {t("currency.addPanel")}
                         </Button>
 
-                        <Typography variant="caption" color="text.secondary" sx={{textAlign: "center"}}>
+                        <Typography variant="caption" color="textSecondary" sx={{textAlign: "center"}}>
                             {t("currency.dataProvider")}{" "}
                             <Link
                                 href="https://github.com/fawazahmed0/exchange-api"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                color="text.secondary"
+                                color="textSecondary"
                             >
                                 fawazahmed0/exchange-api
                             </Link>

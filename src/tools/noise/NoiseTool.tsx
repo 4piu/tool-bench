@@ -25,7 +25,7 @@ import {
 import type {SelectChangeEvent} from "@mui/material/Select";
 import {useTranslation} from "react-i18next";
 import {useLocalStorageState} from "../shared/hooks";
-import {ToolHeader, ToolSurface} from "../shared/ToolScaffold";
+import {ToolSurface} from "../shared/ToolScaffold";
 
 const bands = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
 const MIN_GAIN_DB = -24;
@@ -187,14 +187,13 @@ const NoiseTool = () => {
 
     return (
         <ToolSurface>
-            <ToolHeader title={t("noise.title")} description={t("noise.description")}/>
-            <Stack spacing={3}>
+            <Stack spacing={{xs: 1.5, sm: 3}}>
                 <Stack direction={{xs: "column", sm: "row"}} spacing={2} sx={{alignItems: {sm: "center"}}}>
                     <Button variant="contained" startIcon={playing ? <StopIcon/> : <PlayArrowIcon/>} onClick={playing ? stop : play}>
                         {playing ? t("noise.stop") : t("noise.play")}
                     </Button>
                     <Box sx={{flex: 1, minWidth: 200}}>
-                        <Typography gutterBottom variant="body2" color="text.secondary">{t("noise.volume", {percent: Math.round(volume * 100)})}</Typography>
+                        <Typography gutterBottom variant="body2" color="textSecondary">{t("noise.volume", {percent: Math.round(volume * 100)})}</Typography>
                         <Slider value={volume} min={0} max={1} step={0.01} onChange={(_, value) => updateVolume(value as number)}/>
                     </Box>
                 </Stack>
@@ -217,7 +216,7 @@ const NoiseTool = () => {
                 <Stack spacing={1}>
                     <Stack direction="row" spacing={1} sx={{alignItems: "center"}}>
                         {customPresets.length === 0 ? (
-                            <Typography variant="body2" color="text.secondary" sx={{flex: 1}}>{t("noise.noCustomPresets")}</Typography>
+                            <Typography variant="body2" color="textSecondary" sx={{flex: 1}}>{t("noise.noCustomPresets")}</Typography>
                         ) : (
                         <FormControl size="small" fullWidth sx={{flex: 1}}>
                             <InputLabel shrink>{t("noise.customPresets")}</InputLabel>
@@ -231,7 +230,7 @@ const NoiseTool = () => {
                                     if (preset) applyPreset(preset.gains, preset.name);
                                 }}
                                 renderValue={value => {
-                                    if (!value) return <Typography component="span" color="text.secondary">{t("noise.selectPreset")}</Typography>;
+                                    if (!value) return <Typography component="span" color="textSecondary">{t("noise.selectPreset")}</Typography>;
                                     const preset = customPresets.find(candidate => candidate.name === value);
                                     if (!preset) return value;
                                     const modified = !gainsEqual(gains, preset.gains);
@@ -293,7 +292,7 @@ const NoiseTool = () => {
                     <Stack direction="row" spacing={1} sx={{justifyContent: "space-between", height: 220, px: {xs: 0, sm: 2}, py: {xs: 2, sm: 0}}}>
                         {bands.map((frequency, index) => (
                             <Stack key={frequency} spacing={1} sx={{alignItems: "center", flex: 1, minWidth: 56}}>
-                                <Typography variant="caption" color="text.secondary">{formatGain(gains[index])}</Typography>
+                                <Typography variant="caption" color="textSecondary">{formatGain(gains[index])}</Typography>
                                 <Slider
                                     orientation="vertical"
                                     min={MIN_GAIN_DB}
@@ -303,7 +302,7 @@ const NoiseTool = () => {
                                     onChange={(_, value) => updateGain(index, value as number)}
                                     sx={{height: "100%"}}
                                 />
-                                <Typography variant="caption" color="text.secondary">{formatFrequency(frequency)}</Typography>
+                                <Typography variant="caption" color="textSecondary">{formatFrequency(frequency)}</Typography>
                             </Stack>
                         ))}
                     </Stack>

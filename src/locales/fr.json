@@ -1,6 +1,6 @@
 {
   "app": {
-    "tagline": "Un petit atelier statique d'utilitaires natifs du navigateur.",
+    "home": "Tous les outils",
     "searchLabel": "Rechercher des outils",
     "searchPlaceholder": "Trouver un outil",
     "noMatchingTools": "Aucun outil correspondant.",
@@ -410,7 +410,7 @@
     "invisible": "Invisible"
   },
   "tools": {
-    "unicode": {"title":"Recherche Unicode","description":"Rechercher et copier des caractères Unicode"},
+    "unicode": {"title":"Dictionnaire Unicode","description":"Rechercher et copier des caractères Unicode"},
     "scanner": {"title": "Lecteur de codes", "description": "Scanner des codes 1D et 2D"},
     "uuid": {"title": "UUID", "description": "Générer des UUID en lot"},
     "password": {"title": "Mot de passe", "description": "Générer des mots de passe robustes"},
@@ -424,13 +424,13 @@
     "sound": {"title": "Son", "description": "Générer une tonalité"},
     "noise": {"title": "Générateur de bruit", "description": "Façonnez et superposez du bruit ambiant"},
     "ruler": {"title": "Règle à l'écran", "description": "Mesurez des distances réelles à l'écran"},
-    "angle": {"title": "Rapporteur d'angle", "description": "Mesurez ou définissez des angles précis avec un rapporteur déplaçable"},
-    "level": {"title": "Niveau à bulle", "description": "Vérifiez des surfaces plates ou verticales avec l'accéléromètre de votre appareil"},
-    "spectrum": {"title": "Spectre audio", "description": "Spectre de fréquence et spectrogramme du microphone en temps réel"},
+    "angle": {"title": "Rapporteur d'angle", "description": "Mesurez des angles à l’écran"},
+    "level": {"title": "Niveau à bulle", "description": "Vérifiez si une surface est de niveau"},
+    "spectrum": {"title": "Spectre audio", "description": "Affichez les fréquences du micro"},
     "oui": {"title": "Recherche OUI", "description": "Trouver les fabricants d'adresses MAC"},
-    "cidr": {"title": "Calculateur CIDR", "description": "Convertir entre plages d'IP et blocs CIDR"},
-    "currency": {"title": "Taux de change", "description": "Convertir entre devises avec des taux mis à jour quotidiennement"},
-    "serial": {"title": "Console série", "description": "Connectez-vous à des périphériques série depuis le navigateur"},
+    "cidr": {"title": "Calculateur CIDR", "description": "Convertissez plages IP et blocs CIDR"},
+    "currency": {"title": "Taux de change", "description": "Convertissez des devises au taux du jour"},
+    "serial": {"title": "Console série", "description": "Connectez vos périphériques série"},
     "webcam": {"title": "Webcam", "description": "Visionnez, capturez et enregistrez vos caméras"}
   },
   "password": {

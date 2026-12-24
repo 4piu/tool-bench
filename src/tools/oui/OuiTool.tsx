@@ -20,7 +20,7 @@ import {
 import {useTranslation} from "react-i18next";
 import { buildOuiIndex, loadOuiEntries, lookupOui, parseMacLine, type OuiIndex, type OuiRegistry } from "../../lib/ouiData";
 import { useLocalStorageState } from "../shared/hooks";
-import { ToolHeader, ToolSurface } from "../shared/ToolScaffold";
+import { ToolSurface } from "../shared/ToolScaffold";
 
 const registryColor: Record<OuiRegistry, "primary" | "secondary" | "info"> = {
     "MA-L": "primary",
@@ -72,16 +72,15 @@ const OuiTool = () => {
 
     return (
         <ToolSurface>
-            <ToolHeader title={t("oui.title")} description={t("oui.description")} />
-            <Stack spacing={2}>
+            <Stack spacing={{xs: 1.5, sm: 2}}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                     {loading ? (
                         <>
                             <CircularProgress size={16} />
-                            <Typography variant="body2" color="text.secondary">{t("oui.loading")}</Typography>
+                            <Typography variant="body2" color="textSecondary">{t("oui.loading")}</Typography>
                         </>
                     ) : (
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography variant="body2" color="textSecondary">
                             {t("oui.entryCount", {count: entryCount.toLocaleString()})}
                             {fetchedAt && ` · ${t("oui.updatedAt", {date: new Date(fetchedAt).toLocaleString()})}`}
                         </Typography>

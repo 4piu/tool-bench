@@ -4,7 +4,7 @@ import {UAParser} from "ua-parser-js";
 import {Alert, Box, Button, Paper, Stack, Tab, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Tabs, TextField} from "@mui/material";
 import {useTranslation} from "react-i18next";
 import {copyText} from "../shared/browser";
-import {ToolHeader, ToolSurface} from "../shared/ToolScaffold";
+import {ToolSurface} from "../shared/ToolScaffold";
 
 const uaExamples = [
     {browser: "Chrome", os: "Windows", value: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"},
@@ -58,8 +58,7 @@ const UserAgentTool = () => {
 
     return (
         <ToolSurface>
-            <ToolHeader title={t("ua.title")} description={t("ua.description")}/>
-            <Stack spacing={2}>
+            <Stack spacing={{xs: 1.5, sm: 2}}>
                 <Tabs value={tab} onChange={(_, value) => setTab(value)}>
                     <Tab value="mine" label={t("ua.tab.mine")}/>
                     <Tab value="parse" label={t("ua.tab.parse")}/>

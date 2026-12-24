@@ -3,9 +3,10 @@ import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import StopIcon from "@mui/icons-material/Stop";
 import {Box, Button, FormControl, FormControlLabel, InputLabel, MenuItem, Select, Slider, Stack, Switch, TextField, Typography} from "@mui/material";
 import type {SelectChangeEvent} from "@mui/material/Select";
+import {useTheme} from "@mui/material/styles";
 import {useTranslation} from "react-i18next";
 import {useLocalStorageState} from "../shared/hooks";
-import {ToolHeader, ToolSurface} from "../shared/ToolScaffold";
+import {ToolSurface} from "../shared/ToolScaffold";
 
 type OscillatorWaveform = "sine" | "square" | "triangle" | "sawtooth";
 
@@ -26,6 +27,7 @@ const notePresets = [
 
 const SoundTool = () => {
     const {t} = useTranslation();
+    const {palette} = useTheme();
     const [frequency, setFrequency] = useLocalStorageState("sound.frequency", 440);
     const [waveform, setWaveform] = useLocalStorageState<OscillatorWaveform>("sound.waveform", "sine");
     const [volume, setVolume] = useLocalStorageState("sound.volume", 0.25);
@@ -43,6 +45,11 @@ const SoundTool = () => {
     const analyserRef = React.useRef<AnalyserNode | null>(null);
     const animationRef = React.useRef<number | null>(null);
     const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
+    const liveStroke = React.useRef(palette.success.main);
+
+    React.useEffect(() => {
+        liveStroke.current = palette.success.main;
+    }, [palette.success.main]);
 
     const drawStaticPreview = () => {
         const canvas = canvasRef.current;
@@ -51,7 +58,7 @@ const SoundTool = () => {
         const width = canvas.width;
         const height = canvas.height;
         context.clearRect(0, 0, width, height);
-        context.strokeStyle = "#90caf9";
+        context.strokeStyle = palette.primary.main;
         context.lineWidth = 3;
         context.beginPath();
         Array.from({length: width}).forEach((_, x) => {
@@ -81,7 +88,7 @@ const SoundTool = () => {
         const width = canvas.width;
         const height = canvas.height;
         context.clearRect(0, 0, width, height);
-        context.strokeStyle = "#66bb6a";
+        context.strokeStyle = liveStroke.current;
         context.lineWidth = 3;
         context.beginPath();
         dataArray.forEach((value, index) => {
@@ -157,14 +164,13 @@ const SoundTool = () => {
 
     React.useEffect(() => {
         if (!playing) drawStaticPreview();
-    }, [playing, volume, waveform]);
+    }, [palette.primary.main, playing, volume, waveform]);
 
     React.useEffect(() => stop, []);
 
     return (
         <ToolSurface>
-            <ToolHeader title={t("sound.title")} description={t("sound.description")}/>
-            <Stack spacing={3}>
+            <Stack spacing={{xs: 1.5, sm: 3}}>
                 <FormControl>
                     <InputLabel>{t("sound.waveform")}</InputLabel>
                     <Select value={waveform} label={t("sound.waveform")} onChange={(event: SelectChangeEvent) => setWaveform(event.target.value as OscillatorWaveform)}>
@@ -236,7 +242,7 @@ const SoundTool = () => {
                 </Stack>
                 <Box>
                     <Box component="canvas" ref={canvasRef} width={720} height={160} sx={{width: "100%", bgcolor: "grey.950", borderRadius: 2}}/>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" color="textSecondary">
                         {playing ? t("sound.liveAnalyser") : t("sound.waveformPreview")}
                     </Typography>
                 </Box>

@@ -51,7 +51,7 @@ export const UnicodeHanStyle = ({character, region, onChange}: {
                         color: "text.primary", borderColor: "divider"}}>
                 <Box component="span" sx={{display: "flex", flexWrap: "wrap", alignItems: "baseline", columnGap: 0.75, textAlign: "start"}}>
                     {label}
-                    <Typography component="span" variant="caption" color="text.secondary">
+                    <Typography component="span" variant="caption" color="textSecondary">
                         {t(`unicode.hanRegions.${region}`)}
                     </Typography>
                 </Box>

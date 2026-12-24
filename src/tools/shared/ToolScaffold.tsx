@@ -7,23 +7,11 @@ import {Box, Button, Container, IconButton, Paper, Stack, Tooltip, Typography, t
 import {useTranslation} from "react-i18next";
 
 export const ToolSurface = ({children, maxWidth = "md"}: { children: React.ReactNode; maxWidth?: ContainerProps["maxWidth"] }) => (
-    <Container maxWidth={maxWidth} sx={{py: 4}}>
-        <Paper variant="outlined" sx={{p: {xs: 2, sm: 3}, borderRadius: 3}}>
+    <Container maxWidth={maxWidth} sx={{px: {xs: 1.5, sm: 3}, py: {xs: 1.25, sm: 3}}}>
+        <Paper variant="outlined" sx={{p: {xs: 1.5, sm: 2.5}, borderRadius: 2}}>
             {children}
         </Paper>
     </Container>
-);
-
-export const ToolHeader = ({title, description, action}: { title: string; description: string; action?: React.ReactNode }) => (
-    <Box sx={{mb: 3}}>
-        {action ? (
-            <Stack direction="row" sx={{alignItems: "start", justifyContent: "space-between", gap: 1}}>
-                <Typography variant="h4" component="h1" gutterBottom>{title}</Typography>
-                {action}
-            </Stack>
-        ) : <Typography variant="h4" component="h1" gutterBottom>{title}</Typography>}
-        <Typography color="text.secondary">{description}</Typography>
-    </Box>
 );
 
 export const ActionRow = ({onRefresh, onCopy, onDownload}: {
@@ -79,7 +67,7 @@ export const DownloadButton = ({onDownload, disabled = false, label}: {
 
 export const FieldLabelRow = ({label, children}: { label: string; children: React.ReactNode }) => (
     <Stack direction="row" spacing={0.5} sx={{alignItems: "center", justifyContent: "space-between", mb: 0.5}}>
-        <Typography variant="subtitle2" color="text.secondary">{label}</Typography>
+        <Typography variant="subtitle2" color="textSecondary">{label}</Typography>
         <Stack direction="row" spacing={0.25}>{children}</Stack>
     </Stack>
 );
