@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline kannada";
+    src: url("./kannada-c80.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+C80-25CC;
+}

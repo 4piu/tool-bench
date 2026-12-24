@@ -1,0 +1,134 @@
+@font-face {
+    font-family: "ToolBench Outline hangul";
+    src: url("./hangul-1100.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+1100-11FF;
+}
+
+@font-face {
+    font-family: "ToolBench Outline hangul";
+    src: url("./hangul-3130.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+3131-318E;
+}
+
+@font-face {
+    font-family: "ToolBench Outline hangul";
+    src: url("./hangul-a960.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+A960-A97C;
+}
+
+@font-face {
+    font-family: "ToolBench Outline hangul";
+    src: url("./hangul-ac00.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+AC00-AFFF;
+}
+
+@font-face {
+    font-family: "ToolBench Outline hangul";
+    src: url("./hangul-b000.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+B000-B3FF;
+}
+
+@font-face {
+    font-family: "ToolBench Outline hangul";
+    src: url("./hangul-b400.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+B400-B7FF;
+}
+
+@font-face {
+    font-family: "ToolBench Outline hangul";
+    src: url("./hangul-b800.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+B800-BBFF;
+}
+
+@font-face {
+    font-family: "ToolBench Outline hangul";
+    src: url("./hangul-bc00.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+BC00-BFFF;
+}
+
+@font-face {
+    font-family: "ToolBench Outline hangul";
+    src: url("./hangul-c000.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+C000-C3FF;
+}
+
+@font-face {
+    font-family: "ToolBench Outline hangul";
+    src: url("./hangul-c400.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+C400-C7FF;
+}
+
+@font-face {
+    font-family: "ToolBench Outline hangul";
+    src: url("./hangul-c800.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+C800-CBFF;
+}
+
+@font-face {
+    font-family: "ToolBench Outline hangul";
+    src: url("./hangul-cc00.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+CC00-CFFF;
+}
+
+@font-face {
+    font-family: "ToolBench Outline hangul";
+    src: url("./hangul-d000.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+D000-D3FF;
+}
+
+@font-face {
+    font-family: "ToolBench Outline hangul";
+    src: url("./hangul-d400.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+D400-D7A3;
+}
+
+@font-face {
+    font-family: "ToolBench Outline hangul";
+    src: url("./hangul-d7b0.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+D7B0-D7FB;
+}

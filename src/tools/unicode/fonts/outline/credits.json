@@ -1,0 +1,321 @@
+[
+  {
+    "name": "Noto Sans CJK KR",
+    "families": [
+      "ToolBench Outline hangul"
+    ],
+    "credit": "Adobe and the Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/hangul.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Yi",
+    "families": [
+      "ToolBench Outline yi"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/yi.txt"
+    ]
+  },
+  {
+    "name": "STIX Two Math",
+    "families": [
+      "ToolBench Outline math"
+    ],
+    "credit": "The STIX Fonts Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/math.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Arabic",
+    "families": [
+      "ToolBench Outline arabic"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/arabic.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Canadian Aboriginal",
+    "families": [
+      "ToolBench Outline canadian-aboriginal"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/canadian-aboriginal.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Ethiopic",
+    "families": [
+      "ToolBench Outline ethiopic"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/ethiopic.txt"
+    ]
+  },
+  {
+    "name": "Noto Serif Tibetan",
+    "families": [
+      "ToolBench Outline tibetan"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/tibetan.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Nushu",
+    "families": [
+      "ToolBench Outline nushu"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/nushu.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Vai",
+    "families": [
+      "ToolBench Outline vai"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/vai.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Mende Kikakui",
+    "families": [
+      "ToolBench Outline mende"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/mende.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans SignWriting",
+    "families": [
+      "ToolBench Outline signwriting"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/signwriting.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Linear A",
+    "families": [
+      "ToolBench Outline linear-a"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/linear-a.txt"
+    ]
+  },
+  {
+    "name": "Noto Fangsong KSS Vertical",
+    "families": [
+      "ToolBench Outline khitan"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/khitan.txt"
+    ]
+  },
+  {
+    "name": "Noto Music",
+    "families": [
+      "ToolBench Outline music-symbols"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/music-symbols.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Devanagari",
+    "families": [
+      "ToolBench Outline devanagari"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/devanagari.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Bengali",
+    "families": [
+      "ToolBench Outline bengali"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/bengali.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Tamil",
+    "families": [
+      "ToolBench Outline tamil"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/tamil.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Khmer",
+    "families": [
+      "ToolBench Outline khmer"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/khmer.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Myanmar",
+    "families": [
+      "ToolBench Outline myanmar"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/myanmar.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Georgian",
+    "families": [
+      "ToolBench Outline georgian"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/georgian.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Hebrew",
+    "families": [
+      "ToolBench Outline hebrew"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/hebrew.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Gurmukhi",
+    "families": [
+      "ToolBench Outline gurmukhi"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/gurmukhi.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Gujarati",
+    "families": [
+      "ToolBench Outline gujarati"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/gujarati.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Kannada",
+    "families": [
+      "ToolBench Outline kannada"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/kannada.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Malayalam",
+    "families": [
+      "ToolBench Outline malayalam"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/malayalam.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Sinhala",
+    "families": [
+      "ToolBench Outline sinhala"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/sinhala.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Telugu",
+    "families": [
+      "ToolBench Outline telugu"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/telugu.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Thai",
+    "families": [
+      "ToolBench Outline thai"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/thai.txt"
+    ]
+  },
+  {
+    "name": "Noto Sans Lao",
+    "families": [
+      "ToolBench Outline lao"
+    ],
+    "credit": "The Noto Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "notices": [
+      "unicode-outline/lao.txt"
+    ]
+  }
+]

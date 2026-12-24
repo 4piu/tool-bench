@@ -161,12 +161,20 @@ function assertCoverage(coverage: PreviewCoverage) {
         ["Noto Sans Bamum", [0x16800]],
         ["Sealie", [0x3d000, 0x3d4d0, 0x3fc3f]],
         ["ToolBench Tangut GlyphWiki", [0x187f8, 0x18d09, 0x18d80, 0x18df2]],
-        ["ToolBench Archaic Cuneiform", [0x12550, 0x12686]]
+        ["ToolBench Archaic Cuneiform", [0x12550, 0x12686]],
+        ["ToolBench Outline yi", [0xa000, 0xa490]],
+        ["ToolBench Outline math", [0x1d400, 0x1d7d8]],
+        ["ToolBench Outline arabic", [0x0628, 0x0651]],
+        ["ToolBench Outline canadian-aboriginal", [0x1400]],
+        ["ToolBench Outline khitan", [0x18b00]]
     ] as const) {
         for (const point of points) assert.equal(firstBundledFont(coverage, point), family, codePointLabel(point));
     }
     assert(firstBundledFont(coverage, 0x18e00), "Preserve Jurchen coverage");
     assert(firstBundledFont(coverage, 0x0301), "Preserve combining acute accent preview");
+    for (let point = 0xac00; point <= 0xd7a3; point++) {
+        assert.equal(firstBundledFont(coverage, point), "ToolBench Outline hangul", codePointLabel(point));
+    }
     for (let point = 0x20000; point <= 0x2a6df; point++) {
         const family = firstBundledFont(coverage, point);
         assert(family && family !== pixelFallbackFamily, `Missing Extension B outline for ${codePointLabel(point)}`);

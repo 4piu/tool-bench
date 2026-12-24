@@ -1,4 +1,5 @@
 import {hanRegionalFamily, pixelFallbackFamily} from "./fontStacks";
+import outlineFontCredits from "./outline/credits.json";
 
 export type FontCredit = {
     name: string;
@@ -22,8 +23,6 @@ export const fontCredits: readonly FontCredit[] = [
         license: ofl, notices: ["noto-sans-cjk-regional.txt"]},
     {name: "Jigmo, Jigmo2 and Jigmo3", families: ["ToolBench Jigmo"], credit: "Koichi Kamichi and GlyphWiki contributors",
         license: cc0, notices: ["jigmo-bmp.txt", "jigmo.txt", "cc0-1.0.txt"]},
-    {name: "GNU Unifont and Unifont Upper", families: [pixelFallbackFamily], credit: "GNU Unifont contributors",
-        license: ofl, notices: ["unifont.txt"]},
     {name: "Noto Serif Tangut", families: ["Noto Serif Tangut"], credit: noto, license: ofl, notices: ["noto-serif-tangut.txt"]},
     {name: "GlyphWiki Tangut outlines", families: ["ToolBench Tangut GlyphWiki"], credit: "GlyphWiki contributors",
         license: "GlyphWiki data license", notices: ["glyphwiki-tangut.txt"]},
@@ -36,5 +35,8 @@ export const fontCredits: readonly FontCredit[] = [
         license: ofl, notices: ["anatolian.txt"]},
     {name: "Noto Sans Bamum", families: ["Noto Sans Bamum"], credit: noto, license: ofl, notices: ["bamum.txt"]},
     {name: "Sealie", families: ["Sealie"], credit: "Panorama Gothic contributors", license: ofl, notices: ["sealie.txt"]},
+    ...outlineFontCredits,
+    {name: "GNU Unifont and Unifont Upper", families: [pixelFallbackFamily], credit: "GNU Unifont contributors",
+        license: ofl, notices: ["unifont.txt"]},
     {name: "Noto Emoji artwork", families: [], credit: "Google, Inc.", license: "Apache License 2.0", notices: ["noto-emoji-artwork.txt"]}
 ];

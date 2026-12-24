@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline georgian";
+    src: url("./georgian-10a0.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+10A0-2D2D;
+}

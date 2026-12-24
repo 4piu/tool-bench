@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+from urllib.parse import quote
 from urllib.request import urlopen
 from zipfile import ZipFile
 
@@ -286,6 +287,84 @@ def build_script_fonts(source):
         )
 
 
+def build_outline_fonts(cache):
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib.instancer import instantiateVariableFont
+
+    catalog = json.loads((ROOT / "scripts/unicode-outline-fonts.json").read_text(encoding="utf-8"))
+    revision = catalog["googleFontsRevision"]
+    google_fonts = f"https://raw.githubusercontent.com/google/fonts/{revision}/ofl/"
+    blocks = unicode_data()["blocks"]
+    out = UNICODE / "fonts/outline"
+    notices = LICENSES / "unicode-outline"
+    cache.mkdir(parents=True, exist_ok=True)
+    notices.mkdir(parents=True, exist_ok=True)
+    imports = []
+    credits = []
+
+    def download(url):
+        with urlopen(url, timeout=60) as response:
+            return response.read()
+
+    for key, spec in catalog["fonts"].items():
+        font_path = spec["font"]
+        google_directory = Path(font_path).parent.as_posix()
+        url = font_path if font_path.startswith("https://") else google_fonts + quote(font_path)
+        cached = cache / Path(font_path).name
+        downloaded = cached.read_bytes() if cached.exists() else download(url)
+        if "archiveFont" in spec:
+            with ZipFile(io.BytesIO(downloaded)) as archive:
+                font_bytes = archive.read(spec["archiveFont"])
+                license_text = archive.read(spec["archiveLicense"])
+        else:
+            font_bytes = downloaded
+            license_text = download(spec.get("license", f"{google_fonts}{google_directory}/OFL.txt"))
+        if hashlib.sha256(font_bytes).hexdigest() != spec["sha256"]:
+            raise ValueError(f"Unexpected {spec['name']} font bytes in {cached}")
+        if not cached.exists():
+            cached.write_bytes(downloaded)
+
+        family = f"ToolBench Outline {key}"
+        ranges = [(first, last, key) for first, last, name in blocks if name.startswith(tuple(spec["blocks"]))]
+        with TTFont(io.BytesIO(font_bytes), recalcTimestamp=False) as font, io.BytesIO() as prepared:
+            points = {point for first, last, _ in ranges for point in range(first, last + 1)}
+            points.intersection_update(font.getBestCmap())
+            if not points:
+                raise ValueError(f"No matching characters for {spec['name']}")
+            if not spec.get("chunked"):
+                # Keep combining marks and their dotted circle in the same face.
+                if 0x25CC in font.getBestCmap():
+                    points.add(0x25CC)
+                ranges = [(min(points), max(points), key)]
+            if "fvar" in font:
+                axes = {axis.axisTag: axis.defaultValue for axis in font["fvar"].axes}
+                instantiateVariableFont(font, axes, inplace=True)
+            postscript_name = f"ToolBenchOutline-{key}-Regular"
+            for record in font["name"].names:
+                if record.nameID in {1, 16, 21}:
+                    record.string = family
+                elif record.nameID == 4:
+                    record.string = f"{family} Regular"
+                elif record.nameID in {3, 6, 20, 25}:
+                    record.string = postscript_name
+            font.save(prepared)
+            write_font_subsets(out / key, family, [(prepared.getvalue(), ranges)], points=points, keep_layout=True,
+                               chunk_size=FONT_CHUNK if spec.get("chunked") else len(range(ranges[0][0], ranges[0][1] + 1)))
+
+        source = spec.get("source", f"https://github.com/google/fonts/tree/{revision}/ofl/{google_directory}")
+        (notices / f"{key}.txt").write_text(
+            f"{spec['name']}, subset and converted to WOFF2 for ToolBench.\nSource: {source}\n\n"
+            + license_text.decode("utf-8-sig"), encoding="utf-8", newline="\n"
+        )
+        imports.append(f'@import "./{key}/index.css";')
+        credits.append({"name": spec["name"], "families": [family],
+                        "credit": spec.get("credit", "The Noto Project Authors"),
+                        "license": "SIL Open Font License 1.1", "notices": [f"unicode-outline/{key}.txt"]})
+
+    (out / "index.css").write_text("\n".join(imports) + "\n", encoding="utf-8", newline="\n")
+    (out / "credits.json").write_text(json.dumps(credits, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
 def build_tangut_glyphwiki(source):
     import subprocess
     from fontTools.fontBuilder import FontBuilder
@@ -427,7 +506,7 @@ def build_emoji_thumbnails():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     builders = {"jigmo": build_jigmo, "jigmo-bmp": build_jigmo_bmp, "han-regional": build_han_regional,
-                "tangut": build_tangut, "script-fonts": build_script_fonts,
+                "tangut": build_tangut, "script-fonts": build_script_fonts, "outline-fonts": build_outline_fonts,
                 "tangut-glyphwiki": build_tangut_glyphwiki, "emoji": build_emoji}
     parser.add_argument("kind", choices=[*builders, "emoji-thumbnails"])
     parser.add_argument("source", type=Path, nargs="?")

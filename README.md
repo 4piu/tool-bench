@@ -36,6 +36,8 @@ When font or Unicode data changes, run `bun run update:unicode-fonts` to refresh
 
 Run `python scripts/prepare-unicode-assets.py script-fonts <download-cache>` to regenerate the other script fonts from pinned upstream files. Run `python scripts/prepare-unicode-assets.py tangut-glyphwiki <typdex-checkout>` with the pinned [typdex/unicode-font](https://github.com/typdex/unicode-font) checkout to regenerate the supplemental Tangut outlines.
 
+Run `python scripts/prepare-unicode-assets.py outline-fonts <download-cache>` to regenerate the outline fallback subsets listed in `scripts/unicode-outline-fonts.json`. The generator uses the default weight from existing fonts and splits the Hangul syllables into Unicode ranges so the browser can load them as needed. Run `bun run update:unicode-fonts` after regenerating subsets.
+
 For the Han grid, run `python scripts/prepare-unicode-assets.py jigmo-bmp Jigmo-20250912.zip`. For the regional showcase, run `python scripts/prepare-unicode-assets.py han-regional NotoSansCJKjp-Regular.otf` with Noto CJK Sans2.004. The regional step uses uharfbuzz to identify characters with different localized forms and retains the font's OpenType `locl` substitutions.
 
 After changing the Noto Emoji artwork packs, run `python scripts/prepare-unicode-assets.py emoji-thumbnails` to refresh the WebP sheets used by the grid, search results, and history. The thumbnail step uses Pillow 12.2.0 and resvg-py 0.6.0.

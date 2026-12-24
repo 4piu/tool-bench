@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "ToolBench Outline music-symbols";
+    src: url("./music-symbols-25cc.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    unicode-range: U+25CC-1D245;
+}
