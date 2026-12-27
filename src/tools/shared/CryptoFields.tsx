@@ -18,6 +18,7 @@ import {
     Box,
     Button,
     LinearProgress,
+    ListSubheader,
     MenuItem,
     Stack,
     Tab,
@@ -65,12 +66,13 @@ export function Workspace({
                 <Tabs
                     value={tab}
                     onChange={(_, s) => onTab(s)}
-                    variant={narrow ? "fullWidth" : "standard"}
+                    variant={tabs.length > 3 ? "scrollable" : narrow ? "fullWidth" : "standard"}
+                    allowScrollButtonsMobile
                     sx={{
                         borderBottom: 1,
                         borderColor: "divider",
                         "& .MuiTab-root": {
-                            px: {xs: 0.5, sm: 2},
+                            px: {xs: tabs.length > 3 ? 1.25 : 0.5, sm: 2},
                             minWidth: "min-content",
                             overflowWrap: "normal",
                             lineHeight: 1.35,
@@ -88,7 +90,7 @@ export function Workspace({
 }
 
 type FieldProps = {label: string; value: string; set: (s: string) => void};
-export function Select({label, value, set, options}: FieldProps & {options: string[]}) {
+export function Select({label, value, set, options, groups}: FieldProps & {options: string[]; groups?: Record<string, string>}) {
     const l = useLabel();
     return (
         <TextField
@@ -99,11 +101,12 @@ export function Select({label, value, set, options}: FieldProps & {options: stri
             onChange={(e) => set(e.target.value)}
             sx={{flex: "1 1 180px", minWidth: 0}}
         >
-            {options.map((s) => (
+            {options.flatMap((s) => [
+                groups?.[s] && <ListSubheader key={"group-" + s} disableSticky>{l(groups[s])}</ListSubheader>,
                 <MenuItem key={s} value={s}>
                     {l(s)}
-                </MenuItem>
-            ))}
+                </MenuItem>,
+            ].filter(Boolean))}
         </TextField>
     );
 }
@@ -376,7 +379,8 @@ export function useTask() {
         } catch (e) {
             const code = e instanceof Error ? e.message : "";
             setError(
-                ["mismatch", "issuerError", "names"].includes(code) ? (code === "names" ? "badNames" : code) : "error",
+                ["mismatch", "issuerError", "names", "unsupportedKey", "kemKey", "kemPrivate"].includes(code)
+                    ? (code === "names" ? "badNames" : code) : "error",
             );
         } finally {
             setBusy(false);

@@ -21,6 +21,7 @@ function usePendingKeys(guard: RefObject<boolean>) {
 
     return {
         active,
+        has: (key: Secret) => keys.has(key),
         track: (key: Secret) => setKeys(previous => new Set(previous).add(key)),
         release: (key: Secret) => setKeys(previous => {
             if (!previous.has(key)) return previous;
