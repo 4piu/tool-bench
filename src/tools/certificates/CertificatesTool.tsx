@@ -4,8 +4,9 @@ import {
     IconButton,
     MenuItem,
     Tooltip,
-    List,
-    ListItem,
+    CardActionArea,
+    Tab,
+    Tabs,
     InputAdornment,
     Box,
     Button,
@@ -29,7 +30,7 @@ import Search from "@mui/icons-material/Search";
 import Refresh from "@mui/icons-material/Refresh";
 import Close from "@mui/icons-material/Close";
 import DeleteOutline from "@mui/icons-material/DeleteOutlined";
-import InfoOutlined from "@mui/icons-material/InfoOutlined";
+import DrawOutlined from "@mui/icons-material/DrawOutlined";
 import DeleteSweepOutlined from "@mui/icons-material/DeleteSweepOutlined";
 import WorkspacePremiumOutlined from "@mui/icons-material/WorkspacePremiumOutlined";
 import {algorithms, der, describe, fingerprint, formatKey, hex, parseKey} from "../../lib/crypto/keys";
@@ -47,6 +48,7 @@ import {
     zip,
 } from "../shared/CryptoFields";
 import {downloadBlob, downloadText} from "../shared/browser";
+import {DownloadIconButton} from "../shared/ToolScaffold";
 import {useKeyStatus} from "../shared/PendingKeys";
 import {
     certificate,
@@ -68,12 +70,12 @@ import {
     type Form,
 } from "./pki";
 
-function Summary({entry}: {entry: Entry}) {
+function Summary({entry, signer, label}: {entry: Entry; signer?: string; label?: string}) {
     const l = useLabel(),
         c = entry.cert;
     const remaining = Math.ceil((c.notAfter.value.getTime() - Date.now()) / 86400000);
     const names = namesOf(c),
-        title = subject(c.subject) || names[0];
+        title = label || subject(c.subject) || names[0];
     const Icon = isCA(c) ? WorkspacePremiumOutlined : Language;
     return (
         <Stack direction="row" sx={{alignItems: "flex-start", gap: 1.5, minWidth: 0}}>
@@ -102,6 +104,11 @@ function Summary({entry}: {entry: Entry}) {
                         label={l(!valid(c) ? "invalid" : remaining < 30 ? "soon" : "valid")}
                     />
                 </Row>
+                {signer && (
+                    <Typography variant="body2" color="textSecondary">
+                        {l("issuer")} · <bdi>{signer}</bdi>
+                    </Typography>
+                )}
                 <Typography variant="body2" color="textSecondary">
                     {l("expires")} {c.notAfter.value.toLocaleDateString()}
                 </Typography>
@@ -133,6 +140,10 @@ function Property({label, value}: {label: string; value: string}) {
         </Box>
     );
 }
+function certificateFileName(c: Entry["cert"]) {
+    return (namesOf(c)[0] || subject(c.subject) || "certificate").replace(/[^a-zA-Z0-9.-]/g, "_");
+}
+
 function Details({entry}: {entry: Entry}) {
     const pending = useKeyStatus();
     const l = useLabel(),
@@ -157,7 +168,7 @@ function Details({entry}: {entry: Entry}) {
         };
     }, [c]);
     const full = chain(entry).map(certificate).join("");
-    const name = (namesOf(c)[0] || subject(c.subject) || "certificate").replace(/[^a-zA-Z0-9.-]/g, "_");
+    const name = certificateFileName(c);
     const usage = extension(c, "2.5.29.15")?.valueBlock.valueHexView[0] ?? 0;
     const purposes: string[] = extension(c, "2.5.29.37")?.keyPurposes ?? [];
     const keyFile = () => formatKey(entry.key, "PEM", password);
@@ -267,26 +278,39 @@ function Details({entry}: {entry: Entry}) {
         </Stack>
     );
 }
+function authorityLabel(entry: Entry, authorities: Entry[]) {
+    const name = subject(entry.cert.subject);
+    const duplicates = authorities.filter((e) => subject(e.cert.subject) === name);
+    return duplicates.length > 1 ? name + " (" + (duplicates.indexOf(entry) + 1) + ")" : name;
+}
+
+const caDefaults = (parent?: Entry) => parent
+    ? {name: "ToolBench Intermediate CA", days: 1825}
+    : {name: "ToolBench Root CA", days: 3650};
+
 function Editor({
     mode,
-    parent,
+    authorities = [],
     previous,
     save,
 }: {
     mode: string;
-    parent?: Entry;
+    authorities?: Entry[];
     previous?: Entry;
     save: (e: Entry) => void;
 }) {
-    const ca = ["root", "intermediate", "importCA"].includes(mode);
+    const ca = mode === "createCA" || mode === "importCA";
+    const [parent, setParent] = useState(previous?.parent);
+    const issuers = authorities.filter((e) =>
+        valid(e.cert) && (!ca || extension(e.cert, "2.5.29.19")?.pathLenConstraint !== 0),
+    );
     const l = useLabel(),
         task = useTask();
     const [form, setForm] = useState<Form>(() => {
         if (!previous)
             return {
                 ...defaults,
-                days: ca ? (mode === "root" ? 3650 : 1825) : 365,
-                name: ca ? "ToolBench " + (mode === "root" ? "Root" : "Intermediate") + " CA" : "",
+                ...(ca ? caDefaults() : {days: 365, name: ""}),
             };
         const c = previous.cert;
         const attr = (oid: string) =>
@@ -348,6 +372,19 @@ function Editor({
                 save(entry);
             }
         });
+    const changeIssuer = (next?: Entry) => {
+        if (!next && source === "CSR") setSource("newKey");
+        if (ca) {
+            const before = caDefaults(parent);
+            const after = caDefaults(next);
+            setForm((f) => ({
+                ...f,
+                name: f.name === before.name ? after.name : f.name,
+                days: f.days === before.days ? after.days : f.days,
+            }));
+        }
+        setParent(next);
+    };
     const [exportPass, setExportPass] = useState("");
     const pending = useKeyStatus();
     if (result)
@@ -391,10 +428,24 @@ function Editor({
         );
     return (
         <Stack spacing={2} sx={{pt: 1}}>
-            {parent && (
-                <Typography color="textSecondary">
-                    {l("issuer")} · {subject(parent.cert.subject)}
-                </Typography>
+            {mode === "createCA" && !authorities.length && <Typography color="textSecondary">{l("caHelp")}</Typography>}
+            {(mode === "signCert" || (mode === "createCA" && issuers.length > 0)) && (
+                <TextField
+                    select
+                    size="small"
+                    label={l("issuer")}
+                    value={authorities.indexOf(parent)}
+                    disabled={task.busy || (!issuers.length && !parent)}
+                    helperText={!ca && !parent ? l("selfHelp") : undefined}
+                    onChange={(event) => changeIssuer(authorities[Number(event.target.value)])}
+                >
+                    <MenuItem value={-1}>{l(ca ? "rootIssuer" : "standalone")}</MenuItem>
+                    {authorities.map((e, i) => (
+                        <MenuItem key={i} value={i} disabled={!issuers.includes(e)} sx={{whiteSpace: "normal", overflowWrap: "anywhere"}}>
+                            {authorityLabel(e, authorities)}
+                        </MenuItem>
+                    ))}
+                </TextField>
             )}
             {mode === "importCA" ? (
                 <Input label="cert" value={text} set={setText} />
@@ -457,6 +508,7 @@ function Editor({
                     startIcon={mode === "importCA" ? <UploadFile /> : <Add />}
                     disabled={
                         task.busy ||
+                        (parent && !issuers.includes(parent)) ||
                         (mode === "importCA" && !text) ||
                         (source === "existing" && !form.privateKey) ||
                         (source === "CSR" && !form.csr) ||
@@ -465,7 +517,9 @@ function Editor({
                     }
                     onClick={submit}
                 >
-                    {mode === "CSR" ? l("generate") + " CSR" : l(mode)}
+                    {mode === "CSR" ? l("generate") + " CSR" :
+                        mode === "createCA" ? l(parent ? "intermediate" : "root") :
+                        mode === "signCert" ? l(parent ? "issue" : "self") : l(mode)}
                 </Button>
             </Row>
         </Stack>
@@ -563,123 +617,112 @@ function AuthorityChain({entry}: {entry: Entry}) {
 export default function CertificatesTool() {
     const l = useLabel(),
         small = useMediaQuery("(max-width:600px)");
-    const [tab, setTab] = useState("authorities"),
-        [entries, setEntries] = useState<Entry[]>([]),
-        [authority, setAuthority] = useState<Entry>();
+    const [tab, setTab] = useState("manage"),
+        [entries, setEntries] = useState<Entry[]>([]);
     const [mode, setMode] = useState(""),
         [selected, setSelected] = useState<Entry>(),
         [query, setQuery] = useState("");
     const [inspection, setInspection] = useState(0);
     const authorities = entries.filter((e) => isCA(e.cert));
-    const standalone = tab === "standalone";
-    const sites = entries.filter((e) => !isCA(e.cert) && (standalone ? !e.parent : authority && e.parent === authority));
+    const sites = entries.filter((e) => !isCA(e.cert));
     const filtered = sites.filter((e) =>
-        [subject(e.cert.subject), ...namesOf(e.cert)].join(" ").toLowerCase().includes(query.trim().toLowerCase()),
+        [subject(e.cert.subject), ...namesOf(e.cert), subject(e.cert.issuer)]
+            .join(" ").toLowerCase().includes(query.trim().toLowerCase()),
     );
     const open = (action: string, entry?: Entry) => {
         setSelected(entry);
         setMode(action);
     };
-    const save = (e: Entry) => {
+    const save = (entry: Entry) => {
         setQuery("");
-        setEntries([...entries, e]);
-        if (isCA(e.cert)) setAuthority(e);
-        open("details", e);
+        setEntries((current) => [...current, entry]);
+        open("details", entry);
     };
     const pending = useKeyStatus();
+    const remove = (entry: Entry) => {
+        if (entries.some((e) => e.parent === entry) || !confirm(l("discard"))) return;
+        const remaining = entries.filter((e) => e !== entry);
+        if (!remaining.some((e) => e.key === entry.key)) pending.release(entry.key);
+        setEntries(remaining);
+        if (remaining.every((e) => isCA(e.cert))) setQuery("");
+    };
+    const card = (entry: Entry) => {
+        const ca = isCA(entry.cert);
+        const locked = entries.some((e) => e.parent === entry);
+        const signer = entry.parent ? authorityLabel(entry.parent, authorities) : ca ? undefined : l("standalone");
+        const name = ca ? authorityLabel(entry, authorities) : subject(entry.cert.subject) || namesOf(entry.cert)[0];
+        return (
+            <Paper
+                key={hex(entry.cert.serialNumber.valueBlock.valueHexView)}
+                variant="outlined"
+                sx={{
+                    display: "flex", flexDirection: {xs: "column", sm: "row"}, overflow: "hidden",
+                    "& .MuiIconButton-root": {minWidth: 40, minHeight: 40},
+                }}
+            >
+                <CardActionArea
+                    component="div"
+                    aria-label={l("details") + " - " + name}
+                    aria-haspopup="dialog"
+                    onClick={() => open("details", entry)}
+                    sx={{p: {xs: 1.5, sm: 2}, flex: "1 1 auto", minWidth: 0, textAlign: "start"}}
+                >
+                    <Summary entry={entry} signer={signer} label={name} />
+                </CardActionArea>
+                <Stack direction="row" sx={{alignItems: "center", justifyContent: "flex-end", gap: 0.5, px: 1, pb: {xs: 1, sm: 0}}}>
+                    {!ca && (
+                        <Tooltip title={l("reissue")}>
+                            <IconButton aria-label={l("reissue")} onClick={() => open("signCert", entry)}>
+                                <Refresh fontSize="small" />
+                            </IconButton>
+                        </Tooltip>
+                    )}
+                    <DownloadIconButton
+                        title={ca ? l("downloadCA") : undefined}
+                        onDownload={() => downloadText(certificateFileName(entry.cert) + ".crt", certificate(entry.cert))}
+                    />
+                    <Tooltip title={l(locked ? "removeChildren" : "remove")}>
+                        <span>
+                            <IconButton
+                                aria-label={l(locked ? "removeChildren" : "remove")}
+                                color="error"
+                                disabled={locked}
+                                onClick={() => remove(entry)}
+                            >
+                                <DeleteOutline fontSize="small" />
+                            </IconButton>
+                        </span>
+                    </Tooltip>
+                </Stack>
+            </Paper>
+        );
+    };
+    const addingCA = mode === "createCA" || mode === "importCA";
     return (
-        <Workspace
-            tabs={["authorities", "standalone", "inspect", "CSR"]}
-            tab={tab}
-            onTab={(next) => {
-                setQuery("");
-                setTab(next);
-            }}
-        >
-            <Box hidden={tab !== "authorities" && !standalone}>
-                <Stack spacing={2}>
-                    {standalone ? (
-                        <Stack spacing={1.5} sx={{alignItems: {sm: "flex-start"}}}>
-                            <Typography color="textSecondary">{l("selfHelp")}</Typography>
-                            <Button variant="contained" startIcon={<Language />} onClick={() => open("self")}>
-                                {l("self")}
-                            </Button>
+        <Workspace tabs={["manage", "inspect", "CSR"]} tab={tab} onTab={setTab}>
+            <Box hidden={tab !== "manage"}>
+                <Stack spacing={2.5}>
+                    <Stack direction={{xs: "column", sm: "row"}} sx={{gap: 1.5}}>
+                        <Button variant="outlined" startIcon={<Add />} onClick={() => open("createCA")}>
+                            {l("addCA")}
+                        </Button>
+                        <Button variant="contained" startIcon={<DrawOutlined />} onClick={() => open("signCert")}>
+                            {l("signCert")}
+                        </Button>
+                    </Stack>
+                    {!!authorities.length && (
+                        <Stack spacing={1}>
+                            <Typography variant="subtitle1" sx={{fontWeight: 600}}>
+                                {l("authorities")} ({authorities.length})
+                            </Typography>
+                            {authorities.map(card)}
                         </Stack>
-                    ) : (
-                        <>
-                            {!authority && <Typography color="textSecondary">{l("caHelp")}</Typography>}
-                            <Stack direction={{xs: "column", sm: "row"}} sx={{gap: 1.5, flexWrap: "wrap"}}>
-                                <Button variant={authority ? "outlined" : "contained"} startIcon={<Add />} onClick={() => open("root")}>
-                                    {l("root")}
-                                </Button>
-                                <Button variant="outlined" startIcon={<UploadFile />} onClick={() => open("importCA")}>
-                                    {l("importCA")}
-                                </Button>
-                            </Stack>
-                        </>
-                    )}
-                    {!standalone && authority && authorities.length > 1 && (
-                        <TextField
-                            select
-                            size="small"
-                            label={l("issuer")}
-                            sx={{
-                                width: "100%",
-                                minWidth: 0,
-                                "& .MuiSelect-select.MuiInputBase-input": {
-                                    whiteSpace: "normal",
-                                    overflowWrap: "anywhere",
-                                    height: "auto",
-                                },
-                            }}
-                            value={authorities.indexOf(authority)}
-                            onChange={(e) => {
-                                setQuery("");
-                                setAuthority(authorities[Number(e.target.value)]);
-                            }}
-                        >
-                            {authorities.map((e, i) => (
-                                <MenuItem key={i} value={i}>
-                                    {subject(e.cert.subject)}
-                                    {" (" + (i + 1) + ")"}
-                                </MenuItem>
-                            ))}
-                        </TextField>
-                    )}
-                    {!standalone && authority && (
-                        <Paper variant="outlined" sx={{p: {xs: 1.5, sm: 2}, display: "grid", gap: 2}}>
-                            <Summary entry={authority} />
-                            <Stack direction={{xs: "column", sm: "row"}} sx={{gap: 1, flexWrap: "wrap"}}>
-                                <Button variant="contained" startIcon={<Add />} onClick={() => open("issue")}>
-                                    {l("issue")}
-                                </Button>
-                                {extension(authority.cert, "2.5.29.19")?.pathLenConstraint !== 0 && (
-                                    <Button variant="outlined" startIcon={<WorkspacePremiumOutlined />} onClick={() => open("intermediate")}>
-                                        {l("intermediate")}
-                                    </Button>
-                                )}
-                                <Button
-                                    variant="outlined"
-                                    startIcon={<InfoOutlined />}
-                                    onClick={() => open("details", authority)}
-                                >
-                                    {l("details")}
-                                </Button>
-                                <Button
-                                    variant="outlined"
-                                    startIcon={<Download />}
-                                    onClick={() => downloadText("ca.crt", certificate(authority.cert))}
-                                >
-                                    {l("downloadCA")}
-                                </Button>
-                            </Stack>
-                        </Paper>
                     )}
                     {!!sites.length && (
-                        <>
+                        <Stack spacing={1.5}>
                             <Row>
                                 <Typography variant="subtitle1" sx={{fontWeight: 600, flexGrow: 1}}>
-                                    {l("manage")} ({sites.length})
+                                    {l("sites")} ({sites.length})
                                 </Typography>
                                 <TextField
                                     size="small"
@@ -698,43 +741,9 @@ export default function CertificatesTool() {
                                     onChange={(e) => setQuery(e.target.value)}
                                 />
                             </Row>
-                            <List disablePadding sx={{border: 1, borderColor: "divider", borderRadius: 2}}>
-                                {!filtered.length && (
-                                    <ListItem>
-                                        <Typography variant="body2" color="textSecondary">
-                                            {l("noMatches")}
-                                        </Typography>
-                                    </ListItem>
-                                )}
-                                {filtered.map((e, index) => (
-                                    <ListItem
-                                        key={hex(e.cert.serialNumber.valueBlock.valueHexView)}
-                                        divider={index < filtered.length - 1}
-                                        sx={{p: {xs: 1.5, sm: 2}, gap: 1.5, flexWrap: "wrap"}}
-                                    >
-                                        <Box sx={{flex: "1 1 280px", minWidth: 0}}>
-                                            <Summary entry={e} />
-                                        </Box>
-                                        <Row>
-                                            <Button
-                                                variant="outlined"
-                                                startIcon={<InfoOutlined />}
-                                                onClick={() => open("details", e)}
-                                            >
-                                                {l("details")}
-                                            </Button>
-                                            <Button
-                                                variant="outlined"
-                                                startIcon={<Refresh />}
-                                                onClick={() => open(e.parent ? "issue" : "self", e)}
-                                            >
-                                                {l("reissue")}
-                                            </Button>
-                                        </Row>
-                                    </ListItem>
-                                ))}
-                            </List>
-                        </>
+                            {!filtered.length && <Typography color="textSecondary">{l("noMatches")}</Typography>}
+                            {filtered.map(card)}
+                        </Stack>
                     )}
                 </Stack>
             </Box>
@@ -744,7 +753,7 @@ export default function CertificatesTool() {
             <Box hidden={tab !== "CSR"}>
                 <Editor mode="CSR" save={save} />
             </Box>
-            <Dialog open={!!mode} fullWidth maxWidth="sm" fullScreen={small} onClose={() => setMode("")}>
+            <Dialog open={!!mode} fullWidth maxWidth="sm" fullScreen={small} onClose={() => open("")}>
                 <DialogTitle
                     sx={{
                         display: "flex",
@@ -755,7 +764,7 @@ export default function CertificatesTool() {
                         py: 1.5,
                     }}
                 >
-                    {l(mode)}
+                    {l(addingCA ? "addCA" : mode)}
                     {mode !== "details" && (
                         <Tooltip title={l("close")}>
                             <IconButton aria-label={l("close")} onClick={() => open("")}>
@@ -768,39 +777,29 @@ export default function CertificatesTool() {
                     dividers
                     sx={{px: {xs: 1.5, sm: 3}, overflowWrap: "anywhere", "& .MuiButton-root": {minHeight: 40}}}
                 >
-                    {mode === "details" ? (
+                    {addingCA ? (
+                        <>
+                            <Tabs value={mode} variant="fullWidth" onChange={(_, next) => setMode(next)} sx={{mb: 2}}>
+                                <Tab value="createCA" label={l("createCA")} />
+                                <Tab value="importCA" label={l("importCA")} />
+                            </Tabs>
+                            <Box hidden={mode !== "createCA"}>
+                                <Editor mode="createCA" authorities={authorities} save={save} />
+                            </Box>
+                            <Box hidden={mode !== "importCA"}>
+                                <Editor mode="importCA" save={save} />
+                            </Box>
+                        </>
+                    ) : mode === "details" ? (
                         <Details entry={selected} />
                     ) : (
-                        mode && (
-                            <Editor
-                                mode={mode}
-                                previous={selected}
-                                parent={["issue", "intermediate"].includes(mode) ? authority : undefined}
-                                save={save}
-                            />
+                        mode === "signCert" && (
+                            <Editor mode={mode} previous={selected} authorities={authorities} save={save} />
                         )
                     )}
                 </DialogContent>
                 {mode === "details" && (
                     <DialogActions disableSpacing sx={{flexWrap: "wrap", gap: 1, px: {xs: 1.5, sm: 3}, py: 1.5}}>
-                        {!entries.some((e) => e.parent === selected) && (
-                            <Button
-                                variant="outlined"
-                                startIcon={<DeleteOutline />}
-                                sx={{marginInlineEnd: "auto"}}
-                                color="error"
-                                onClick={() => {
-                                    if (!confirm(l("discard"))) return;
-                                    const remaining = entries.filter((e) => e !== selected);
-                                    if (!remaining.some((e) => e.key === selected.key)) pending.release(selected.key);
-                                    setEntries(remaining);
-                                    if (selected === authority) setAuthority(selected.parent ?? remaining.find((e) => isCA(e.cert)));
-                                    open("");
-                                }}
-                            >
-                                {l("remove")}
-                            </Button>
-                        )}
                         <Button variant="outlined" onClick={() => open("")}>
                             {l("close")}
                         </Button>

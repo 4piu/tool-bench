@@ -65,13 +65,12 @@ export function Workspace({
                 <Tabs
                     value={tab}
                     onChange={(_, s) => onTab(s)}
-                    variant={tabs.length > 3 ? "scrollable" : narrow ? "fullWidth" : "standard"}
-                    allowScrollButtonsMobile
+                    variant={narrow ? "fullWidth" : "standard"}
                     sx={{
                         borderBottom: 1,
                         borderColor: "divider",
                         "& .MuiTab-root": {
-                            px: {xs: tabs.length > 3 ? 1.25 : 0.5, sm: 2},
+                            px: {xs: 0.5, sm: 2},
                             minWidth: "min-content",
                             overflowWrap: "normal",
                             lineHeight: 1.35,
