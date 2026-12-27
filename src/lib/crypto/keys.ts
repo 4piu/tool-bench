@@ -2,6 +2,7 @@ import * as p from "pkijs";
 import * as a from "asn1js";
 import {base64ToBytes as decode, bytesToBase64 as encode} from "../../tools/shared/browser";
 import {readSSH, ssh} from "./ssh";
+import {derivePublic, isKem, kemUsage, pqcNames, pqcOids} from "./pqc";
 
 export const algorithms = ["P-256", "P-384", "P-521", "RSA 2048", "RSA 3072", "RSA 4096"];
 export const utf = (text: string) => new TextEncoder().encode(text);
@@ -36,15 +37,16 @@ const algorithm = (name: string, pss = false) =>
           ? {name: "ECDSA", namedCurve: name}
           : {name};
 const usages = (name: string, priv: boolean): KeyUsage[] =>
-    name === "X25519" ? (priv ? ["deriveBits"] : []) : [priv ? "sign" : "verify"];
+    name === "X25519" ? (priv ? ["deriveBits"] : []) : [isKem(name) ? kemUsage(priv) : priv ? "sign" : "verify"];
 export async function generate(name: string) {
     return (await crypto.subtle.generateKey(
         algorithm(name),
         true,
-        name === "X25519" ? ["deriveBits"] : ["sign", "verify"],
+        [...usages(name, true), ...usages(name, false)],
     )) as CryptoKeyPair;
 }
 export async function describe(key: CryptoKey) {
+    if (pqcNames.includes(key.algorithm.name)) return key.algorithm.name;
     const j = await crypto.subtle.exportKey("jwk", key);
     return j.crv || "RSA " + (key.algorithm as RsaKeyAlgorithm).modulusLength;
 }
@@ -55,6 +57,7 @@ export async function loadJwk(j: JsonWebKey, pss = false) {
 }
 export async function publicOf(key: CryptoKey) {
     if (key.type === "public") return key;
+    if (pqcNames.includes(key.algorithm.name)) return derivePublic(key);
     const {kty, crv, x, y, n, e} = await crypto.subtle.exportKey("jwk", key);
     return loadJwk(kty === "RSA" ? {kty, n, e} : kty === "EC" ? {kty, crv, x, y} : {kty, crv, x});
 }
@@ -78,6 +81,10 @@ export async function protectedKey(key: CryptoKey, password: string) {
 export async function formatKey(key: CryptoKey, format = "PEM", password = "") {
     const priv = key.type === "private";
     if (password) return pem("ENCRYPTED PRIVATE KEY", der(await protectedKey(key, password)));
+    if (format === "PEM" || format === "DER") {
+        const b = new Uint8Array(await crypto.subtle.exportKey(priv ? "pkcs8" : "spki", key));
+        return format === "DER" ? encode(b) : pem(priv ? "PRIVATE KEY" : "PUBLIC KEY", b);
+    }
     const j = await crypto.subtle.exportKey("jwk", key);
     if (format === "JWK") return JSON.stringify(j, null, 2);
     if (format === "OpenSSH") return priv ? pem("OPENSSH PRIVATE KEY", decode(ssh(j))) : ssh(j);
@@ -95,8 +102,7 @@ export async function formatKey(key: CryptoKey, format = "PEM", password = "") {
         const b = priv ? raw(j.d) : new Uint8Array(await crypto.subtle.exportKey("raw", key));
         return format === "Hex" ? hex(b) : encode(b);
     }
-    const b = new Uint8Array(await crypto.subtle.exportKey(priv ? "pkcs8" : "spki", key));
-    return format === "DER" ? encode(b) : pem(priv ? "PRIVATE KEY" : "PUBLIC KEY", b);
+    throw Error();
 }
 export async function parseKey(input: string, password = ""): Promise<CryptoKey> {
     const s = input.trim();
@@ -117,7 +123,19 @@ export async function parseKey(input: string, password = ""): Promise<CryptoKey>
         }).decrypt({password: utf(password).buffer});
         return parseKey(encode(new Uint8Array(decrypted)));
     }
-    const priv = (a.fromBER(b).result as a.Sequence).valueBlock.value[0] instanceof a.Integer;
+    const fields = (a.fromBER(b).result as a.Sequence).valueBlock.value;
+    const priv = fields[0] instanceof a.Integer;
+    const identifier = fields[priv ? 1 : 0];
+    const oid = identifier instanceof a.Sequence && identifier.valueBlock.value[0];
+    const pqc = oid instanceof a.ObjectIdentifier && pqcOids.get(oid.valueBlock.toString());
+    if (pqc) {
+        try {
+            return await crypto.subtle.importKey(priv ? "pkcs8" : "spki", b, pqc, true, usages(pqc, priv));
+        } catch (error) {
+            if (error instanceof DOMException && error.name === "NotSupportedError") throw Error("unsupportedKey");
+            throw error;
+        }
+    }
     for (const name of ["RSA", "P-256", "P-384", "P-521", "Ed25519", "X25519"]) {
         try {
             return await crypto.subtle.importKey(priv ? "pkcs8" : "spki", b, algorithm(name), true, usages(name, priv));

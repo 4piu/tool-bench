@@ -1,5 +1,7 @@
 import {expect, test} from "bun:test";
 import {fingerprint, formatKey, generate, parseKey, signature, spki, utf} from "../src/lib/crypto/keys";
+import {probeAlgorithm, readSuiteKey} from "../src/lib/crypto/capabilities";
+import {decapsulate, encapsulate, isKem, pqcNames} from "../src/lib/crypto/pqc";
 import {
     certificate,
     chain,
@@ -43,6 +45,35 @@ for (const name of ["P-256", "P-384", "P-521", "RSA 2048", "Ed25519", "X25519"])
                 expect(await signature(key, mode, msg, sig)).toBe(true);
                 expect(await signature(key, mode, utf("different"), sig)).toBe(false);
             }
+        }
+    });
+}
+
+for (const name of pqcNames) {
+    test(name + " native capability and key round-trip", async () => {
+        let pair: CryptoKeyPair;
+        try {
+            pair = await generate(name);
+        } catch (error) {
+            if (!(error instanceof DOMException && error.name === "NotSupportedError")) throw error;
+            expect(await probeAlgorithm(name)).toBe(false);
+            return;
+        }
+        expect(await probeAlgorithm(name)).toBe(true);
+        const priv = await readSuiteKey(await formatKey(pair.privateKey, "protected", "test"), "test");
+        const pub = await readSuiteKey(await formatKey(pair.publicKey, "DER"));
+        expect(await spki(priv)).toEqual(await spki(pub));
+        if (isKem(name)) {
+            const {secret, ciphertext} = await encapsulate(pub);
+            expect(secret.length).toBe(32);
+            expect(await decapsulate(priv, ciphertext)).toEqual(secret);
+            await expect(decapsulate(pub, ciphertext)).rejects.toThrow("kemPrivate");
+        } else {
+            const data = utf("test message");
+            const sig = await signature(priv, name, data) as Uint8Array<ArrayBuffer>;
+            expect(await signature(pub, name, data, sig)).toBe(true);
+            expect(await signature(pub, name, utf("changed"), sig)).toBe(false);
+            await expect(encapsulate(pub)).rejects.toThrow("kemKey");
         }
     });
 }
