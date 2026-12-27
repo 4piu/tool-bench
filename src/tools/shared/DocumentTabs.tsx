@@ -69,13 +69,14 @@ export const useDocumentTabs = <T extends object,>(storageKey: string, createDoc
     } as const;
 };
 
-export const DocumentTabsBar = <T extends object,>({documents, activeId, onSelect, onAdd, onClose, onCloseAll, onRename}: {
+export const DocumentTabsBar = <T extends object,>({documents, activeId, onSelect, onAdd, onClose, onCloseAll, onRename, hasContent}: {
     documents: Array<TabDocument<T>>;
     activeId: string;
     onSelect: (id: string) => void;
     onAdd: () => void;
     onClose: (id: string) => void;
     onCloseAll: () => void;
+    hasContent: boolean;
     onRename: (id: string, name: string) => void;
 }) => {
     const {t} = useTranslation();
@@ -118,12 +119,18 @@ export const DocumentTabsBar = <T extends object,>({documents, activeId, onSelec
                         key={doc.id}
                         value={doc.id}
                         component="div"
+                        onKeyDown={event => {
+                            if (editingId) return;
+                            if (event.key === "F2") startRename(doc);
+                            if (event.key === "Delete" && documents.length > 1) onClose(doc.id);
+                        }}
                         sx={{minHeight: 40, py: 0.5, textTransform: "none"}}
                         label={
                             <Stack direction="row" spacing={0.75} sx={{alignItems: "center"}}>
                                 {editingId === doc.id ? (
                                     <InputBase
                                         autoFocus
+                                        inputProps={{"aria-label": doc.name}}
                                         value={draftName}
                                         onChange={event => setDraftName(event.target.value)}
                                         onClick={event => event.stopPropagation()}
@@ -155,7 +162,7 @@ export const DocumentTabsBar = <T extends object,>({documents, activeId, onSelec
                                             event.stopPropagation();
                                             onClose(doc.id);
                                         }}
-                                        sx={{fontSize: 16, opacity: 0.6, "&:hover": {opacity: 1}}}
+                                        sx={{fontSize: 28, p: 0.5, borderRadius: 1, "&:hover": {bgcolor: "action.hover"}}}
                                     />
                                 )}
                             </Stack>
@@ -164,11 +171,13 @@ export const DocumentTabsBar = <T extends object,>({documents, activeId, onSelec
                 ))}
             </Tabs>
             <Tooltip title={t("documentTabs.newTab")}>
-                <IconButton size="small" onClick={onAdd}><AddIcon fontSize="small"/></IconButton>
+                <IconButton aria-label={t("documentTabs.newTab")} onClick={onAdd}><AddIcon fontSize="small"/></IconButton>
             </Tooltip>
-            <Tooltip title={t("documentTabs.closeAllTabs")}>
-                <IconButton size="small" onClick={onCloseAll}><CloseIcon fontSize="small"/></IconButton>
-            </Tooltip>
+            {(hasContent || documents.length > 1) && (
+                <Tooltip title={t("documentTabs.closeAllTabs")}>
+                    <IconButton aria-label={t("documentTabs.closeAllTabs")} onClick={onCloseAll}><CloseIcon fontSize="small"/></IconButton>
+                </Tooltip>
+            )}
         </Stack>
     );
 };

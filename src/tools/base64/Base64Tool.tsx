@@ -1,6 +1,6 @@
 import React from "react";
 import FileOpenIcon from "@mui/icons-material/FileOpen";
-import {FormControlLabel, Grid, IconButton, Stack, Switch, TextField, Tooltip} from "@mui/material";
+import {FormControlLabel, Grid, IconButton, Stack, Switch, TextField, Tooltip, useMediaQuery, useTheme} from "@mui/material";
 import {useTranslation} from "react-i18next";
 import {base64ToBytes, bytesToBase64, copyText, downloadText} from "../shared/browser";
 import {DocumentTabsBar, useDocumentTabs} from "../shared/DocumentTabs";
@@ -26,6 +26,7 @@ type Base64Document = {
 const createDocument = (): Base64Document => ({plainText: "", base64: "", urlSafe: false, error: ""});
 
 const Base64Tool = () => {
+    const wide = useMediaQuery(useTheme().breakpoints.up("md"));
     const {t} = useTranslation();
     const {documents, activeId, activeDocument, setActiveId, addDocument, closeDocument, closeAll, renameDocument, updateDocument} =
         useDocumentTabs<Base64Document>("base64", createDocument);
@@ -61,10 +62,11 @@ const Base64Tool = () => {
     };
 
     return (
-        <ToolSurface>
+        <ToolSurface maxWidth="xl">
             <Stack spacing={{xs: 1.5, sm: 2}}>
                 <DocumentTabsBar
                     documents={documents}
+                    hasContent={!!(plainText || base64)}
                     activeId={activeId}
                     onSelect={setActiveId}
                     onAdd={addDocument}
@@ -81,7 +83,7 @@ const Base64Tool = () => {
                 <Grid size={{xs: 12, md: 6}}>
                     <FieldLabelRow label={t("base64.plainText")}>
                         <Tooltip title={t("base64.openFile")}>
-                            <IconButton size="small" component="label">
+                            <IconButton aria-label={t("base64.openFile")} component="label">
                                 <FileOpenIcon fontSize="small"/>
                                 <input hidden type="file" onChange={event => event.target.files?.[0] && encodeFile(event.target.files[0])}/>
                             </IconButton>
@@ -89,7 +91,7 @@ const Base64Tool = () => {
                         <CopyIconButton onCopy={() => copyText(plainText)} disabled={!plainText}/>
                         <DownloadIconButton title={t("base64.downloadPlainText")} onDownload={() => downloadText("decoded.txt", plainText)} disabled={!plainText}/>
                     </FieldLabelRow>
-                    <TextField value={plainText} onChange={event => encode(event.target.value)} multiline minRows={12} fullWidth
+                    <TextField value={plainText} onChange={event => encode(event.target.value)} multiline minRows={wide ? 20 : 5} maxRows={wide ? 32 : 16} fullWidth
                                placeholder={t("base64.plainHint")} slotProps={{htmlInput: {"aria-label": t("base64.plainText")}}}/>
                 </Grid>
                 <Grid size={{xs: 12, md: 6}}>
@@ -97,7 +99,7 @@ const Base64Tool = () => {
                         <CopyIconButton onCopy={() => copyText(base64)} disabled={!base64}/>
                         <DownloadIconButton title={t("base64.downloadBase64Text")} onDownload={() => downloadText("encoded.txt", base64)} disabled={!base64}/>
                     </FieldLabelRow>
-                    <TextField value={base64} onChange={event => decode(event.target.value)} multiline minRows={12} fullWidth
+                    <TextField value={base64} onChange={event => decode(event.target.value)} multiline minRows={wide ? 20 : 5} maxRows={wide ? 32 : 16} fullWidth
                                placeholder="SGVsbG8=" error={Boolean(error)} helperText={error}
                                slotProps={{htmlInput: {"aria-label": t("base64.base64")}}}/>
                 </Grid>

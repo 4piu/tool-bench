@@ -1,7 +1,7 @@
 import React from "react";
 import {search as jmesSearch} from "jmespath";
 import {JSONPath} from "jsonpath-plus";
-import {Alert, Button, FormControl, FormControlLabel, Grid, InputLabel, MenuItem, Select, Stack, Switch, TextField} from "@mui/material";
+import {Alert, Button, FormControl, FormControlLabel, Grid, InputLabel, MenuItem, Select, Stack, Switch, TextField, useMediaQuery, useTheme} from "@mui/material";
 import type {SelectChangeEvent} from "@mui/material/Select";
 import {useTranslation} from "react-i18next";
 import {copyText, downloadText} from "../shared/browser";
@@ -90,6 +90,7 @@ const createDocument = (): JsonDocument => ({
 });
 
 const JsonTool = () => {
+    const wide = useMediaQuery(useTheme().breakpoints.up("md"));
     const {t} = useTranslation();
     const {documents, activeId, activeDocument, setActiveId, addDocument, closeDocument, closeAll, renameDocument, updateDocument} =
         useDocumentTabs<JsonDocument>("json", createDocument);
@@ -136,10 +137,11 @@ const JsonTool = () => {
     };
 
     return (
-        <ToolSurface>
+        <ToolSurface maxWidth="xl">
             <Stack spacing={{xs: 1.5, sm: 2}}>
                 <DocumentTabsBar
                     documents={documents}
+                    hasContent={!!(input || output || query || diffInput)}
                     activeId={activeId}
                     onSelect={setActiveId}
                     onAdd={addDocument}
@@ -147,7 +149,7 @@ const JsonTool = () => {
                     onCloseAll={closeAll}
                     onRename={renameDocument}
                 />
-                <Stack direction={{xs: "column", sm: "row"}} spacing={1} sx={{flexWrap: "wrap"}} useFlexGap>
+                <Stack direction="row" spacing={1} useFlexGap sx={{flexWrap: "wrap", "& > button": {flex: {xs: "1 1 auto", sm: "0 0 auto"}}}}>
                     <Button variant="contained" onClick={() => transform("format")} disabled={!hasInput}>{t("json.format")}</Button>
                     <Button variant="outlined" onClick={() => transform("minify")} disabled={!hasInput}>{t("json.minify")}</Button>
                     <Button variant="outlined" onClick={validate} disabled={!hasInput}>{t("json.validate")}</Button>
@@ -156,8 +158,8 @@ const JsonTool = () => {
                 </Stack>
                 <Stack direction={{xs: "column", sm: "row"}} spacing={2}>
                     <FormControl sx={{minWidth: 140}}>
-                        <InputLabel>{t("json.indent")}</InputLabel>
-                        <Select value={indent} label={t("json.indent")} onChange={(event: SelectChangeEvent) => updateDocument(activeId, {indent: event.target.value})}>
+                        <InputLabel id="json-indent-label">{t("json.indent")}</InputLabel>
+                        <Select labelId="json-indent-label" value={indent} label={t("json.indent")} onChange={(event: SelectChangeEvent) => updateDocument(activeId, {indent: event.target.value})}>
                             <MenuItem value="2">{t("json.indentOption.spaces", {count: 2})}</MenuItem>
                             <MenuItem value="3">{t("json.indentOption.spaces", {count: 3})}</MenuItem>
                             <MenuItem value="4">{t("json.indentOption.spaces", {count: 4})}</MenuItem>
@@ -171,8 +173,8 @@ const JsonTool = () => {
                 </Stack>
                 <Stack direction={{xs: "column", sm: "row"}} spacing={2}>
                     <FormControl sx={{minWidth: 160}}>
-                        <InputLabel>{t("json.queryMode")}</InputLabel>
-                        <Select value={queryMode} label={t("json.queryMode")} onChange={(event: SelectChangeEvent) => updateDocument(activeId, {queryMode: event.target.value as QueryMode})}>
+                        <InputLabel id="json-queryMode-label">{t("json.queryMode")}</InputLabel>
+                        <Select labelId="json-queryMode-label" value={queryMode} label={t("json.queryMode")} onChange={(event: SelectChangeEvent) => updateDocument(activeId, {queryMode: event.target.value as QueryMode})}>
                             <MenuItem value="pointer">{t("json.queryModeOption.pointer")}</MenuItem>
                             <MenuItem value="jsonpath">{t("json.queryModeOption.jsonpath")}</MenuItem>
                             <MenuItem value="jmespath">{t("json.queryModeOption.jmespath")}</MenuItem>
@@ -194,7 +196,7 @@ const JsonTool = () => {
                         <FieldLabelRow label={t("json.input")}>
                             <CopyIconButton onCopy={() => copyText(input)} disabled={!input}/>
                         </FieldLabelRow>
-                        <TextField value={input} onChange={event => updateDocument(activeId, {input: event.target.value})} multiline minRows={14} fullWidth
+                        <TextField value={input} onChange={event => updateDocument(activeId, {input: event.target.value})} multiline minRows={wide ? 20 : 14} fullWidth
                                    placeholder={'{"hello":"world"}'} slotProps={{htmlInput: {"aria-label": t("json.input")}}}/>
                     </Grid>
                     <Grid size={{xs: 12, md: 6}}>
@@ -202,7 +204,7 @@ const JsonTool = () => {
                             <CopyIconButton onCopy={() => copyText(output)} disabled={!output}/>
                             <DownloadIconButton title={t("json.downloadOutput")} onDownload={() => downloadText("json-output.txt", output)} disabled={!output}/>
                         </FieldLabelRow>
-                        <TextField value={output} multiline minRows={14} fullWidth slotProps={{htmlInput: {readOnly: true, "aria-label": t("json.output")}}}/>
+                        <TextField value={output} multiline minRows={wide ? 20 : 14} fullWidth slotProps={{htmlInput: {readOnly: true, "aria-label": t("json.output")}}}/>
                     </Grid>
                     <Grid size={{xs: 12}}>
                         <FieldLabelRow label={t("json.diffTarget")}>
