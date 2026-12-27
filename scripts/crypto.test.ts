@@ -1,6 +1,7 @@
 import {expect, test} from "bun:test";
 import {fingerprint, formatKey, generate, parseKey, signature, spki, utf} from "../src/lib/crypto/keys";
-import {probeAlgorithm, readSuiteKey} from "../src/lib/crypto/capabilities";
+import {probeAlgorithm, readSuiteKey, supportedAlgorithms} from "../src/lib/crypto/capabilities";
+import {NobleKey} from "../src/lib/crypto/noble";
 import {decapsulate, encapsulate, isKem, pqcNames} from "../src/lib/crypto/pqc";
 import {
     certificate,
@@ -50,6 +51,39 @@ for (const name of ["P-256", "P-384", "P-521", "RSA 2048", "Ed25519", "X25519"])
 }
 
 for (const name of pqcNames) {
+    test(name + " JavaScript round-trip and native interoperability", async () => {
+        expect(await probeAlgorithm(name, "javascript")).toBe(true);
+        const native = await probeAlgorithm(name);
+        expect((await supportedAlgorithms()).get(name)).toBe(native ? "native" : "javascript");
+        const jsPair = await NobleKey.generate(name);
+        const encrypted = await formatKey(jsPair.privateKey, "protected", "test");
+        const restored = await parseKey(encrypted, "test", NobleKey.import);
+        expect(await spki(restored)).toEqual(await spki(jsPair.publicKey));
+        await expect(parseKey(encrypted, "wrong", NobleKey.import)).rejects.toThrow();
+        if (!native) return;
+
+        const nativePair = await generate(name);
+        const nativePrivate = await parseKey(encrypted, "test");
+        const jsPrivate = await parseKey(await formatKey(nativePair.privateKey), "", NobleKey.import);
+        const nativePublic = await parseKey(await formatKey(jsPair.publicKey));
+        const jsPublic = await parseKey(await formatKey(nativePair.publicKey), "", NobleKey.import);
+        expect(await spki(nativePrivate)).toEqual(await spki(jsPair.publicKey));
+        expect(await spki(jsPrivate)).toEqual(await spki(nativePair.publicKey));
+        if (isKem(name)) {
+            const fromNative = await encapsulate(nativePublic);
+            expect(await decapsulate(jsPair.privateKey, fromNative.ciphertext)).toEqual(fromNative.secret);
+            const fromJs = await encapsulate(jsPublic);
+            expect(await decapsulate(nativePair.privateKey, fromJs.ciphertext)).toEqual(fromJs.secret);
+        } else {
+            const data = utf("interoperability");
+            const fromNative = await signature(nativePair.privateKey, name, data) as Uint8Array<ArrayBuffer>;
+            const fromJs = await signature(jsPair.privateKey, name, data) as Uint8Array<ArrayBuffer>;
+            expect(await signature(jsPublic, name, data, fromNative)).toBe(true);
+            expect(await signature(nativePublic, name, data, fromJs)).toBe(true);
+            expect(await signature(jsPublic, name, utf("other"), fromNative)).toBe(false);
+        }
+    });
+
     test(name + " native capability and key round-trip", async () => {
         let pair: CryptoKeyPair;
         try {

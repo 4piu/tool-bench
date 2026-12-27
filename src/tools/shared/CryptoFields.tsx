@@ -1,3 +1,4 @@
+import type {SuiteKey} from "../../lib/crypto/pqc";
 import {useId, useRef, useState, type ReactNode} from "react";
 import {useKeyStatus} from "./PendingKeys";
 import {useTranslation} from "react-i18next";
@@ -298,7 +299,7 @@ export function Output({
     text: string;
     file: string;
     extra?: ReactNode;
-    secret?: CryptoKey | Uint8Array;
+    secret?: SuiteKey | Uint8Array;
     children?: ReactNode;
 }) {
     const l = useLabel();

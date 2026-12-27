@@ -1,3 +1,7 @@
+import type {NobleKey} from "./noble";
+
+export type SuiteKey = CryptoKey | NobleKey;
+
 // RFC 9881 and RFC 9935. Use the algorithm identifier, never the key length.
 export const pqcOids = new Map([
     ["2.16.840.1.101.3.4.3.17", "ML-DSA-44"],
@@ -22,13 +26,15 @@ export const kemUsage = (priv: boolean) => (priv ? "decapsulateBits" : "encapsul
 export const derivePublic = (key: CryptoKey) =>
     subtle().getPublicKey(key, [isKem(key.algorithm.name) ? kemUsage(false) : "verify"]);
 
-export async function encapsulate(key: CryptoKey) {
+export async function encapsulate(key: SuiteKey) {
     if (!isKem(key.algorithm.name) || key.type !== "public") throw Error("kemKey");
+    if ("encapsulate" in key) return key.encapsulate();
     const {ciphertext, sharedKey} = await subtle().encapsulateBits(key.algorithm.name, key);
     return {ciphertext: new Uint8Array(ciphertext), secret: new Uint8Array(sharedKey)};
 }
 
-export async function decapsulate(key: CryptoKey, ciphertext: Uint8Array<ArrayBuffer>) {
+export async function decapsulate(key: SuiteKey, ciphertext: Uint8Array<ArrayBuffer>) {
     if (!isKem(key.algorithm.name) || key.type !== "private") throw Error("kemPrivate");
+    if ("decapsulate" in key) return key.decapsulate(ciphertext);
     return new Uint8Array(await subtle().decapsulateBits(key.algorithm.name, key, ciphertext));
 }

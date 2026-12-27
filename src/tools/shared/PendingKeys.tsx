@@ -1,6 +1,7 @@
+import type {SuiteKey} from "../../lib/crypto/pqc";
 import {createContext, useContext, useLayoutEffect, useState, type ReactNode, type RefObject} from "react";
 
-type Secret = CryptoKey | Uint8Array;
+type Secret = SuiteKey | Uint8Array;
 
 function usePendingKeys(guard: RefObject<boolean>) {
     const [keys, setKeys] = useState<Set<Secret>>(() => new Set());

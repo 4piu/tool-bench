@@ -2,7 +2,7 @@ import * as p from "pkijs";
 import * as a from "asn1js";
 import {base64ToBytes as decode, bytesToBase64 as encode} from "../../tools/shared/browser";
 import {readSSH, ssh} from "./ssh";
-import {derivePublic, isKem, kemUsage, pqcNames, pqcOids} from "./pqc";
+import {derivePublic, isKem, kemUsage, pqcNames, pqcOids, type SuiteKey} from "./pqc";
 
 export const algorithms = ["P-256", "P-384", "P-521", "RSA 2048", "RSA 3072", "RSA 4096"];
 export const utf = (text: string) => new TextEncoder().encode(text);
@@ -45,8 +45,8 @@ export async function generate(name: string) {
         [...usages(name, true), ...usages(name, false)],
     )) as CryptoKeyPair;
 }
-export async function describe(key: CryptoKey) {
-    if (pqcNames.includes(key.algorithm.name)) return key.algorithm.name;
+export async function describe(key: SuiteKey) {
+    if ("exportDer" in key || pqcNames.includes(key.algorithm.name)) return key.algorithm.name;
     const j = await crypto.subtle.exportKey("jwk", key);
     return j.crv || "RSA " + (key.algorithm as RsaKeyAlgorithm).modulusLength;
 }
@@ -55,19 +55,26 @@ export async function loadJwk(j: JsonWebKey, pss = false) {
     const {alg, key_ops, ...fields} = j;
     return crypto.subtle.importKey("jwk", fields, algorithm(name, pss), true, usages(name, !!j.d));
 }
-export async function publicOf(key: CryptoKey) {
+export function publicOf(key: CryptoKey): Promise<CryptoKey>;
+export function publicOf(key: SuiteKey): Promise<SuiteKey>;
+export async function publicOf(key: SuiteKey) {
     if (key.type === "public") return key;
+    if ("publicKey" in key) return key.publicKey();
     if (pqcNames.includes(key.algorithm.name)) return derivePublic(key);
     const {kty, crv, x, y, n, e} = await crypto.subtle.exportKey("jwk", key);
     return loadJwk(kty === "RSA" ? {kty, n, e} : kty === "EC" ? {kty, crv, x, y} : {kty, crv, x});
 }
-export async function spki(key: CryptoKey) {
-    return new Uint8Array(await crypto.subtle.exportKey("spki", await publicOf(key)));
+async function exportDer(key: SuiteKey) {
+    return "exportDer" in key ? key.exportDer() :
+        crypto.subtle.exportKey(key.type === "private" ? "pkcs8" : "spki", key);
 }
-export async function protectedKey(key: CryptoKey, password: string) {
+export async function spki(key: SuiteKey) {
+    return new Uint8Array(await exportDer(await publicOf(key)));
+}
+export async function protectedKey(key: SuiteKey, password: string) {
     if (!password || key.type !== "private") throw Error();
     const bag = new p.PKCS8ShroudedKeyBag({
-        parsedValue: p.PrivateKeyInfo.fromBER(await crypto.subtle.exportKey("pkcs8", key)),
+        parsedValue: p.PrivateKeyInfo.fromBER(await exportDer(key)),
     });
     await bag.makeInternalValues({
         password: utf(password).buffer,
@@ -78,13 +85,14 @@ export async function protectedKey(key: CryptoKey, password: string) {
     bag.encryptedData = new a.OctetString({valueHex: bag.encryptedData.getValue()});
     return bag;
 }
-export async function formatKey(key: CryptoKey, format = "PEM", password = "") {
+export async function formatKey(key: SuiteKey, format = "PEM", password = "") {
     const priv = key.type === "private";
     if (password) return pem("ENCRYPTED PRIVATE KEY", der(await protectedKey(key, password)));
     if (format === "PEM" || format === "DER") {
-        const b = new Uint8Array(await crypto.subtle.exportKey(priv ? "pkcs8" : "spki", key));
+        const b = new Uint8Array(await exportDer(key));
         return format === "DER" ? encode(b) : pem(priv ? "PRIVATE KEY" : "PUBLIC KEY", b);
     }
+    if ("exportDer" in key) throw Error();
     const j = await crypto.subtle.exportKey("jwk", key);
     if (format === "JWK") return JSON.stringify(j, null, 2);
     if (format === "OpenSSH") return priv ? pem("OPENSSH PRIVATE KEY", decode(ssh(j))) : ssh(j);
@@ -104,7 +112,10 @@ export async function formatKey(key: CryptoKey, format = "PEM", password = "") {
     }
     throw Error();
 }
-export async function parseKey(input: string, password = ""): Promise<CryptoKey> {
+type PqcImporter = (name: string, priv: boolean, bytes: Uint8Array<ArrayBuffer>) => Promise<SuiteKey>;
+export function parseKey(input: string, password?: string): Promise<CryptoKey>;
+export function parseKey(input: string, password: string, importer: PqcImporter): Promise<SuiteKey>;
+export async function parseKey(input: string, password = "", importer?: PqcImporter): Promise<SuiteKey> {
     const s = input.trim();
     if (s.startsWith("{")) return loadJwk(JSON.parse(s));
     if (/^(ssh-|ecdsa-)/.test(s)) return loadJwk(readSSH(s, false));
@@ -121,7 +132,7 @@ export async function parseKey(input: string, password = ""): Promise<CryptoKey>
                 encryptedContent: bag.encryptedData,
             }),
         }).decrypt({password: utf(password).buffer});
-        return parseKey(encode(new Uint8Array(decrypted)));
+        return parseKey(encode(new Uint8Array(decrypted)), "", importer);
     }
     const fields = (a.fromBER(b).result as a.Sequence).valueBlock.value;
     const priv = fields[0] instanceof a.Integer;
@@ -129,12 +140,8 @@ export async function parseKey(input: string, password = ""): Promise<CryptoKey>
     const oid = identifier instanceof a.Sequence && identifier.valueBlock.value[0];
     const pqc = oid instanceof a.ObjectIdentifier && pqcOids.get(oid.valueBlock.toString());
     if (pqc) {
-        try {
-            return await crypto.subtle.importKey(priv ? "pkcs8" : "spki", b, pqc, true, usages(pqc, priv));
-        } catch (error) {
-            if (error instanceof DOMException && error.name === "NotSupportedError") throw Error("unsupportedKey");
-            throw error;
-        }
+        if (importer) return importer(pqc, priv, b);
+        return importNativePqc(pqc, priv, b);
     }
     for (const name of ["RSA", "P-256", "P-384", "P-521", "Ed25519", "X25519"]) {
         try {
@@ -146,13 +153,23 @@ export async function parseKey(input: string, password = ""): Promise<CryptoKey>
     throw Error();
 }
 
+export async function importNativePqc(pqc: string, priv: boolean, b: Uint8Array<ArrayBuffer>) {
+    try {
+        return await crypto.subtle.importKey(priv ? "pkcs8" : "spki", b, pqc, true, usages(pqc, priv));
+    } catch (error) {
+        if (error instanceof DOMException && error.name === "NotSupportedError") throw Error("unsupportedKey");
+        throw error;
+    }
+}
+
 export async function signature(
-    key: CryptoKey,
+    key: SuiteKey,
     mode: string,
     data: Uint8Array<ArrayBuffer>,
     sig?: Uint8Array<ArrayBuffer>,
 ) {
     if (sig && key.type === "private") key = await publicOf(key);
+    if ("signature" in key) return key.signature(data, sig);
     if (mode === "RSA-PSS") key = await loadJwk(await crypto.subtle.exportKey("jwk", key), true);
     const name = key.algorithm.name;
     const options = {name, hash: "SHA-256", saltLength: 32};

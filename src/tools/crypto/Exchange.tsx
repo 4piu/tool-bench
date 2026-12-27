@@ -4,7 +4,7 @@ import LockOutlined from "@mui/icons-material/LockOutlined";
 import LockOpenOutlined from "@mui/icons-material/LockOpenOutlined";
 import {readSuiteKey} from "../../lib/crypto/capabilities";
 import {fingerprint, publicOf, spki} from "../../lib/crypto/keys";
-import {decapsulate, encapsulate, isKem} from "../../lib/crypto/pqc";
+import {decapsulate, encapsulate, isKem, type SuiteKey} from "../../lib/crypto/pqc";
 import {base64ToBytes, bytesToBase64} from "../shared/browser";
 import {Input, Output, Password, Row, Select, useLabel, useTask} from "../shared/CryptoFields";
 import {useKeyStatus} from "../shared/PendingKeys";
@@ -12,7 +12,7 @@ import {useKeyStatus} from "../shared/PendingKeys";
 type Result = {id: number; secret: Uint8Array; ciphertext?: Uint8Array; algorithm: string; identity: string};
 
 export function Exchange({item, clear, onDirty, algorithms}: {
-    item?: CryptoKey;
+    item?: SuiteKey;
     clear: ReactNode;
     onDirty: (dirty: boolean) => void;
     algorithms: string[];

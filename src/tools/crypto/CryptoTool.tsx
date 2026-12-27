@@ -7,15 +7,14 @@ import EditOutlined from "@mui/icons-material/EditOutlined";
 import VerifiedOutlined from "@mui/icons-material/VerifiedOutlined";
 import {CopyIconButton, DownloadIconButton} from "../shared/ToolScaffold";
 import {Alert, Box, Button, Stack, TextField, Typography, Chip, Divider, LinearProgress} from "@mui/material";
-import {readSuiteKey as parseKey, supportedAlgorithms} from "../../lib/crypto/capabilities";
-import {isDsa, isKem, pqcNames} from "../../lib/crypto/pqc";
+import {readSuiteKey as parseKey, generateSuiteKey, supportedAlgorithms, type Providers} from "../../lib/crypto/capabilities";
+import {isDsa, isKem, pqcNames, type SuiteKey} from "../../lib/crypto/pqc";
 import {Exchange} from "./Exchange";
 import {
     algorithms,
     describe,
     fingerprint,
     formatKey,
-    generate,
     hex,
     publicOf,
     signature,
@@ -38,7 +37,7 @@ import {
 import {copyText, downloadText, base64ToBytes, bytesToBase64} from "../shared/browser";
 import {useKeyStatus} from "../shared/PendingKeys";
 
-function KeyOutput({item}: {item: CryptoKey}) {
+function KeyOutput({item}: {item: SuiteKey}) {
     const [format, setFormat] = useState("PEM"),
         [text, setText] = useState(""),
         [password, setPassword] = useState("");
@@ -127,11 +126,11 @@ function KeyOutput({item}: {item: CryptoKey}) {
         </Stack>
     );
 }
-function Results({item}: {item: CryptoKey}) {
+function Results({item}: {item: SuiteKey}) {
     const pending = useKeyStatus();
     const l = useLabel(),
         task = useTask();
-    const [info, setInfo] = useState<{pub: CryptoKey; hash: string; name: string}>();
+    const [info, setInfo] = useState<{pub: SuiteKey; hash: string; name: string}>();
     const [other, setOther] = useState(""),
         [match, setMatch] = useState(false);
     useEffect(() => {
@@ -208,7 +207,7 @@ function Results({item}: {item: CryptoKey}) {
     );
 }
 type ClearProps = {clear: ReactNode; onDirty: (value: boolean) => void};
-function Inspector({done, clear, onDirty}: ClearProps & {done: (key: CryptoKey) => void}) {
+function Inspector({done, clear, onDirty}: ClearProps & {done: (key: SuiteKey) => void}) {
     const [value, set] = useState(""),
         [password, setPassword] = useState("");
     const task = useTask(),
@@ -243,8 +242,8 @@ function Inspector({done, clear, onDirty}: ClearProps & {done: (key: CryptoKey) 
     );
 }
 const symmetric = ["AES-256", "AES-192", "AES-128", "ChaCha20", "HMAC-SHA-256", "HMAC-SHA-512"];
-function Generator({done, item, clear, onDirty, supported}: ClearProps & {
-    done: (key: CryptoKey) => void; item: CryptoKey; supported: string[];
+function Generator({done, item, clear, onDirty, providers}: ClearProps & {
+    done: (key: SuiteKey) => void; item: SuiteKey; providers: Providers;
 }) {
     const pending = useKeyStatus();
     const [kind, setKind] = useState("pair"),
@@ -255,6 +254,7 @@ function Generator({done, item, clear, onDirty, supported}: ClearProps & {
     const l = useLabel(),
         task = useTask();
     useEffect(() => onDirty(!!bytes || !!item), [bytes, item, onDirty]);
+    const supported = [...providers.keys()];
     const pqc = supported.filter((n) => pqcNames.includes(n));
     return (
         <Stack spacing={2}>
@@ -288,7 +288,10 @@ function Generator({done, item, clear, onDirty, supported}: ClearProps & {
                 )}
             </Row>
             {kind === "pair" && (isDsa(name) || isKem(name)) && (
-                <Typography variant="body2" color="textSecondary">{l(isKem(name) ? "kemHint" : "dsaHint")}</Typography>
+                <Row>
+                    <Chip size="small" variant="outlined" label={l(providers.get(name))} />
+                    <Typography variant="body2" color="textSecondary">{l(isKem(name) ? "kemHint" : "dsaHint")}</Typography>
+                </Row>
             )}
             <Row>
                 <Button
@@ -299,7 +302,7 @@ function Generator({done, item, clear, onDirty, supported}: ClearProps & {
                         task.run(async () => {
                             if (pending.has(item ?? bytes) && !confirm(l("discard"))) return;
                             if (kind === "pair") {
-                                const key = (await generate(name)).privateKey;
+                                const key = (await generateSuiteKey(name)).privateKey;
                                 pending.release(item ?? bytes);
                                 pending.track(key);
                                 done(key);
@@ -332,10 +335,17 @@ function Generator({done, item, clear, onDirty, supported}: ClearProps & {
                     {pqcNames.map((algorithm) => (
                         <Stack key={algorithm} direction="row" sx={{alignItems: "center", justifyContent: "space-between", gap: 1}}>
                             <Typography variant="body2" dir="ltr">{algorithm}</Typography>
-                            <Chip size="small" variant="outlined" color={supported.includes(algorithm) ? "success" : "default"}
-                                label={l(supported.includes(algorithm) ? "available" : "unavailable")} />
+                            <Chip
+                                size="small"
+                                variant="outlined"
+                                color={providers.get(algorithm) === "native" ? "success" : providers.has(algorithm) ? "primary" : "default"}
+                                label={l(providers.get(algorithm) ?? "unavailable")}
+                            />
                         </Stack>
                     ))}
+                    {pqc.some((algorithm) => providers.get(algorithm) === "javascript") && (
+                        <Typography variant="body2" color="textSecondary">{l("fallbackNote")}</Typography>
+                    )}
                 </Fold>
             )}
             {bytes && (
@@ -358,7 +368,7 @@ function decode(s: string, format: string) {
     }
     return base64ToBytes(s.replace(/-/g, "+").replace(/_/g, "/"));
 }
-function Sign({item, clear, onDirty, supported}: ClearProps & {item?: CryptoKey; supported: string[]}) {
+function Sign({item, clear, onDirty, supported}: ClearProps & {item?: SuiteKey; supported: string[]}) {
     const l = useLabel(),
         task = useTask();
     const [mode, setMode] = useState("ECDSA (DER)"),
@@ -521,11 +531,11 @@ function Sign({item, clear, onDirty, supported}: ClearProps & {item?: CryptoKey;
         </Stack>
     );
 }
-function Suite({clear, tab, setTab, supported}: {
-    clear: () => void; tab: string; setTab: (tab: string) => void; supported: string[];
+function Suite({clear, tab, setTab, providers}: {
+    clear: () => void; tab: string; setTab: (tab: string) => void; providers: Providers;
 }) {
-    const [generated, setGenerated] = useState<CryptoKey>(),
-        [imported, setImported] = useState<CryptoKey>();
+    const [generated, setGenerated] = useState<SuiteKey>(),
+        [imported, setImported] = useState<SuiteKey>();
     const [id, setId] = useState(0),
         l = useLabel();
     const pending = useKeyStatus();
@@ -535,6 +545,7 @@ function Suite({clear, tab, setTab, supported}: {
         [hasExchange, setHasExchange] = useState(false);
     const [lastGenerated, setLastGenerated] = useState(false);
     const current = lastGenerated ? generated ?? imported : imported ?? generated;
+    const supported = [...providers.keys()];
     const kem = supported.filter(isKem);
     const reset = (hasGenerated || hasInput || hasSigning || hasExchange) && (
         <Button
@@ -555,7 +566,7 @@ function Suite({clear, tab, setTab, supported}: {
             <Box hidden={tab !== "generate"}>
                 <Stack spacing={2}>
                     <Generator
-                        supported={supported}
+                        providers={providers}
                         clear={reset}
                         onDirty={setHasGenerated}
                         item={generated}
@@ -597,10 +608,10 @@ export default function CryptoTool() {
     const l = useLabel();
     const [id, set] = useState(0);
     const [tab, setTab] = useState("generate");
-    const [supported, setSupported] = useState<string[]>();
+    const [supported, setSupported] = useState<Providers>();
     useEffect(() => {
         if (crypto.subtle) void supportedAlgorithms().then(setSupported);
     }, []);
     if (crypto.subtle && !supported) return <LinearProgress aria-label={l("pqcSupport")} />;
-    return <Suite supported={supported ?? []} tab={tab} setTab={setTab} key={id} clear={() => set(id + 1)} />;
+    return <Suite providers={supported ?? new Map()} tab={tab} setTab={setTab} key={id} clear={() => set(id + 1)} />;
 }
