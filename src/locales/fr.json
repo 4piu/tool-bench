@@ -416,6 +416,7 @@
     "invisible": "Invisible"
   },
   "security": {
+    "pqcCertHint": "Prise en charge expérimentale des certificats ML-DSA. Vérifiez la compatibilité de vos clients et serveurs TLS avant le déploiement.",
     "classical": "Classiques",
     "pqc": "Post-quantiques",
     "pqcSupport": "Prise en charge post-quantique du navigateur",

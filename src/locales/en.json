@@ -214,6 +214,7 @@
     "invisible": "Invisible"
   },
   "security": {
+    "pqcCertHint": "Experimental ML-DSA certificate support. Check that your TLS clients and servers accept these certificates before deployment.",
     "classical": "Classical",
     "pqc": "Post-quantum",
     "pqcSupport": "Post-quantum browser support",

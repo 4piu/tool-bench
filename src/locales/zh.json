@@ -416,6 +416,7 @@
     "invisible": "不可见"
   },
   "security": {
+    "pqcCertHint": "ML-DSA 证书支持仍处于实验阶段。部署前请确认 TLS 客户端和服务器均支持此类证书。",
     "classical": "经典算法",
     "pqc": "后量子算法",
     "pqcSupport": "浏览器后量子支持",

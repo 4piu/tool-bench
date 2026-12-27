@@ -1,5 +1,8 @@
 import {expect, test} from "bun:test";
-import {fingerprint, formatKey, generate, parseKey, signature, spki, utf} from "../src/lib/crypto/keys";
+import * as a from "asn1js";
+import {PrivateKeyInfo} from "pkijs";
+import {ml_dsa65} from "@noble/post-quantum/ml-dsa.js";
+import {binary, der, fingerprint, formatKey, generate, parseKey, pem, signature, spki, utf} from "../src/lib/crypto/keys";
 import {probeAlgorithm, readSuiteKey, supportedAlgorithms} from "../src/lib/crypto/capabilities";
 import {NobleKey} from "../src/lib/crypto/noble";
 import {decapsulate, encapsulate, isKem, pqcNames} from "../src/lib/crypto/pqc";
@@ -16,6 +19,7 @@ import {
     issuerChain,
     matches,
     request,
+    verifyDocument,
 } from "../src/tools/certificates/pki";
 
 for (const name of ["P-256", "P-384", "P-521", "RSA 2048", "Ed25519", "X25519"]) {
@@ -120,6 +124,60 @@ test("a self-signed site signs itself and cannot issue other certificates", asyn
     expect(site.cert.issuer.isEqual(site.cert.subject)).toBe(true);
     expect(await site.cert.verify(site.cert)).toBe(true);
     await expect(issue(form, false, site)).rejects.toThrow();
+});
+
+test("OpenSSL-style ML-DSA PKCS#8 must contain a consistent seed and expanded key", async () => {
+    const pair = await NobleKey.generate("ML-DSA-65");
+    const info = PrivateKeyInfo.fromBER(pair.privateKey.exportDer());
+    const seed = new Uint8Array(info.privateKey.getValue()).slice(2);
+    const {secretKey} = ml_dsa65.keygen(seed);
+    const combined = () => {
+        const value = [seed, secretKey].map((bytes) => new a.OctetString({valueHex: bytes}));
+        info.privateKey = new a.OctetString({valueHex: new a.Sequence({value}).toBER(false)});
+        return pem("PRIVATE KEY", der(info));
+    };
+    expect(await spki(await readSuiteKey(combined()))).toEqual(await spki(pair.publicKey));
+    secretKey[0] ^= 1;
+    await expect(readSuiteKey(combined())).rejects.toThrow("mismatch");
+});
+
+test("ML-DSA CA import, mixed issuers, CSR proof of possession and reissue", async () => {
+    const root = await issue({...defaults, name: "Root", algorithm: "ML-DSA-65"}, true);
+    expect(await verifyDocument(root.cert)).toBe(true);
+    const ca = await importCA(certificate(root.cert), {
+        ...defaults, privateKey: await formatKey(root.key, "protected", "test"), password: "test",
+    });
+    const mid = await issue({...defaults, name: "Classical"}, true, ca);
+    const form = {...defaults, names: "app.example.test", algorithm: "ML-DSA-44"};
+    const csr = await request(form);
+    const site = await issue({...form, csr: csr.text}, false, mid);
+    await checkKey(site.cert, csr.key);
+    expect(site.cert.signatureAlgorithm.algorithmId).toBe("1.2.840.10045.4.3.2");
+    expect(site.cert.subjectPublicKeyInfo.algorithm.algorithmId).toBe("2.16.840.1.101.3.4.3.17");
+    const full = chain(site).map(certificate).join("");
+    await inspectChain(full, certificate(root.cert));
+    const changed = binary(csr.text);
+    changed[changed.length - 1] ^= 1;
+    await expect(issue({...form, csr: pem("CERTIFICATE REQUEST", changed)}, false, mid)).rejects.toThrow();
+    const renewed = await issue(form, false, ca, csr.key);
+    expect(await verifyDocument(renewed.cert, ca.cert)).toBe(true);
+    await checkKey(renewed.cert, csr.key);
+    expect(renewed.cert.signatureAlgorithm.algorithmParams).toBeUndefined();
+    renewed.cert.signatureValue.valueBlock.valueHexView[0] ^= 1;
+    expect(await verifyDocument(renewed.cert, ca.cert)).toBe(false);
+});
+
+test("classical CA signs ML-DSA intermediate, which issues a classical site", async () => {
+    const root = await issue({...defaults, name: "Root"}, true);
+    const mid = await issue({...defaults, name: "Intermediate", algorithm: "ML-DSA-87"}, true, root);
+    const form = {...defaults, names: "app.example.test"};
+    const site = await issue(form, false, mid);
+    expect(site.cert.signatureAlgorithm.algorithmId).toBe("2.16.840.1.101.3.4.3.19");
+    await inspectChain(chain(site).map(certificate).join(""), certificate(root.cert));
+    const standalone = await issue({...form, algorithm: "ML-DSA-44"}, false);
+    expect(await verifyDocument(standalone.cert)).toBe(true);
+    expect(isCA(standalone.cert)).toBe(false);
+    await expect(issue({...form, algorithm: "ML-KEM-768"}, false)).rejects.toThrow();
 });
 
 test("issued certificates retain only public issuers and match the exact CA on reimport", async () => {

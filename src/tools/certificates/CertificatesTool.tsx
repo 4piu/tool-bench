@@ -33,7 +33,9 @@ import DeleteOutline from "@mui/icons-material/DeleteOutlined";
 import DrawOutlined from "@mui/icons-material/DrawOutlined";
 import DeleteSweepOutlined from "@mui/icons-material/DeleteSweepOutlined";
 import WorkspacePremiumOutlined from "@mui/icons-material/WorkspacePremiumOutlined";
-import {algorithms, der, describe, fingerprint, formatKey, hex, parseKey} from "../../lib/crypto/keys";
+import {algorithms, der, describe, fingerprint, formatKey, hex, pem} from "../../lib/crypto/keys";
+import {readSuiteKey, supportedAlgorithms, type Providers} from "../../lib/crypto/capabilities";
+import {isDsa, pqcNames, pqcOids} from "../../lib/crypto/pqc";
 import {
     Input,
     Fold,
@@ -78,6 +80,7 @@ function Summary({entry, signer, label}: {entry: Entry; signer?: string; label?:
     const remaining = Math.ceil((c.notAfter.value.getTime() - Date.now()) / 86400000);
     const names = namesOf(c),
         title = label || subject(c.subject) || names[0];
+    const pqc = pqcOids.get(c.subjectPublicKeyInfo.algorithm.algorithmId);
     const Icon = isCA(c) ? WorkspacePremiumOutlined : Language;
     return (
         <Stack direction="row" sx={{alignItems: "flex-start", gap: 1.5, minWidth: 0}}>
@@ -99,6 +102,7 @@ function Summary({entry, signer, label}: {entry: Entry; signer?: string; label?:
                     <Typography variant="subtitle2" sx={{fontWeight: 600}}>
                         <bdi>{title}</bdi>
                     </Typography>
+                    {pqc && <Chip size="small" variant="outlined" label={pqc} />}
                     <Chip
                         size="small"
                         variant="outlined"
@@ -159,12 +163,17 @@ function Details({entry}: {entry: Entry}) {
         fingerprint(der(c)).then((value) => {
             if (active) setHash(value);
         });
-        c.getPublicKey()
-            .then(describe)
-            .catch(() => c.subjectPublicKeyInfo.algorithm.algorithmId)
-            .then((name) => {
-                if (active) setAlgorithm(name);
-            });
+        const oid = c.subjectPublicKeyInfo.algorithm.algorithmId;
+        const pqc = pqcOids.get(oid);
+        if (pqc) setAlgorithm(pqc);
+        else {
+            readSuiteKey(pem("PUBLIC KEY", der(c.subjectPublicKeyInfo)))
+                .then(describe)
+                .catch(() => oid)
+                .then((name) => {
+                    if (active) setAlgorithm(name);
+                });
+        }
         return () => {
             active = false;
         };
@@ -188,22 +197,25 @@ function Details({entry}: {entry: Entry}) {
     const sig =
         {"1.2.840.10045.4.3.2": "ECDSA SHA-256", "1.2.840.113549.1.1.11": "RSA SHA-256"}[
             c.signatureAlgorithm.algorithmId
-        ] ?? c.signatureAlgorithm.algorithmId;
+        ] ?? pqcOids.get(c.signatureAlgorithm.algorithmId) ?? c.signatureAlgorithm.algorithmId;
     return (
         <Stack spacing={2}>
             <Summary entry={entry} />
             <Stack spacing={0.75}>
                 <Property label={l("issuer")} value={subject(c.issuer)} />
-                <Property label={l("algorithm")} value={algorithm} />
+                <Property label={l("public")} value={algorithm || "…"} />
+                <Property label={l("signature")} value={sig} />
                 <Property label={l("serial")} value={hex(c.serialNumber.valueBlock.valueHexView)} />
                 {hash && <Fingerprint value={hash} />}
             </Stack>
+            {(isDsa(algorithm) || isDsa(sig)) && (
+                <Typography variant="body2" color="textSecondary">{l("pqcCertHint")}</Typography>
+            )}
             <Fold title={l("extensions")}>
                 <Property
                     label={l("validity")}
                     value={c.notBefore.value.toLocaleString() + " – " + c.notAfter.value.toLocaleString()}
                 />
-                <Property label={l("signature")} value={sig} />
                 <Property label={l("type")} value={[isCA(c) ? "CA" : "TLS", usages].filter(Boolean).join(" \u00b7 ")} />
                 <Property
                     label="OID"
@@ -301,11 +313,13 @@ const caDefaults = (parent?: Entry) => parent
 
 function Editor({
     mode,
+    providers,
     authorities = [],
     previous,
     save,
 }: {
     mode: string;
+    providers: Providers;
     authorities?: Entry[];
     previous?: Entry;
     save: (e: Entry) => void;
@@ -333,6 +347,7 @@ function Editor({
             String(c.subject.typesAndValues.find((v) => v.type === oid)?.value.valueBlock.value ?? "");
         const purposes: string[] = extension(c, "2.5.29.37")?.keyPurposes ?? [];
         const alg = previous.key?.algorithm;
+        const pqc = pqcOids.get(c.subjectPublicKeyInfo.algorithm.algorithmId);
         return {
             ...defaults,
             names: namesOf(c).join("\n"),
@@ -340,16 +355,17 @@ function Editor({
             org: attr("2.5.4.10"),
             country: attr("2.5.4.6"),
             days: Math.max(1, Math.round((c.notAfter.value.getTime() - c.notBefore.value.getTime()) / 86400000)),
-            algorithm:
-                alg?.name === "ECDSA"
-                    ? (alg as EcKeyAlgorithm).namedCurve
-                    : alg
-                      ? "RSA " + (alg as RsaKeyAlgorithm).modulusLength
-                      : defaults.algorithm,
+            algorithm: pqc ?? (alg?.name === "ECDSA"
+                ? (alg as EcKeyAlgorithm).namedCurve
+                : alg ? "RSA " + (alg as RsaKeyAlgorithm).modulusLength : defaults.algorithm),
             profile: purposes.length === 2 ? "both" : purposes[0]?.endsWith(".2") ? "client" : "server",
         };
     });
     const [source, setSource] = useState(mode === "importCA" ? "existing" : "newKey");
+    const variants = [...providers.keys()];
+    const subjectAlgorithm = source === "newKey" ? form.algorithm : source === "reuse" ? previous?.key?.algorithm.name : "";
+    const signerAlgorithm = parent?.key?.algorithm.name ?? subjectAlgorithm;
+    const pqc = [subjectAlgorithm, signerAlgorithm].filter((name) => name && isDsa(name));
     const [text, setText] = useState("");
     const [result, setResult] = useState<Awaited<ReturnType<typeof request>>>();
     const props = (k: keyof Form) => ({
@@ -506,7 +522,13 @@ function Editor({
                                 ...(parent && !ca ? ["CSR"] : []),
                             ]}
                         />
-                        {source === "newKey" && <Select {...props("algorithm")} options={algorithms} />}
+                        {source === "newKey" && (
+                            <Select
+                                {...props("algorithm")}
+                                options={[...algorithms, ...variants]}
+                                groups={variants.length ? {"P-256": "classical", [variants[0]]: "pqc"} : undefined}
+                            />
+                        )}
                     </Row>
                 </>
             )}
@@ -517,6 +539,20 @@ function Editor({
                 </>
             )}
             {source === "CSR" && <Input {...props("csr")} label="CSR" helper={l("csrNames")} />}
+            {!!pqc.length && (
+                <Stack spacing={1}>
+                    <Row>
+                        {[...new Set(pqc)].map((name) => (
+                            <Chip key={name} size="small" variant="outlined"
+                                label={name + " · " + l(providers.get(name) ?? "unavailable")} />
+                        ))}
+                    </Row>
+                    <Typography variant="body2" color="textSecondary">{l("pqcCertHint")}</Typography>
+                    {pqc.some((name) => providers.get(name) === "javascript") && (
+                        <Typography variant="body2" color="textSecondary">{l("fallbackNote")}</Typography>
+                    )}
+                </Stack>
+            )}
             {task.status}
             <Row>
                 <Button
@@ -524,6 +560,7 @@ function Editor({
                     startIcon={mode === "importCA" ? <UploadFile /> : <Add />}
                     disabled={
                         task.busy ||
+                        pqc.some((name) => !providers.has(name)) ||
                         unavailable ||
                         (parent && !issuers.includes(parent)) ||
                         (mode === "importCA" && !text) ||
@@ -598,7 +635,7 @@ function Inspect({reset}: {reset: () => void}) {
                         task.run(async () => {
                             const {cert, parent} = await inspectChain(text, issuer);
                             if (host && !matches(cert, host.trim())) throw Error("mismatch");
-                            if (key) await checkKey(cert, await parseKey(key, pass));
+                            if (key) await checkKey(cert, await readSuiteKey(key, pass));
                             setEntry({cert, parent});
                         })
                     }
@@ -640,6 +677,10 @@ export default function CertificatesTool() {
         [selected, setSelected] = useState<Entry>(),
         [query, setQuery] = useState("");
     const [inspection, setInspection] = useState(0);
+    const [providers, setProviders] = useState<Providers>(new Map());
+    useEffect(() => {
+        if (crypto.subtle) void supportedAlgorithms(pqcNames.filter(isDsa)).then(setProviders);
+    }, []);
     const authorities = entries.filter((e) => isCA(e.cert));
     const sites = entries.filter((e) => !isCA(e.cert));
     const filtered = sites.filter((e) =>
@@ -763,7 +804,7 @@ export default function CertificatesTool() {
                 <Inspect key={inspection} reset={() => setInspection((i) => i + 1)} />
             </Box>
             <Box hidden={tab !== "CSR"}>
-                <Editor mode="CSR" save={save} />
+                <Editor mode="CSR" providers={providers} save={save} />
             </Box>
             <Dialog open={!!mode} fullWidth maxWidth="sm" fullScreen={small} onClose={() => open("")}>
                 <DialogTitle
@@ -796,17 +837,17 @@ export default function CertificatesTool() {
                                 <Tab value="importCA" label={l("importCA")} />
                             </Tabs>
                             <Box hidden={mode !== "createCA"}>
-                                <Editor mode="createCA" authorities={authorities} save={save} />
+                                <Editor mode="createCA" providers={providers} authorities={authorities} save={save} />
                             </Box>
                             <Box hidden={mode !== "importCA"}>
-                                <Editor mode="importCA" save={save} />
+                                <Editor mode="importCA" providers={providers} save={save} />
                             </Box>
                         </>
                     ) : mode === "details" ? (
                         <Details entry={selected} />
                     ) : (
                         mode === "signCert" && (
-                            <Editor mode={mode} previous={selected} authorities={authorities} save={save} />
+                            <Editor mode={mode} providers={providers} previous={selected} authorities={authorities} save={save} />
                         )
                     )}
                 </DialogContent>

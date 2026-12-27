@@ -416,6 +416,7 @@
     "invisible": "Invisible"
   },
   "security": {
+    "pqcCertHint": "Compatibilidad experimental con certificados ML-DSA. Comprueba que tus clientes y servidores TLS los aceptan antes de usarlos.",
     "classical": "Clásicos",
     "pqc": "Poscuánticos",
     "pqcSupport": "Compatibilidad poscuántica del navegador",

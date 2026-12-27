@@ -1,10 +1,12 @@
 import * as p from "pkijs";
 import * as a from "asn1js";
 import ip from "ipaddr.js";
-import {binary, der, generate, parseKey, pem, protectedKey, publicOf, spki, utf, hex} from "../../lib/crypto/keys";
+import {binary, der, pem, protectedKey, signature, spki, utf, hex} from "../../lib/crypto/keys";
+import {generateSuiteKey, readSuiteKey} from "../../lib/crypto/capabilities";
+import {isDsa, pqcOids, type SuiteKey} from "../../lib/crypto/pqc";
 
 type CertificateLink = {cert: p.Certificate; parent?: CertificateLink};
-export type Entry = CertificateLink & {key?: CryptoKey};
+export type Entry = CertificateLink & {key?: SuiteKey};
 export type Form = {
     name: string;
     org: string;
@@ -36,6 +38,46 @@ export const subject = (dn: p.RelativeDistinguishedNames) =>
 export const extension = (c: p.Certificate, id: string) => c.extensions?.find((e) => e.extnID === id)?.parsedValue;
 export const isCA = (c: p.Certificate) => !!extension(c, "2.5.29.19")?.cA;
 
+type SignedDocument = p.Certificate | p.CertificationRequest;
+
+// RFC 9881: pure ML-DSA with empty context, absent parameters and a raw
+// signature over the DER certificate body or CertificationRequestInfo.
+async function signDocument(document: SignedDocument, key: SuiteKey) {
+    const name = key.algorithm.name;
+    if (!isDsa(name)) {
+        if ("exportDer" in key) throw Error("unsupportedKey");
+        return document.sign(key, "SHA-256");
+    }
+    const oid = Array.from(pqcOids).find(([, variant]) => variant === name)[0];
+    const algorithm = new p.AlgorithmIdentifier({algorithmId: oid});
+    document.signatureAlgorithm = algorithm;
+    if (document instanceof p.Certificate) document.signature = algorithm;
+    const body = document.toSchema(true).valueBlock.value[0];
+    const data = new Uint8Array(body.toBER(false));
+    const signed = await signature(key, name, data);
+    if (!(signed instanceof Uint8Array)) throw Error();
+    document.tbsView = data;
+    document.signatureValue = new a.BitString({valueHex: signed});
+}
+
+export async function verifyDocument(document: SignedDocument, issuer?: p.Certificate) {
+    const isCertificate = document instanceof p.Certificate;
+    const info = isCertificate && issuer ? issuer.subjectPublicKeyInfo : document.subjectPublicKeyInfo;
+    const algorithm = document.signatureAlgorithm;
+    const name = pqcOids.get(algorithm.algorithmId);
+    if (!name && !pqcOids.has(info.algorithm.algorithmId))
+        return isCertificate ? document.verify(issuer) : document.verify();
+    if (
+        !name || !isDsa(name) || info.algorithm.algorithmId !== algorithm.algorithmId ||
+        algorithm.algorithmParams !== undefined || info.algorithm.algorithmParams !== undefined ||
+        document.signatureValue.valueBlock.unusedBits !== 0 || info.subjectPublicKey.valueBlock.unusedBits !== 0 ||
+        (isCertificate && !document.signature.isEqual(algorithm))
+    ) return false;
+    const key = await readSuiteKey(pem("PUBLIC KEY", der(info)));
+    const signed = new Uint8Array(document.signatureValue.valueBlock.valueHex);
+    return (await signature(key, name, new Uint8Array(document.tbsView), signed)) === true;
+}
+
 // Match the exact certificate after reimport. Different CAs can share a subject.
 export function findAuthority(link: CertificateLink, authorities: Entry[]) {
     const current = authorities.find((e) => e.cert === link.cert);
@@ -53,7 +95,7 @@ export async function inspectChain(text: string, issuer: string): Promise<Entry>
         const cert = readCert(block);
         if (
             parent &&
-            (!isCA(parent.cert) || !cert.issuer.isEqual(parent.cert.subject) || !(await cert.verify(parent.cert)))
+            (!isCA(parent.cert) || !cert.issuer.isEqual(parent.cert.subject) || !(await verifyDocument(cert, parent.cert)))
         )
             throw Error("mismatch");
         parent = {cert, parent};
@@ -142,16 +184,18 @@ function dn(f: Form) {
             ),
     });
 }
-async function keys(f: Form) {
-    if (!f.privateKey) return generate(f.algorithm);
-    const privateKey = await parseKey(f.privateKey, f.password);
-    if (privateKey.type !== "private" || !["ECDSA", "RSASSA-PKCS1-v1_5"].includes(privateKey.algorithm.name))
-        throw Error();
-    return {privateKey, publicKey: await publicOf(privateKey)};
+async function signingKey(f: Form) {
+    const privateKey = f.privateKey
+        ? await readSuiteKey(f.privateKey, f.password)
+        : (await generateSuiteKey(f.algorithm)).privateKey;
+    const name = privateKey.algorithm.name;
+    if (privateKey.type !== "private" || !(isDsa(name) || name === "ECDSA" || name === "RSASSA-PKCS1-v1_5"))
+        throw Error("unsupportedKey");
+    return privateKey;
 }
 export async function request(f: Form) {
     const names = san(f.names);
-    const {privateKey, publicKey} = await keys(f);
+    const privateKey = await signingKey(f);
     const csr = new p.CertificationRequest({
         version: 0,
         subject: dn(f),
@@ -162,17 +206,17 @@ export async function request(f: Form) {
             }),
         ],
     });
-    await csr.subjectPublicKeyInfo.importKey(publicKey);
-    await csr.sign(privateKey, "SHA-256");
+    csr.subjectPublicKeyInfo = p.PublicKeyInfo.fromBER(await spki(privateKey));
+    await signDocument(csr, privateKey);
     return {text: pem("CERTIFICATE REQUEST", der(csr)), key: privateKey};
 }
-export async function checkKey(c: p.Certificate, key: CryptoKey) {
+export async function checkKey(c: p.Certificate, key: SuiteKey) {
     if (key.type !== "private" || hex(await spki(key)) !== hex(der(c.subjectPublicKeyInfo))) throw Error("mismatch");
 }
 export async function importCA(text: string, f: Form) {
     const cert = readCert(text);
     if (!f.privateKey) throw Error();
-    const key = (await keys(f)).privateKey;
+    const key = await signingKey(f);
     await checkKey(cert, key);
     checkIssuer(cert, false);
     return {cert, key};
@@ -188,7 +232,7 @@ function checkIssuer(cert: p.Certificate, intermediate: boolean) {
     )
         throw Error("issuerError");
 }
-export async function issue(f: Form, ca: boolean, parent?: Entry, reuse?: CryptoKey): Promise<Entry> {
+export async function issue(f: Form, ca: boolean, parent?: Entry, reuse?: SuiteKey): Promise<Entry> {
     if (parent && !parent.key) throw Error("issuerError");
     if (parent) checkIssuer(parent.cert, ca);
     if (!Number.isInteger(f.days) || f.days < 1 || f.days > 36500) throw Error();
@@ -199,17 +243,16 @@ export async function issue(f: Form, ca: boolean, parent?: Entry, reuse?: Crypto
     const end = new Date(Math.min(Date.now() + f.days * 86400000, parent?.cert.notAfter.value.getTime() ?? Infinity));
     cert.notBefore = new p.Time({type: start.getUTCFullYear() >= 2050 ? 1 : 0, value: start});
     cert.notAfter = new p.Time({type: end.getUTCFullYear() >= 2050 ? 1 : 0, value: end});
-    let key: CryptoKey;
+    let key: SuiteKey;
     if (f.csr) {
         const csr = p.CertificationRequest.fromBER(binary(f.csr));
-        if (ca || !parent || !(await csr.verify())) throw Error();
+        if (ca || !parent || !(await verifyDocument(csr))) throw Error("mismatch");
         cert.subject = csr.subject;
         cert.subjectPublicKeyInfo = csr.subjectPublicKeyInfo;
     } else {
         cert.subject = dn(f);
-        const pair = reuse ? {privateKey: reuse, publicKey: await publicOf(reuse)} : await keys(f);
-        key = pair.privateKey;
-        await cert.subjectPublicKeyInfo.importKey(pair.publicKey);
+        key = reuse ?? await signingKey(f);
+        cert.subjectPublicKeyInfo = p.PublicKeyInfo.fromBER(await spki(key));
     }
     cert.issuer = parent?.cert.subject ?? cert.subject;
     const rsa = cert.subjectPublicKeyInfo.algorithm.algorithmId === "1.2.840.113549.1.1.1";
@@ -237,9 +280,9 @@ export async function issue(f: Form, ca: boolean, parent?: Entry, reuse?: Crypto
             ext("2.5.29.37", new p.ExtKeyUsage({keyPurposes: purposes.map((n) => "1.3.6.1.5.5.7.3." + n)}).toSchema()),
         );
     }
-    await cert.sign(parent ? parent.key : key, "SHA-256");
+    await signDocument(cert, parent ? parent.key : key);
     const result = readCert(certificate(cert));
-    if (!(await result.verify(parent?.cert ?? result))) throw Error();
+    if (!(await verifyDocument(result, parent?.cert ?? result))) throw Error("mismatch");
     // Issued certificates retain public chain data only. The CA owns its signing key.
     return {cert: result, key, parent: parent && {cert: parent.cert, parent: parent.parent}};
 }
