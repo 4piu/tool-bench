@@ -44,16 +44,16 @@ const TimestampTool = () => {
                 <Stack spacing={2}>
                     <TextField label={t("timestamp.dateTime")} type="datetime-local" value={dateTime} onChange={event => setDateTime(event.target.value)} slotProps={{inputLabel: {shrink: true}}}/>
                     <FormControl>
-                        <InputLabel>{t("timestamp.timezoneOffset")}</InputLabel>
-                        <Select value={String(timezoneOffset)} label={t("timestamp.timezoneOffset")} onChange={(event: SelectChangeEvent) => setTimezoneOffset(Number(event.target.value))}>
+                        <InputLabel id="timestamp-timezoneOffset-label">{t("timestamp.timezoneOffset")}</InputLabel>
+                        <Select labelId="timestamp-timezoneOffset-label" value={String(timezoneOffset)} label={t("timestamp.timezoneOffset")} onChange={(event: SelectChangeEvent) => setTimezoneOffset(Number(event.target.value))}>
                             {Array.from({length: 27}, (_, index) => index - 12).map(hour => (
                                 <MenuItem key={hour} value={String(hour * -60)}>UTC{hour >= 0 ? `+${hour}` : hour}</MenuItem>
                             ))}
                         </Select>
                     </FormControl>
                     <FormControl>
-                        <InputLabel>{t("timestamp.precision")}</InputLabel>
-                        <Select value={milliseconds ? "ms" : "s"} label={t("timestamp.precision")} onChange={(event: SelectChangeEvent) => setMilliseconds(event.target.value === "ms")}>
+                        <InputLabel id="timestamp-precision-label">{t("timestamp.precision")}</InputLabel>
+                        <Select labelId="timestamp-precision-label" value={milliseconds ? "ms" : "s"} label={t("timestamp.precision")} onChange={(event: SelectChangeEvent) => setMilliseconds(event.target.value === "ms")}>
                             <MenuItem value="s">{t("timestamp.precisionOption.seconds")}</MenuItem>
                             <MenuItem value="ms">{t("timestamp.precisionOption.milliseconds")}</MenuItem>
                         </Select>
@@ -61,14 +61,14 @@ const TimestampTool = () => {
                     <TextField label={t("timestamp.timestampFromDate")} value={timestamp} slotProps={{htmlInput: {readOnly: true}}}/>
                     <Stack direction={{xs: "column", sm: "row"}} spacing={1}>
                         <Button variant="contained" onClick={useNow}>{t("timestamp.now")}</Button>
-                        <Button startIcon={<ContentCopyIcon/>} onClick={() => copyText(timestamp)} disabled={!timestamp}>{t("timestamp.copyTimestamp")}</Button>
+                        <Button variant="outlined" startIcon={<ContentCopyIcon/>} onClick={() => copyText(timestamp)} disabled={!timestamp}>{t("timestamp.copyTimestamp")}</Button>
                     </Stack>
                 </Stack>
                 <Stack spacing={2}>
                     <TextField label={milliseconds ? t("timestamp.timestampInMilliseconds") : t("timestamp.timestampInSeconds")} type="number" value={timestampInput} onChange={event => setTimestampInput(event.target.value)}/>
                     <FormControl>
-                        <InputLabel>{t("timestamp.format")}</InputLabel>
-                        <Select value={format} label={t("timestamp.format")} onChange={(event: SelectChangeEvent) => setFormat(event.target.value as OutputFormat)}>
+                        <InputLabel id="timestamp-format-label">{t("timestamp.format")}</InputLabel>
+                        <Select labelId="timestamp-format-label" value={format} label={t("timestamp.format")} onChange={(event: SelectChangeEvent) => setFormat(event.target.value as OutputFormat)}>
                             <MenuItem value="Locale">{t("timestamp.formatOption.locale")}</MenuItem>
                             <MenuItem value="ISO-8601">{t("timestamp.formatOption.iso8601")}</MenuItem>
                             <MenuItem value="RFC-1123">{t("timestamp.formatOption.rfc1123")}</MenuItem>
@@ -76,7 +76,7 @@ const TimestampTool = () => {
                     </FormControl>
                     {formatted ? <Alert severity="info">{formatted}</Alert>
                         : timestampInput.trim() && <Alert severity="error">{t("timestamp.invalidTimestamp")}</Alert>}
-                    <Button startIcon={<ContentCopyIcon/>} onClick={() => copyText(formatted)} disabled={!formatted}>{t("timestamp.copyFormatted")}</Button>
+                    <Button variant="outlined" startIcon={<ContentCopyIcon/>} onClick={() => copyText(formatted)} disabled={!formatted}>{t("timestamp.copyFormatted")}</Button>
                 </Stack>
             </Stack>
         </ToolSurface>

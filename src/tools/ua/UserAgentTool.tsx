@@ -1,10 +1,9 @@
 import React from "react";
-import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import {UAParser} from "ua-parser-js";
-import {Alert, Box, Button, Paper, Stack, Tab, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Tabs, TextField} from "@mui/material";
+import {Alert, Box, Button, Paper, Stack, Tab, Table, TableBody, TableCell, TableContainer, TableHead, Typography, TableRow, Tabs, TextField} from "@mui/material";
 import {useTranslation} from "react-i18next";
 import {copyText} from "../shared/browser";
-import {ToolSurface} from "../shared/ToolScaffold";
+import {CopyButton, ToolSurface} from "../shared/ToolScaffold";
 
 const uaExamples = [
     {browser: "Chrome", os: "Windows", value: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"},
@@ -15,6 +14,19 @@ const uaExamples = [
     {browser: "Safari", os: "iOS", value: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"},
     {browser: "Googlebot", os: "-", value: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
 ];
+
+const Details = ({rows}: {rows: string[][]}) => (
+    <Paper component="dl" variant="outlined" sx={{m: 0}}>
+        {rows.map(([label, value]) => (
+            <Box key={label} sx={{display: "grid", gridTemplateColumns: {xs: "1fr", sm: "minmax(160px, 30%) 1fr"},
+                gap: {xs: 0.25, sm: 2}, px: 1.5, py: 1, overflowWrap: "anywhere",
+                "& + &": {borderTop: 1, borderColor: "divider"}}}>
+                <Typography component="dt" variant="body2" color="textSecondary">{label}</Typography>
+                <Typography component="dd" variant="body2" sx={{m: 0}}><bdi>{value}</bdi></Typography>
+            </Box>
+        ))}
+    </Paper>
+);
 
 const UserAgentTool = () => {
     const {t} = useTranslation();
@@ -59,7 +71,7 @@ const UserAgentTool = () => {
     return (
         <ToolSurface>
             <Stack spacing={{xs: 1.5, sm: 2}}>
-                <Tabs value={tab} onChange={(_, value) => setTab(value)}>
+                <Tabs variant="fullWidth" sx={{"& .MuiTab-root": {px: 0.5, minWidth: 0, overflowWrap: "anywhere"}}} value={tab} onChange={(_, value) => setTab(value)}>
                     <Tab value="mine" label={t("ua.tab.mine")}/>
                     <Tab value="parse" label={t("ua.tab.parse")}/>
                     <Tab value="examples" label={t("ua.tab.examples")}/>
@@ -70,25 +82,8 @@ const UserAgentTool = () => {
                         <Alert severity="info">
                             {t("ua.freezeNotice")}
                         </Alert>
-                        <Button startIcon={<ContentCopyIcon/>} onClick={() => copyText(JSON.stringify({...Object.fromEntries(rows), parsed: myResult}, null, 2))}>{t("ua.copyAsJson")}</Button>
-                        <TableContainer component={Paper} variant="outlined">
-                            <Table size="small">
-                                <TableBody>
-                                    {parsedRows(myResult).map(([label, value]) => (
-                                        <TableRow key={label}>
-                                            <TableCell sx={{fontWeight: 700, width: 220}}>{t("ua.parsedLabel", {label})}</TableCell>
-                                            <TableCell sx={{wordBreak: "break-all"}}>{value}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                    {rows.map(([label, value]) => (
-                                        <TableRow key={label}>
-                                            <TableCell sx={{fontWeight: 700, width: 220}}>{label}</TableCell>
-                                            <TableCell sx={{wordBreak: "break-all"}}>{value}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </TableContainer>
+                        <CopyButton label={t("ua.copyAsJson")} onCopy={() => copyText(JSON.stringify({...Object.fromEntries(rows), parsed: myResult}, null, 2))}/>
+                        <Details rows={[...parsedRows(myResult).map(([label, value]) => [t("ua.parsedLabel", {label}), value]), ...rows]}/>
                     </>
                 )}
                 {tab === "parse" && (
@@ -105,19 +100,8 @@ const UserAgentTool = () => {
                         />
                         {customResult && (
                             <>
-                                <Button startIcon={<ContentCopyIcon/>} onClick={() => copyText(JSON.stringify(customResult, null, 2))}>{t("ua.copyParsedAsJson")}</Button>
-                                <TableContainer component={Paper} variant="outlined">
-                                    <Table size="small">
-                                        <TableBody>
-                                            {parsedRows(customResult).map(([label, value]) => (
-                                                <TableRow key={label}>
-                                                    <TableCell sx={{fontWeight: 700, width: 220}}>{label}</TableCell>
-                                                    <TableCell sx={{wordBreak: "break-all"}}>{value}</TableCell>
-                                                </TableRow>
-                                            ))}
-                                        </TableBody>
-                                    </Table>
-                                </TableContainer>
+                                <CopyButton label={t("ua.copyParsedAsJson")} onCopy={() => copyText(JSON.stringify(customResult, null, 2))}/>
+                                <Details rows={parsedRows(customResult)}/>
                             </>
                         )}
                     </>
@@ -139,9 +123,9 @@ const UserAgentTool = () => {
                                         <TableCell>{example.os}</TableCell>
                                         <TableCell sx={{wordBreak: "break-all"}}>
                                             <Box>{example.value}</Box>
-                                            <Stack direction="row" spacing={1}>
-                                                <Button size="small" onClick={() => copyText(example.value)}>{t("toolScaffold.copy")}</Button>
-                                                <Button size="small" onClick={() => {
+                                            <Stack direction="row" spacing={1} useFlexGap sx={{mt: 1, flexWrap: "wrap"}}>
+                                                <CopyButton onCopy={() => copyText(example.value)}/>
+                                                <Button variant="outlined" onClick={() => {
                                                     setCustomUa(example.value);
                                                     setTab("parse");
                                                 }}

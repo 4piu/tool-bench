@@ -35,7 +35,8 @@ const resultEntries = (job: HashJob) => [
 const resultForHash = (job: HashJob) => resultEntries(job).map(([name, value]) => `${name}: ${value}`).join("\n");
 
 const HashTool = () => {
-    const {t} = useTranslation();
+    const {t, i18n} = useTranslation();
+    const fileSize = new Intl.NumberFormat(i18n.language, {style: "unit", unit: "byte", unitDisplay: "long"});
     const [selectedAlgorithms, setSelectedAlgorithms] = useLocalStorageState<string[]>("hash.algorithms", ["SHA-256"]);
     const [concurrency, setConcurrency] = useLocalStorageState("hash.concurrency", Math.min(navigator.hardwareConcurrency || 1, 4));
     const [jobs, setJobs] = React.useState<HashJob[]>([]);
@@ -46,7 +47,8 @@ const HashTool = () => {
 
     const addFiles = (files: FileList | null) => {
         if (!files) return;
-        setJobs(current => current.concat(Array.from(files).map(file => ({
+        const selection = Array.from(files);
+        setJobs(current => current.concat(selection.map(file => ({
             taskId: uuidV4(),
             file,
             hashAlgorithms: [],
@@ -150,11 +152,12 @@ const HashTool = () => {
     return (
         <ToolSurface>
             <Stack spacing={{xs: 1.5, sm: 2}}>
-                <Stack direction="row" spacing={2} sx={{flexWrap: "wrap"}} useFlexGap>
-                    <FormControl sx={{minWidth: 220, flex: "0 0 auto"}}>
-                        <InputLabel>{t("hash.algorithms")}</InputLabel>
-                        <Select<string[]>
+                <Stack direction={{xs: "column", sm: "row"}} spacing={2}>
+                    <FormControl sx={{minWidth: 0, flex: 1}}>
+                        <InputLabel id="hash-algorithms-label">{t("hash.algorithms")}</InputLabel>
+                        <Select<string[]> labelId="hash-algorithms-label"
                             multiple
+                            sx={{"& .MuiSelect-select.MuiInputBase-input": {whiteSpace: "normal", height: "auto"}}}
                             value={selectedAlgorithms}
                             label={t("hash.algorithms")}
                             onChange={(event: SelectChangeEvent<string[]>) => {
@@ -171,63 +174,72 @@ const HashTool = () => {
                             ))}
                         </Select>
                     </FormControl>
-                    <FormControl sx={{minWidth: 140, flex: "0 0 auto"}}>
-                        <InputLabel>{t("hash.concurrency")}</InputLabel>
-                        <Select value={String(concurrency)} label={t("hash.concurrency")} onChange={(event: SelectChangeEvent) => setConcurrency(Number(event.target.value))}>
+                    <FormControl sx={{width: {sm: 190}}}>
+                        <InputLabel id="hash-concurrency-label">{t("hash.concurrency")}</InputLabel>
+                        <Select labelId="hash-concurrency-label" value={String(concurrency)} label={t("hash.concurrency")} onChange={(event: SelectChangeEvent) => setConcurrency(Number(event.target.value))}>
                             {[1, 2, 4, 8, 16].map(value => <MenuItem key={value} value={value}>{value}</MenuItem>)}
                         </Select>
                     </FormControl>
-                    <Button component="label" startIcon={<AddIcon/>} variant="outlined" sx={{flex: "0 0 auto"}}>
-                        {t("hash.addFiles")}
-                        <input hidden multiple type="file" onChange={event => addFiles(event.target.files)}/>
-                    </Button>
-                    <Button variant="contained" onClick={hashAll} disabled={!jobs.length || processing || !selectedAlgorithms.length} sx={{flex: "0 0 auto"}}>{t("hash.hashAll")}</Button>
-                    {processing && <Button color="error" variant="outlined" startIcon={<CancelIcon/>} onClick={cancelAll} sx={{flex: "0 0 auto"}}>{t("hash.cancelAll")}</Button>}
-                    <DownloadButton label={t("hash.exportJson")} disabled={!jobs.length} onDownload={() => downloadText("hashes.json", JSON.stringify(exportRows(), null, 2))}/>
-                    <DownloadButton label={t("hash.exportCsv")} disabled={!jobs.length} onDownload={() => downloadText("hashes.csv", exportCsv())}/>
                 </Stack>
                 <Paper
                     variant="outlined"
-                    sx={{p: 3, textAlign: "center", borderStyle: "dashed"}}
+                    sx={{display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 1.5,
+                        p: {xs: 1.5, sm: 3}, textAlign: "center", borderStyle: "dashed", borderColor: "text.secondary"}}
                     onDragOver={event => event.preventDefault()}
                     onDrop={event => {
                         event.preventDefault();
                         addFiles(event.dataTransfer.files);
                     }}
                 >
-                    {t("hash.dragDrop")}
+                    <Button component="label" startIcon={<AddIcon/>} variant="outlined">
+                        {t("hash.addFiles")}
+                        <input hidden multiple type="file" onChange={event => {
+                            addFiles(event.target.files);
+                            event.target.value = "";
+                        }}/>
+                    </Button>
+                    <Typography variant="body2" color="textSecondary">{t("hash.dragDrop")}</Typography>
                 </Paper>
-                {processing && <LinearProgress/>}
-                <Stack spacing={1}>
+                {!!jobs.length && (
+                    <Stack direction="row" spacing={1} sx={{flexWrap: "wrap"}} useFlexGap>
+                        <Button variant="contained" onClick={hashAll} disabled={processing || !selectedAlgorithms.length}>{t("hash.hashAll")}</Button>
+                        {processing && <Button color="error" variant="outlined" startIcon={<CancelIcon/>} onClick={cancelAll} sx={{flex: "0 0 auto"}}>{t("hash.cancelAll")}</Button>}
+                        <DownloadButton label={t("hash.exportJson")} onDownload={() => downloadText("hashes.json", JSON.stringify(exportRows(), null, 2))}/>
+                        <DownloadButton label={t("hash.exportCsv")} onDownload={() => downloadText("hashes.csv", exportCsv())}/>
+                    </Stack>
+                )}
+                {processing && <LinearProgress aria-label={t("hash.hashAll")}/>}
+                {!!jobs.length && <Stack spacing={1}>
                     {jobs.map(job => (
-                        <Paper key={job.taskId} variant="outlined" sx={{p: 2}}>
+                        <Paper key={job.taskId} variant="outlined" sx={{p: {xs: 1.5, sm: 2}}}>
                             <Stack direction="row" spacing={1} sx={{alignItems: "center", flexWrap: "wrap"}} useFlexGap>
                                 <Box sx={{flex: "1 1 200px", minWidth: 0}}>
-                                    <Typography noWrap>{job.file.name}</Typography>
-                                    <Typography variant="body2" color={job.error ? "error" : resultForHash(job) ? "text.primary" : "text.secondary"} sx={{wordBreak: "break-all", whiteSpace: "pre-line"}}>
+                                    <Typography variant="subtitle2" sx={{overflowWrap: "anywhere"}}><bdi>{job.file.name}</bdi></Typography>
+                                    <Typography variant="caption" color="textSecondary">{fileSize.format(job.file.size)}</Typography>
+                                    <Typography variant="body2" color={job.error ? "error" : resultForHash(job) ? "textPrimary" : "textSecondary"} dir="auto" sx={{overflowWrap: "anywhere", whiteSpace: "pre-line", fontFamily: resultForHash(job) ? "monospace" : undefined}}>
                                         {job.error || resultForHash(job) || t(`hash.status.${job.status ?? "pending"}`)}
                                     </Typography>
                                     {job.status === "processing" && (
-                                        <LinearProgress variant="determinate" value={Math.round((job.progress ?? 0) * 100)} sx={{mt: 1}}/>
+                                        <LinearProgress aria-label={job.file.name} variant="determinate" value={Math.round((job.progress ?? 0) * 100)} sx={{mt: 1}}/>
                                     )}
                                 </Box>
-                                <CopyButton label={t("hash.copyHash")} disabled={!resultForHash(job)} onCopy={() => copyText(resultForHash(job))}/>
+                                {resultForHash(job) && <CopyButton label={t("hash.copyHash")} onCopy={() => copyText(resultForHash(job))}/>}
                                 {(job.status === "pending" || job.status === "processing") && (
                                     <Tooltip title={t("hash.cancel")}>
-                                        <IconButton onClick={() => cancelJob(job.taskId)}>
+                                        <IconButton aria-label={t("hash.cancel") + " " + job.file.name} onClick={() => cancelJob(job.taskId)}>
                                             <CancelIcon/>
                                         </IconButton>
                                     </Tooltip>
                                 )}
                                 <Tooltip title={t("hash.remove")}>
-                                    <IconButton onClick={() => removeJob(job.taskId)}>
+                                    <IconButton aria-label={t("hash.remove") + " " + job.file.name} onClick={() => removeJob(job.taskId)}>
                                         <DeleteIcon/>
                                     </IconButton>
                                 </Tooltip>
                             </Stack>
                         </Paper>
                     ))}
-                </Stack>
+                </Stack>}
             </Stack>
         </ToolSurface>
     );

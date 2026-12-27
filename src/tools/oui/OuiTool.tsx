@@ -49,8 +49,8 @@ const OuiTool = () => {
             setEntryCount(Object.keys(result.entries).length);
             setFetchedAt(result.fetchedAt);
             setStale(result.stale);
-        } catch (err) {
-            setError(err instanceof Error ? err.message : t("oui.loadFailed"));
+        } catch {
+            setError(t("oui.loadFailed"));
         } finally {
             setLoading(false);
         }
@@ -76,7 +76,7 @@ const OuiTool = () => {
                 <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                     {loading ? (
                         <>
-                            <CircularProgress size={16} />
+                            <CircularProgress size={16} aria-label={t("oui.loading")}/>
                             <Typography variant="body2" color="textSecondary">{t("oui.loading")}</Typography>
                         </>
                     ) : (
@@ -85,9 +85,9 @@ const OuiTool = () => {
                             {fetchedAt && ` · ${t("oui.updatedAt", {date: new Date(fetchedAt).toLocaleString()})}`}
                         </Typography>
                     )}
-                    <Tooltip title={t("oui.refreshNow")}>
+                    <Tooltip describeChild title={t("oui.refreshNow")}>
                         <span>
-                            <IconButton size="small" onClick={() => load(true)} disabled={loading}>
+                            <IconButton aria-label={t("oui.refreshNow")} onClick={() => load(true)} disabled={loading}>
                                 <RefreshIcon fontSize="small" />
                             </IconButton>
                         </span>

@@ -120,8 +120,10 @@ const CidrTool = () => {
                         />
                     </Stack>
                     {maskBinary && (
-                        <Typography variant="body2" sx={{ fontFamily: "monospace", color: "text.secondary" }}>
-                            {maskBinary}
+                        <Typography variant="body2" dir="ltr" sx={{ fontFamily: "monospace", color: "text.secondary", overflowWrap: "anywhere" }}>
+                            {maskBinary.split(".").map((octet, index) => (
+                                <span key={index}>{index > 0 && <>.<wbr/></>}{octet}</span>
+                            ))}
                         </Typography>
                     )}
                 </Stack>

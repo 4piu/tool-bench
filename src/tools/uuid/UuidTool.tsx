@@ -63,8 +63,8 @@ const UuidTool = () => {
         <ToolSurface>
             <Stack spacing={{xs: 1.5, sm: 2}}>
                 <FormControl>
-                    <InputLabel>{t("uuid.version")}</InputLabel>
-                    <Select value={version} label={t("uuid.version")} onChange={(event: SelectChangeEvent) => setVersion(event.target.value as UuidVersion)}>
+                    <InputLabel id="uuid-version-label">{t("uuid.version")}</InputLabel>
+                    <Select labelId="uuid-version-label" value={version} label={t("uuid.version")} onChange={(event: SelectChangeEvent) => setVersion(event.target.value as UuidVersion)}>
                         <MenuItem value="v1">{t("uuid.versionOption.v1")}</MenuItem>
                         <MenuItem value="v3">{t("uuid.versionOption.v3")}</MenuItem>
                         <MenuItem value="v4">{t("uuid.versionOption.v4")}</MenuItem>
@@ -86,8 +86,8 @@ const UuidTool = () => {
                         <TextField label={t("uuid.name")} value={name} onChange={event => setName(event.target.value)}
                                    placeholder="example.com" slotProps={{inputLabel: {shrink: true}}}/>
                         <FormControl>
-                            <InputLabel>{t("uuid.namespacePreset")}</InputLabel>
-                            <Select value={namespace} label={t("uuid.namespacePreset")} onChange={(event: SelectChangeEvent) => setNamespace(event.target.value)}>
+                            <InputLabel id="uuid-namespacePreset-label">{t("uuid.namespacePreset")}</InputLabel>
+                            <Select labelId="uuid-namespacePreset-label" value={namespace} label={t("uuid.namespacePreset")} onChange={(event: SelectChangeEvent) => setNamespace(event.target.value)}>
                                 {Object.entries(namespacePresets).map(([label, value]) => <MenuItem key={label} value={value}>{label}</MenuItem>)}
                             </Select>
                         </FormControl>
@@ -101,8 +101,8 @@ const UuidTool = () => {
                     </>
                 )}
                 <FormControl>
-                    <InputLabel>{t("uuid.output")}</InputLabel>
-                    <Select value={outputMode} label={t("uuid.output")} onChange={(event: SelectChangeEvent) => setOutputMode(event.target.value as OutputMode)}>
+                    <InputLabel id="uuid-output-label">{t("uuid.output")}</InputLabel>
+                    <Select labelId="uuid-output-label" value={outputMode} label={t("uuid.output")} onChange={(event: SelectChangeEvent) => setOutputMode(event.target.value as OutputMode)}>
                         <MenuItem value="lines">{t("uuid.outputOption.lines")}</MenuItem>
                         <MenuItem value="json">{t("uuid.outputOption.json")}</MenuItem>
                         <MenuItem value="csv">{t("uuid.outputOption.csv")}</MenuItem>
@@ -113,7 +113,8 @@ const UuidTool = () => {
                     onCopy={() => copyText(output)}
                     onDownload={() => downloadText(`UUID-${uuids.length}.txt`, output)}
                 />
-                <TextField value={output} multiline minRows={10} fullWidth slotProps={{htmlInput: {readOnly: true}}}/>
+                <TextField label={t("uuid.output")} value={output} multiline minRows={4} maxRows={12} fullWidth
+                           slotProps={{htmlInput: {readOnly: true, dir: "ltr"}, input: {sx: {fontFamily: "monospace", fontSize: 14}}}}/>
             </Stack>
         </ToolSurface>
     );
