@@ -5,10 +5,12 @@ import {
     chain,
     checkKey,
     defaults,
+    findAuthority,
     importCA,
     inspectChain,
     isCA,
     issue,
+    issuerChain,
     matches,
     request,
 } from "../src/tools/certificates/pki";
@@ -53,6 +55,25 @@ test("a self-signed site signs itself and cannot issue other certificates", asyn
     expect(site.cert.issuer.isEqual(site.cert.subject)).toBe(true);
     expect(await site.cert.verify(site.cert)).toBe(true);
     await expect(issue(form, false, site)).rejects.toThrow();
+});
+
+test("issued certificates retain only public issuers and match the exact CA on reimport", async () => {
+    const rootForm = {...defaults, name: "Root"};
+    const root = await issue(rootForm, true);
+    const other = await issue(rootForm, true);
+    const intermediate = await issue({...defaults, name: "Intermediate"}, true, root);
+    const form = {...defaults, names: "app.example.test"};
+    const site = await issue(form, false, intermediate);
+    expect(site.parent).not.toHaveProperty("key");
+    expect(site.parent.parent).not.toHaveProperty("key");
+    expect(issuerChain(site)).toEqual([intermediate.cert, root.cert]);
+    expect(chain(site)).toEqual([site.cert, intermediate.cert]);
+    await expect(issue(form, false, site.parent)).rejects.toThrow("issuerError");
+    expect(findAuthority(intermediate.parent, [other])).toBeUndefined();
+    const imported = await importCA(certificate(root.cert), {
+        ...defaults, privateKey: await formatKey(root.key, "PEM", "test"), password: "test",
+    });
+    expect(findAuthority(intermediate.parent, [other, imported])).toBe(imported);
 });
 
 test("protected CA import, path limits, CSR issuance and host matching", async () => {

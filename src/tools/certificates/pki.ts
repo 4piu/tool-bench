@@ -3,7 +3,8 @@ import * as a from "asn1js";
 import ip from "ipaddr.js";
 import {binary, der, generate, parseKey, pem, protectedKey, publicOf, spki, utf, hex} from "../../lib/crypto/keys";
 
-export type Entry = {cert: p.Certificate; key?: CryptoKey; parent?: Entry};
+type CertificateLink = {cert: p.Certificate; parent?: CertificateLink};
+export type Entry = CertificateLink & {key?: CryptoKey};
 export type Form = {
     name: string;
     org: string;
@@ -34,6 +35,14 @@ export const subject = (dn: p.RelativeDistinguishedNames) =>
     dn.typesAndValues.map((v) => v.value.valueBlock.value).join(", ");
 export const extension = (c: p.Certificate, id: string) => c.extensions?.find((e) => e.extnID === id)?.parsedValue;
 export const isCA = (c: p.Certificate) => !!extension(c, "2.5.29.19")?.cA;
+
+// Match the exact certificate after reimport. Different CAs can share a subject.
+export function findAuthority(link: CertificateLink, authorities: Entry[]) {
+    const current = authorities.find((e) => e.cert === link.cert);
+    if (current) return current;
+    const pem = certificate(link.cert);
+    return authorities.find((e) => certificate(e.cert) === pem);
+}
 // Inspect issuer links in the order supplied. No system trust store is involved.
 export async function inspectChain(text: string, issuer: string): Promise<Entry> {
     const split = (s: string) => s.match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/g) ?? [s];
@@ -180,6 +189,7 @@ function checkIssuer(cert: p.Certificate, intermediate: boolean) {
         throw Error("issuerError");
 }
 export async function issue(f: Form, ca: boolean, parent?: Entry, reuse?: CryptoKey): Promise<Entry> {
+    if (parent && !parent.key) throw Error("issuerError");
     if (parent) checkIssuer(parent.cert, ca);
     if (!Number.isInteger(f.days) || f.days < 1 || f.days > 36500) throw Error();
     const serial = crypto.getRandomValues(new Uint8Array(16));
@@ -227,17 +237,21 @@ export async function issue(f: Form, ca: boolean, parent?: Entry, reuse?: Crypto
             ext("2.5.29.37", new p.ExtKeyUsage({keyPurposes: purposes.map((n) => "1.3.6.1.5.5.7.3." + n)}).toSchema()),
         );
     }
-    await cert.sign(parent?.key ?? key, "SHA-256");
+    await cert.sign(parent ? parent.key : key, "SHA-256");
     const result = readCert(certificate(cert));
     if (!(await result.verify(parent?.cert ?? result))) throw Error();
-    return {cert: result, key, parent};
+    // Issued certificates retain public chain data only. The CA owns its signing key.
+    return {cert: result, key, parent: parent && {cert: parent.cert, parent: parent.parent}};
 }
-export function chain(entry: Entry) {
-    const list = [entry.cert];
+export function issuerChain(entry: Entry) {
+    const list: p.Certificate[] = [];
     for (let current = entry.parent; current; current = current.parent) {
-        if (!current.cert.subject.isEqual(current.cert.issuer)) list.push(current.cert);
+        list.push(current.cert);
     }
     return list;
+}
+export function chain(entry: Entry) {
+    return [entry.cert, ...issuerChain(entry).filter((c) => !c.subject.isEqual(c.issuer))];
 }
 export async function pfx(entry: Entry, password: string) {
     const id = new p.Attribute({

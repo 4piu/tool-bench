@@ -56,9 +56,11 @@ import {
     checkKey,
     defaults,
     extension,
+    findAuthority,
     importCA,
     isCA,
     issue,
+    issuerChain,
     matches,
     namesOf,
     pfx,
@@ -220,6 +222,15 @@ function Details({entry}: {entry: Entry}) {
                 <Button variant="outlined" startIcon={<Download />} onClick={() => downloadText("fullchain.pem", full)}>
                     fullchain.pem
                 </Button>
+                {entry.parent && (
+                    <Button
+                        variant="outlined"
+                        startIcon={<Download />}
+                        onClick={() => downloadText("ca-chain.pem", issuerChain(entry).map(certificate).join(""))}
+                    >
+                        ca-chain.pem
+                    </Button>
+                )}
             </Row>
             {entry.key && (
                 <>
@@ -300,7 +311,12 @@ function Editor({
     save: (e: Entry) => void;
 }) {
     const ca = mode === "createCA" || mode === "importCA";
-    const [parent, setParent] = useState(previous?.parent);
+    // Keep an unavailable issuer distinct from an intentional self-signing choice.
+    const [signer, setSigner] = useState<Entry | "unavailable" | undefined>(() =>
+        previous?.parent ? findAuthority(previous.parent, authorities) ?? "unavailable" : undefined,
+    );
+    const unavailable = signer === "unavailable";
+    const parent = unavailable ? undefined : signer;
     const issuers = authorities.filter((e) =>
         valid(e.cert) && (!ca || extension(e.cert, "2.5.29.19")?.pathLenConstraint !== 0),
     );
@@ -383,7 +399,7 @@ function Editor({
                 days: f.days === before.days ? after.days : f.days,
             }));
         }
-        setParent(next);
+        setSigner(next);
     };
     const [exportPass, setExportPass] = useState("");
     const pending = useKeyStatus();
@@ -434,9 +450,9 @@ function Editor({
                     select
                     size="small"
                     label={l("issuer")}
-                    value={authorities.indexOf(parent)}
-                    disabled={task.busy || (!issuers.length && !parent)}
-                    helperText={!ca && !parent ? l("selfHelp") : undefined}
+                    value={unavailable ? "" : authorities.indexOf(parent)}
+                    disabled={task.busy || (!issuers.length && !signer)}
+                    helperText={unavailable ? l("issuerMissing") : !ca && !parent ? l("selfHelp") : undefined}
                     onChange={(event) => changeIssuer(authorities[Number(event.target.value)])}
                 >
                     <MenuItem value={-1}>{l(ca ? "rootIssuer" : "standalone")}</MenuItem>
@@ -508,6 +524,7 @@ function Editor({
                     startIcon={mode === "importCA" ? <UploadFile /> : <Add />}
                     disabled={
                         task.busy ||
+                        unavailable ||
                         (parent && !issuers.includes(parent)) ||
                         (mode === "importCA" && !text) ||
                         (source === "existing" && !form.privateKey) ||
@@ -519,7 +536,7 @@ function Editor({
                 >
                     {mode === "CSR" ? l("generate") + " CSR" :
                         mode === "createCA" ? l(parent ? "intermediate" : "root") :
-                        mode === "signCert" ? l(parent ? "issue" : "self") : l(mode)}
+                        mode === "signCert" && !unavailable ? l(parent ? "issue" : "self") : l(mode)}
                 </Button>
             </Row>
         </Stack>
@@ -640,7 +657,7 @@ export default function CertificatesTool() {
     };
     const pending = useKeyStatus();
     const remove = (entry: Entry) => {
-        if (entries.some((e) => e.parent === entry) || !confirm(l("discard"))) return;
+        if (!confirm(l(isCA(entry.cert) ? "removeCA" : "discard"))) return;
         const remaining = entries.filter((e) => e !== entry);
         if (!remaining.some((e) => e.key === entry.key)) pending.release(entry.key);
         setEntries(remaining);
@@ -648,8 +665,10 @@ export default function CertificatesTool() {
     };
     const card = (entry: Entry) => {
         const ca = isCA(entry.cert);
-        const locked = entries.some((e) => e.parent === entry);
-        const signer = entry.parent ? authorityLabel(entry.parent, authorities) : ca ? undefined : l("standalone");
+        const issuer = entry.parent && findAuthority(entry.parent, authorities);
+        const signer = issuer ? authorityLabel(issuer, authorities)
+            : entry.parent ? subject(entry.parent.cert.subject)
+            : ca ? undefined : l("standalone");
         const name = ca ? authorityLabel(entry, authorities) : subject(entry.cert.subject) || namesOf(entry.cert)[0];
         return (
             <Paper
@@ -681,17 +700,10 @@ export default function CertificatesTool() {
                         title={ca ? l("downloadCA") : undefined}
                         onDownload={() => downloadText(certificateFileName(entry.cert) + ".crt", certificate(entry.cert))}
                     />
-                    <Tooltip title={l(locked ? "removeChildren" : "remove")}>
-                        <span>
-                            <IconButton
-                                aria-label={l(locked ? "removeChildren" : "remove")}
-                                color="error"
-                                disabled={locked}
-                                onClick={() => remove(entry)}
-                            >
-                                <DeleteOutline fontSize="small" />
-                            </IconButton>
-                        </span>
+                    <Tooltip title={l("remove")}>
+                        <IconButton aria-label={l("remove")} color="error" onClick={() => remove(entry)}>
+                            <DeleteOutline fontSize="small" />
+                        </IconButton>
                     </Tooltip>
                 </Stack>
             </Paper>
