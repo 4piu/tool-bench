@@ -31,6 +31,7 @@ import {useTranslation} from "react-i18next";
 import {supportedLanguages} from "./lib/i18n";
 import {findTool, tools} from "./tools/registry";
 import type {ToolId} from "./tools/types";
+import {PendingKeyProvider} from "./tools/shared/PendingKeys";
 import {useLanguageMode, type LanguageMode} from "./lib/language";
 import {useThemeMode, type ThemeMode} from "./lib/theme";
 
@@ -334,6 +335,7 @@ const App = () => {
     const {t} = useTranslation();
     const [activeTool, setActiveTool] = React.useState<ToolId | "home">(() => toolFromHash());
     const selectedTool = findTool(activeTool);
+    const hasUnsavedKeys = React.useRef(false);
     const title = selectedTool ? t(selectedTool.titleKey) : "ToolBench";
     const ActiveComponent = React.useMemo(
         () => selectedTool ? React.lazy(selectedTool.loader) : null,
@@ -344,11 +346,16 @@ const App = () => {
         document.title = title;
     }, [title]);
 
+    const handleHashChange = React.useEffectEvent(() => {
+        const next = toolFromHash();
+        if (next !== activeTool && hasUnsavedKeys.current && !window.confirm(t("security.leave"))) {
+            window.history.replaceState(window.history.state, "", "#/" + activeTool);
+            return;
+        }
+        if (/^#\/?sound$/.test(window.location.hash)) window.history.replaceState(window.history.state, "", "#/tone-generator");
+        setActiveTool(next);
+    });
     React.useEffect(() => {
-        const handleHashChange = () => {
-            if (/^#\/?sound$/.test(window.location.hash)) window.history.replaceState(window.history.state, "", "#/tone-generator");
-            setActiveTool(toolFromHash());
-        };
         handleHashChange();
         window.addEventListener("hashchange", handleHashChange);
         return () => window.removeEventListener("hashchange", handleHashChange);
@@ -356,7 +363,6 @@ const App = () => {
 
     const selectTool = (toolId: ToolId | "home") => {
         window.location.hash = toolId === "home" ? "" : `/${toolId}`;
-        setActiveTool(toolId);
     };
 
     return (
@@ -389,7 +395,9 @@ const App = () => {
                     <Home onSelectTool={selectTool}/>
                 ) : (
                     <React.Suspense fallback={<LoadingTool/>}>
-                        <ActiveComponent/>
+                        <PendingKeyProvider key={activeTool} guard={hasUnsavedKeys}>
+                            <ActiveComponent/>
+                        </PendingKeyProvider>
                     </React.Suspense>
                 )}
             </Box>

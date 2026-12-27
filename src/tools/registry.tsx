@@ -7,6 +7,8 @@ import FingerprintIcon from "@mui/icons-material/Fingerprint";
 import GpsFixedIcon from "@mui/icons-material/GpsFixed";
 import GraphicEqIcon from "@mui/icons-material/GraphicEq";
 import KeyIcon from "@mui/icons-material/Key";
+import VpnKeyOutlinedIcon from "@mui/icons-material/VpnKeyOutlined";
+import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOutlined";
 import LanIcon from "@mui/icons-material/Lan";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import QrCodeIcon from "@mui/icons-material/QrCode";
@@ -36,6 +38,20 @@ export const tools: ToolDefinition[] = [
         descriptionKey: "tools.password.description",
         icon: <KeyIcon/>,
         loader: () => import("./password/PasswordTool")
+    },
+    {
+        id: "crypto",
+        titleKey: "tools.crypto.title",
+        descriptionKey: "tools.crypto.description",
+        icon: <VpnKeyOutlinedIcon/>,
+        loader: () => import("./crypto/CryptoTool")
+    },
+    {
+        id: "certificates",
+        titleKey: "tools.certificates.title",
+        descriptionKey: "tools.certificates.description",
+        icon: <WorkspacePremiumOutlinedIcon/>,
+        loader: () => import("./certificates/CertificatesTool")
     },
     {
         id: "base64",

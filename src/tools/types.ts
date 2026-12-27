@@ -3,6 +3,8 @@ import type React from "react";
 export type ToolId =
     | "uuid"
     | "password"
+    | "crypto"
+    | "certificates"
     | "base64"
     | "unicode"
     | "json"
