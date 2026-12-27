@@ -22,8 +22,8 @@ export const ActionRow = ({onRefresh, onCopy, onDownload}: {
     const {t} = useTranslation();
 
     return (
-        <Stack direction={{xs: "column", sm: "row"}} spacing={1}>
-            <Button variant="contained" startIcon={<RefreshIcon/>} onClick={onRefresh}>{t("toolScaffold.generate")}</Button>
+        <Stack direction="row" spacing={1} useFlexGap sx={{flexWrap: "wrap", "& > button": {flex: {xs: "1 1 auto", sm: "0 0 auto"}}}}>
+            <Button variant="contained" sx={{width: {xs: "100%", sm: "auto"}}} startIcon={<RefreshIcon/>} onClick={onRefresh}>{t("toolScaffold.generate")}</Button>
             <CopyButton onCopy={onCopy}/>
             <DownloadButton onDownload={onDownload}/>
         </Stack>
@@ -45,8 +45,11 @@ export const CopyButton = ({onCopy, disabled = false, label}: {
     };
 
     return (
-        <Button startIcon={copied ? <DoneIcon/> : <ContentCopyIcon/>} onClick={handleCopy} disabled={disabled}>
-            {copied ? t("toolScaffold.copied") : label ?? t("toolScaffold.copy")}
+        <Button variant="outlined" startIcon={copied ? <DoneIcon/> : <ContentCopyIcon/>} onClick={handleCopy} disabled={disabled}>
+            <Box component="span" sx={{display: "grid"}}>
+                <Box component="span" sx={{gridArea: "1 / 1", visibility: copied ? "hidden" : "visible"}}>{label ?? t("toolScaffold.copy")}</Box>
+                <Box component="span" role="status" sx={{gridArea: "1 / 1", visibility: copied ? "visible" : "hidden"}}>{t("toolScaffold.copied")}</Box>
+            </Box>
         </Button>
     );
 };
@@ -59,14 +62,14 @@ export const DownloadButton = ({onDownload, disabled = false, label}: {
     const {t} = useTranslation();
 
     return (
-        <Button startIcon={<DownloadIcon/>} onClick={onDownload} disabled={disabled}>
+        <Button variant="outlined" startIcon={<DownloadIcon/>} onClick={onDownload} disabled={disabled}>
             {label ?? t("toolScaffold.download")}
         </Button>
     );
 };
 
 export const FieldLabelRow = ({label, children}: { label: string; children: React.ReactNode }) => (
-    <Stack direction="row" spacing={0.5} sx={{alignItems: "center", justifyContent: "space-between", mb: 0.5}}>
+    <Stack direction="row" spacing={0.5} useFlexGap sx={{alignItems: "center", flexWrap: "wrap", justifyContent: "space-between", mb: 0.5}}>
         <Typography variant="subtitle2" color="textSecondary">{label}</Typography>
         <Stack direction="row" spacing={0.25}>{children}</Stack>
     </Stack>
@@ -89,7 +92,7 @@ export const CopyIconButton = ({onCopy, disabled = false, title}: {
     return (
         <Tooltip title={copied ? t("toolScaffold.copied") : title ?? t("toolScaffold.copy")}>
             <span>
-                <IconButton size="small" onClick={handleCopy} disabled={disabled}>
+                <IconButton aria-label={title ?? t("toolScaffold.copy")} onClick={handleCopy} disabled={disabled}>
                     {copied ? <DoneIcon fontSize="small"/> : <ContentCopyIcon fontSize="small"/>}
                 </IconButton>
             </span>
@@ -107,7 +110,7 @@ export const DownloadIconButton = ({onDownload, disabled = false, title}: {
     return (
         <Tooltip title={title ?? t("toolScaffold.download")}>
             <span>
-                <IconButton size="small" onClick={onDownload} disabled={disabled}>
+                <IconButton aria-label={title ?? t("toolScaffold.download")} onClick={onDownload} disabled={disabled}>
                     <DownloadIcon fontSize="small"/>
                 </IconButton>
             </span>

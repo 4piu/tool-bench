@@ -55,7 +55,7 @@ const LoadingTool = () => {
 
     return (
         <Container maxWidth="md" sx={{py: 6, textAlign: "center"}}>
-            <CircularProgress/>
+            <CircularProgress aria-label={t("app.loadingTool")}/>
             <Typography sx={{mt: 2}} color="textSecondary">{t("app.loadingTool")}</Typography>
         </Container>
     );
@@ -81,7 +81,7 @@ const ThemeToggle = () => {
     return (
         <IconButton
             color="inherit"
-            aria-label={`${label}. Click to change.`}
+            aria-label={label}
             title={label}
             onClick={() => setMode(NEXT_THEME_MODE[mode])}
         >

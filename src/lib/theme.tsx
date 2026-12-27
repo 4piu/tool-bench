@@ -49,6 +49,7 @@ export const ThemeModeProvider = ({children}: { children: React.ReactNode }) => 
                 background: {default: "#111418", paper: "#1b2027"},
                 text: {secondary: "#a4afbe"}
             } : {
+                primary: {main: "#125da6"},
                 background: {default: "#f4f6f9", paper: "#ffffff"},
                 text: {secondary: "#606c7d"}
             })
@@ -57,13 +58,23 @@ export const ThemeModeProvider = ({children}: { children: React.ReactNode }) => 
         components: {
             MuiButton: {
                 defaultProps: {disableElevation: true},
-                styleOverrides: {root: {textTransform: "none"}}
+                styleOverrides: {root: {textTransform: "none", minHeight: 40, "@media (pointer: coarse)": {minHeight: 44}}}
+            },
+            MuiOutlinedInput: {
+                styleOverrides: {notchedOutline: {borderColor: resolvedMode === "dark" ? "#8291a3" : "#788595"}}
+            },
+            MuiIconButton: {
+                styleOverrides: {root: {"@media (pointer: coarse)": {minWidth: 40, minHeight: 40}}}
             },
             MuiTab: {styleOverrides: {root: {textTransform: "none"}}},
             MuiButtonBase: {
                 styleOverrides: {
                     root: ({theme}) => ({
-                        "&.Mui-focusVisible": {outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: -2}
+                        "&.Mui-focusVisible": {
+                            outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: 2,
+                            boxShadow: `0 0 0 2px ${theme.palette.background.paper}`
+                        },
+                        "&.MuiCardActionArea-root.Mui-focusVisible, &.MuiTab-root.Mui-focusVisible": {outlineOffset: -3}
                     })
                 }
             }
