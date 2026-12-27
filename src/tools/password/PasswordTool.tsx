@@ -152,8 +152,8 @@ const PasswordTool = () => {
         <ToolSurface>
             <Stack spacing={{xs: 1.5, sm: 3}}>
                 <FormControl>
-                    <InputLabel>{t("password.mode.label")}</InputLabel>
-                    <Select value={mode} label={t("password.mode.label")} onChange={(event: SelectChangeEvent) => setMode(event.target.value as GenerationMode)}>
+                    <InputLabel id="password-mode-label">{t("password.mode.label")}</InputLabel>
+                    <Select labelId="password-mode-label" value={mode} label={t("password.mode.label")} onChange={(event: SelectChangeEvent) => setMode(event.target.value as GenerationMode)}>
                         <MenuItem value="password">{t("password.mode.password")}</MenuItem>
                         <MenuItem value="passphrase">{t("password.mode.passphrase")}</MenuItem>
                     </Select>
@@ -161,14 +161,14 @@ const PasswordTool = () => {
                 {mode === "password" ? (
                     <>
                         <Box>
-                            <Typography gutterBottom>{t("password.length", {length})}</Typography>
-                            <Slider value={length} min={6} max={128} onChange={(_, value) => setLength(value as number)}/>
+                            <Typography id="password-length-label" gutterBottom>{t("password.length", {length})}</Typography>
+                            <Slider aria-labelledby="password-length-label" value={length} min={6} max={128} onChange={(_, value) => setLength(value as number)}/>
                         </Box>
-                        <FormGroup>
+                        <FormGroup sx={{display: "grid", gridTemplateColumns: "minmax(0, 1fr)", rowGap: 1.5}}>
                             {classConfig.map(cls => (
-                                <Stack key={cls.key} direction="row" spacing={2} sx={{alignItems: "center"}}>
+                                <Box key={cls.key} sx={{display: "grid", gridTemplateColumns: "minmax(0, 1fr) min(48%, 136px)", columnGap: 1, alignItems: "center", minHeight: 42}}>
                                     <FormControlLabel
-                                        sx={{flex: 1}}
+                                        sx={{mr: 0, overflowWrap: "anywhere"}}
                                         control={<Checkbox checked={cls.enabled} onChange={event => {
                                             if (cls.key === "upper") setUpper(event.target.checked);
                                             if (cls.key === "lower") setLower(event.target.checked);
@@ -183,12 +183,12 @@ const PasswordTool = () => {
                                             type="number"
                                             size="small"
                                             value={cls.min}
-                                            sx={{width: 110}}
-                                            slotProps={{htmlInput: {min: 1, max: 10}}}
+                                            fullWidth
+                                            slotProps={{htmlInput: {min: 1, max: 10, "aria-label": t(`password.class.${cls.key}`) + " " + t("password.minCount")}}}
                                             onChange={event => cls.setMin(Math.max(1, Math.min(10, Number(event.target.value) || 1)))}
                                         />
                                     )}
-                                </Stack>
+                                </Box>
                             ))}
                             <FormControlLabel control={<Switch checked={avoidConfusing} onChange={event => setAvoidConfusing(event.target.checked)}/>} label={t("password.avoidConfusing")}/>
                             <FormControlLabel control={<Switch checked={noRepeatConsecutive} onChange={event => setNoRepeatConsecutive(event.target.checked)}/>} label={t("password.avoidRepeat")}/>
@@ -212,8 +212,8 @@ const PasswordTool = () => {
                 ) : (
                     <>
                         <Box>
-                            <Typography gutterBottom>{t("password.words", {count: wordCount})}</Typography>
-                            <Slider value={wordCount} min={3} max={10} step={1} onChange={(_, value) => setWordCount(value as number)}/>
+                            <Typography id="password-words-label" gutterBottom>{t("password.words", {count: wordCount})}</Typography>
+                            <Slider aria-labelledby="password-words-label" value={wordCount} min={3} max={10} step={1} onChange={(_, value) => setWordCount(value as number)}/>
                         </Box>
                         <TextField label={t("password.separator")} value={separator} onChange={event => setSeparator(event.target.value)}/>
                         <FormGroup>
