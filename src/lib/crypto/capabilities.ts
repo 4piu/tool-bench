@@ -1,6 +1,6 @@
 import {formatKey, generate, importNativePqc, parseKey, publicOf, signature} from "./keys";
-import {NobleKey} from "./noble";
-import {decapsulate, encapsulate, isKem, pqcNames} from "./pqc";
+import {NobleKey, normalizeDsaKey} from "./noble";
+import {decapsulate, encapsulate, isDsa, isKem, pqcNames} from "./pqc";
 
 // Test the complete workflow. Some engines accept a name but lack key derivation
 // or one of the import/export formats. Cache only provider names.
@@ -35,10 +35,14 @@ async function detect(name: string): Promise<Provider | undefined> {
     if (pqcNames.includes(name) && await probeAlgorithm(name, "javascript")) return "javascript";
 }
 
-let detected: Promise<Providers>;
-export function supportedAlgorithms() {
-    const names = ["Ed25519", "X25519", ...pqcNames];
-    return detected ??= Promise.all(names.map(detect)).then((results) => {
+const detected = new Map<string, Promise<Provider | undefined>>();
+function providerFor(name: string) {
+    if (!detected.has(name)) detected.set(name, detect(name));
+    return detected.get(name);
+}
+
+export function supportedAlgorithms(names = ["Ed25519", "X25519", ...pqcNames]) {
+    return Promise.all(names.map(providerFor)).then((results) => {
         const providers: Providers = new Map();
         results.forEach((provider, i) => {
             if (provider) providers.set(names[i], provider);
@@ -49,15 +53,16 @@ export function supportedAlgorithms() {
 
 export async function generateSuiteKey(name: string) {
     if (!pqcNames.includes(name)) return generate(name);
-    const provider = (await supportedAlgorithms()).get(name);
+    const provider = await providerFor(name);
     if (!provider) throw Error("unsupportedKey");
     return provider === "native" ? generate(name) : NobleKey.generate(name);
 }
 
 export async function readSuiteKey(input: string, password = "") {
     return parseKey(input, password, async (name, priv, bytes) => {
-        const provider = (await supportedAlgorithms()).get(name);
+        const provider = await providerFor(name);
         if (!provider) throw Error("unsupportedKey");
-        return provider === "native" ? importNativePqc(name, priv, bytes) : NobleKey.import(name, priv, bytes);
+        const der = priv && isDsa(name) ? await normalizeDsaKey(name, bytes) : bytes;
+        return provider === "native" ? importNativePqc(name, priv, der) : NobleKey.import(name, priv, der);
     });
 }

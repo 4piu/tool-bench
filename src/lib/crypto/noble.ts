@@ -33,6 +33,36 @@ function encode(name: string, privateKey: boolean, bytes: Bytes) {
     ]}).toBER(false);
 }
 
+// OpenSSL's default ML-DSA PKCS#8 representation contains both the seed and
+// expanded key. Validate their consistency before converting to seed-only DER.
+export async function normalizeDsaKey(name: string, der: Bytes) {
+    const outer = a.fromBER(der);
+    if (outer.offset !== der.length || !(outer.result instanceof a.Sequence)) throw Error();
+    const [version, id, payload] = outer.result.valueBlock.value;
+    if (!(payload instanceof a.OctetString)) throw Error();
+    const data = payload.getValue();
+    const inner = a.fromBER(data);
+    if (!(inner.result instanceof a.Sequence)) return der;
+    const [seed, expanded] = inner.result.valueBlock.value;
+    if (
+        !(version instanceof a.Integer) || version.valueBlock.valueDec !== 0 ||
+        !(id instanceof a.Sequence) || id.valueBlock.value.length !== 1 ||
+        outer.result.valueBlock.value.length !== 3 || inner.offset !== data.byteLength ||
+        inner.result.valueBlock.value.length !== 2 ||
+        !(seed instanceof a.OctetString) || !(expanded instanceof a.OctetString)
+    ) throw Error();
+    const impl = await implementation(name);
+    const bytes = new Uint8Array(seed.getValue());
+    const {equalBytes} = await import("@noble/post-quantum/utils.js");
+    const {secretKey} = impl.keygen(bytes);
+    try {
+        if (!equalBytes(secretKey, new Uint8Array(expanded.getValue()))) throw Error("mismatch");
+        return new Uint8Array(encode(name, true, bytes));
+    } finally {
+        secretKey.fill(0);
+    }
+}
+
 export class NobleKey {
     readonly algorithm: {name: string};
     readonly type: "private" | "public";
