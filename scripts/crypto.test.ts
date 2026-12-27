@@ -7,6 +7,7 @@ import {
     defaults,
     importCA,
     inspectChain,
+    isCA,
     issue,
     matches,
     request,
@@ -43,6 +44,16 @@ for (const name of ["P-256", "P-384", "P-521", "RSA 2048", "Ed25519", "X25519"])
         }
     });
 }
+
+test("a self-signed site signs itself and cannot issue other certificates", async () => {
+    const form = {...defaults, name: "app.example.test", names: "app.example.test"};
+    const site = await issue(form, false);
+    expect(site.parent).toBeUndefined();
+    expect(isCA(site.cert)).toBe(false);
+    expect(site.cert.issuer.isEqual(site.cert.subject)).toBe(true);
+    expect(await site.cert.verify(site.cert)).toBe(true);
+    await expect(issue(form, false, site)).rejects.toThrow();
+});
 
 test("protected CA import, path limits, CSR issuance and host matching", async () => {
     const root = await issue({...defaults, name: "Root"}, true);

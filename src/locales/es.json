@@ -416,7 +416,6 @@
     "invisible": "Invisible"
   },
   "security": {
-    "actions": "Acciones",
     "validity": "Vigencia",
     "extensions": "Detalles X.509",
     "checks": "Comprobaciones opcionales",
@@ -489,7 +488,11 @@
     "csrNames": "Solo se emitirán los nombres indicados arriba. Se omiten las extensiones CSR.",
     "host": "Host o IP (opcional)",
     "manage": "Certificados",
-    "self": "Sitio autofirmado",
+    "authorities": "CA",
+    "standalone": "Autofirmados",
+    "self": "Crear certificado autofirmado",
+    "selfHelp": "El sitio firma el certificado con su propia clave, sin una autoridad de certificación. Los clientes deben confiar directamente en este certificado.",
+    "caHelp": "Crea o importa una CA para firmar certificados de sitios. Los clientes que confían en la CA pueden verificar los certificados que emite.",
     "downloadCA": "Descargar CA",
     "details": "Detalles y exportación",
     "intermediate": "Crear CA intermedia",

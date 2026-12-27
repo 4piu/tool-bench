@@ -214,7 +214,6 @@
     "invisible": "Invisible"
   },
   "security": {
-    "actions": "Actions",
     "validity": "Validity",
     "extensions": "X.509 details",
     "checks": "Optional checks",
@@ -287,7 +286,11 @@
     "csrNames": "Only names entered above will be issued. CSR extensions are ignored.",
     "host": "Hostname or IP (optional)",
     "manage": "Certificates",
-    "self": "Self-signed site",
+    "authorities": "CAs",
+    "standalone": "Self-signed",
+    "self": "Create self-signed certificate",
+    "selfHelp": "The site signs its certificate with its own key. No CA is involved. Clients must trust this certificate directly.",
+    "caHelp": "Create or import a CA to sign site certificates. Clients that trust the CA can verify the certificates it issues.",
     "downloadCA": "Download CA",
     "details": "Details & export",
     "intermediate": "Create intermediate CA",

@@ -416,7 +416,6 @@
     "invisible": "不可见"
   },
   "security": {
-    "actions": "操作",
     "validity": "有效期",
     "extensions": "X.509 详情",
     "checks": "可选检查",
@@ -489,7 +488,11 @@
     "csrNames": "只签发上方输入的名称，忽略 CSR 扩展。",
     "host": "主机名或 IP (可选)",
     "manage": "证书",
-    "self": "自签名站点",
+    "authorities": "CA",
+    "standalone": "自签名证书",
+    "self": "创建自签名证书",
+    "selfHelp": "网站使用自己的密钥签署证书，无需 CA。客户端需要直接信任此证书。",
+    "caHelp": "创建或导入 CA，为网站签发证书。信任该 CA 的客户端可验证它签发的证书。",
     "downloadCA": "下载 CA",
     "details": "详情与导出",
     "intermediate": "创建中间 CA",

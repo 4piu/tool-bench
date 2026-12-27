@@ -2,9 +2,7 @@ import {useEffect, useState} from "react";
 import {
     Alert,
     IconButton,
-    Menu,
     MenuItem,
-    ListItemIcon,
     Tooltip,
     List,
     ListItem,
@@ -23,7 +21,6 @@ import {
     Typography,
     useMediaQuery,
 } from "@mui/material";
-import MoreHoriz from "@mui/icons-material/MoreHoriz";
 import Add from "@mui/icons-material/Add";
 import UploadFile from "@mui/icons-material/UploadFile";
 import Download from "@mui/icons-material/Download";
@@ -566,133 +563,101 @@ function AuthorityChain({entry}: {entry: Entry}) {
 export default function CertificatesTool() {
     const l = useLabel(),
         small = useMediaQuery("(max-width:600px)");
-    const [tab, setTab] = useState("manage"),
+    const [tab, setTab] = useState("authorities"),
         [entries, setEntries] = useState<Entry[]>([]),
         [authority, setAuthority] = useState<Entry>();
     const [mode, setMode] = useState(""),
         [selected, setSelected] = useState<Entry>(),
         [query, setQuery] = useState("");
-    const [actions, setActions] = useState<HTMLElement | null>(null);
     const [inspection, setInspection] = useState(0);
     const authorities = entries.filter((e) => isCA(e.cert));
-    const sites = entries.filter((e) => !isCA(e.cert) && e.parent === authority);
+    const standalone = tab === "standalone";
+    const sites = entries.filter((e) => !isCA(e.cert) && (standalone ? !e.parent : authority && e.parent === authority));
     const filtered = sites.filter((e) =>
         [subject(e.cert.subject), ...namesOf(e.cert)].join(" ").toLowerCase().includes(query.trim().toLowerCase()),
     );
     const open = (action: string, entry?: Entry) => {
-        setActions(null);
         setSelected(entry);
         setMode(action);
     };
     const save = (e: Entry) => {
         setQuery("");
         setEntries([...entries, e]);
-        setAuthority(isCA(e.cert) ? e : e.parent);
+        if (isCA(e.cert)) setAuthority(e);
         open("details", e);
     };
     const pending = useKeyStatus();
     return (
-        <Workspace tabs={["manage", "inspect", "CSR"]} tab={tab} onTab={setTab}>
-            <Box hidden={tab !== "manage"}>
+        <Workspace
+            tabs={["authorities", "standalone", "inspect", "CSR"]}
+            tab={tab}
+            onTab={(next) => {
+                setQuery("");
+                setTab(next);
+            }}
+        >
+            <Box hidden={tab !== "authorities" && !standalone}>
                 <Stack spacing={2}>
-                    {!entries.length ? (
-                        <Stack direction={{xs: "column", sm: "row"}} sx={{gap: 1.5, flexWrap: "wrap"}}>
-                            <Button variant="contained" startIcon={<Add />} onClick={() => open("root")}>
-                                {l("root")}
-                            </Button>
-                            <Button variant="outlined" startIcon={<UploadFile />} onClick={() => open("importCA")}>
-                                {l("importCA")}
-                            </Button>
-                            <Button variant="outlined" startIcon={<Language />} onClick={() => open("self")}>
+                    {standalone ? (
+                        <Stack spacing={1.5} sx={{alignItems: {sm: "flex-start"}}}>
+                            <Typography color="textSecondary">{l("selfHelp")}</Typography>
+                            <Button variant="contained" startIcon={<Language />} onClick={() => open("self")}>
                                 {l("self")}
                             </Button>
                         </Stack>
                     ) : (
-                        <Row>
-                            <TextField
-                                select
-                                size="small"
-                                label={l("issuer")}
-                                sx={{
-                                    flex: "1 1 160px",
-                                    minWidth: 0,
-                                    "& .MuiSelect-select.MuiInputBase-input": {
-                                        whiteSpace: "normal",
-                                        overflowWrap: "anywhere",
-                                        height: "auto",
-                                    },
-                                }}
-                                value={authorities.indexOf(authority)}
-                                onChange={(e) => {
-                                    setQuery("");
-                                    setAuthority(authorities[Number(e.target.value)]);
-                                }}
-                            >
-                                <MenuItem value={-1}>{l("self")}</MenuItem>
-                                {authorities.map((e, i) => (
-                                    <MenuItem key={i} value={i}>
-                                        {subject(e.cert.subject)}
-                                        {authorities.length > 1 ? " (" + (i + 1) + ")" : ""}
-                                    </MenuItem>
-                                ))}
-                            </TextField>
-                            <Tooltip title={l("actions")}>
-                                <Button
-                                    variant="outlined"
-                                    aria-label={l("actions")}
-                                    sx={{minWidth: 40, px: {xs: 1, sm: 2}, gap: {sm: 1}}}
-                                    aria-haspopup="menu"
-                                    aria-expanded={!!actions}
-                                    onClick={(e) => setActions(e.currentTarget)}
-                                >
-                                    <MoreHoriz />
-                                    <Box component="span" sx={{display: {xs: "none", sm: "inline"}}}>
-                                        {l("actions")}
-                                    </Box>
-                                </Button>
-                            </Tooltip>
-                            <Menu
-                                anchorEl={actions}
-                                open={!!actions}
-                                onClose={() => setActions(null)}
-                                sx={{"& .MuiMenuItem-root": {whiteSpace: "normal"}}}
-                            >
-                                <MenuItem onClick={() => open("root")}>
-                                    <ListItemIcon>
-                                        <Add />
-                                    </ListItemIcon>
+                        <>
+                            {!authority && <Typography color="textSecondary">{l("caHelp")}</Typography>}
+                            <Stack direction={{xs: "column", sm: "row"}} sx={{gap: 1.5, flexWrap: "wrap"}}>
+                                <Button variant={authority ? "outlined" : "contained"} startIcon={<Add />} onClick={() => open("root")}>
                                     {l("root")}
-                                </MenuItem>
-                                <MenuItem onClick={() => open("importCA")}>
-                                    <ListItemIcon>
-                                        <UploadFile />
-                                    </ListItemIcon>
+                                </Button>
+                                <Button variant="outlined" startIcon={<UploadFile />} onClick={() => open("importCA")}>
                                     {l("importCA")}
-                                </MenuItem>
-                                <MenuItem onClick={() => open("self")}>
-                                    <ListItemIcon>
-                                        <Language />
-                                    </ListItemIcon>
-                                    {l("self")}
-                                </MenuItem>
-                                {authority && extension(authority.cert, "2.5.29.19")?.pathLenConstraint !== 0 && (
-                                    <MenuItem onClick={() => open("intermediate")}>
-                                        <ListItemIcon>
-                                            <WorkspacePremiumOutlined />
-                                        </ListItemIcon>
-                                        {l("intermediate")}
-                                    </MenuItem>
-                                )}
-                            </Menu>
-                        </Row>
+                                </Button>
+                            </Stack>
+                        </>
                     )}
-                    {authority && (
+                    {!standalone && authority && authorities.length > 1 && (
+                        <TextField
+                            select
+                            size="small"
+                            label={l("issuer")}
+                            sx={{
+                                width: "100%",
+                                minWidth: 0,
+                                "& .MuiSelect-select.MuiInputBase-input": {
+                                    whiteSpace: "normal",
+                                    overflowWrap: "anywhere",
+                                    height: "auto",
+                                },
+                            }}
+                            value={authorities.indexOf(authority)}
+                            onChange={(e) => {
+                                setQuery("");
+                                setAuthority(authorities[Number(e.target.value)]);
+                            }}
+                        >
+                            {authorities.map((e, i) => (
+                                <MenuItem key={i} value={i}>
+                                    {subject(e.cert.subject)}
+                                    {" (" + (i + 1) + ")"}
+                                </MenuItem>
+                            ))}
+                        </TextField>
+                    )}
+                    {!standalone && authority && (
                         <Paper variant="outlined" sx={{p: {xs: 1.5, sm: 2}, display: "grid", gap: 2}}>
                             <Summary entry={authority} />
                             <Stack direction={{xs: "column", sm: "row"}} sx={{gap: 1, flexWrap: "wrap"}}>
                                 <Button variant="contained" startIcon={<Add />} onClick={() => open("issue")}>
                                     {l("issue")}
                                 </Button>
+                                {extension(authority.cert, "2.5.29.19")?.pathLenConstraint !== 0 && (
+                                    <Button variant="outlined" startIcon={<WorkspacePremiumOutlined />} onClick={() => open("intermediate")}>
+                                        {l("intermediate")}
+                                    </Button>
+                                )}
                                 <Button
                                     variant="outlined"
                                     startIcon={<InfoOutlined />}
@@ -829,7 +794,7 @@ export default function CertificatesTool() {
                                     const remaining = entries.filter((e) => e !== selected);
                                     if (!remaining.some((e) => e.key === selected.key)) pending.release(selected.key);
                                     setEntries(remaining);
-                                    if (selected === authority) setAuthority(selected.parent);
+                                    if (selected === authority) setAuthority(selected.parent ?? remaining.find((e) => isCA(e.cert)));
                                     open("");
                                 }}
                             >

@@ -416,7 +416,6 @@
     "invisible": "Invisible"
   },
   "security": {
-    "actions": "Actions",
     "validity": "Validité",
     "extensions": "Détails X.509",
     "checks": "Vérifications facultatives",
@@ -489,7 +488,11 @@
     "csrNames": "Seuls les noms ci-dessus seront utilisés. Les extensions CSR sont ignorées.",
     "host": "Hôte ou IP (facultatif)",
     "manage": "Certificats",
-    "self": "Site autosigné",
+    "authorities": "AC",
+    "standalone": "Autosignés",
+    "self": "Créer un certificat autosigné",
+    "selfHelp": "Le site signe son certificat avec sa propre clé, sans autorité de certification. Les clients doivent approuver ce certificat directement.",
+    "caHelp": "Créez ou importez une autorité de certification pour signer les certificats de sites. Les clients qui lui font confiance peuvent vérifier les certificats émis.",
     "downloadCA": "Télécharger l’AC",
     "details": "Détails et export",
     "intermediate": "Créer une AC intermédiaire",
