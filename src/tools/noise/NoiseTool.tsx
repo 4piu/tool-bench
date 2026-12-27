@@ -193,17 +193,18 @@ const NoiseTool = () => {
                         {playing ? t("noise.stop") : t("noise.play")}
                     </Button>
                     <Box sx={{flex: 1, minWidth: 200}}>
-                        <Typography gutterBottom variant="body2" color="textSecondary">{t("noise.volume", {percent: Math.round(volume * 100)})}</Typography>
-                        <Slider value={volume} min={0} max={1} step={0.01} onChange={(_, value) => updateVolume(value as number)}/>
+                        <Typography id="noise-volume-label" gutterBottom variant="body2" color="textSecondary">{t("noise.volume", {percent: Math.round(volume * 100)})}</Typography>
+                        <Slider aria-labelledby="noise-volume-label" value={volume} min={0} max={1} step={0.01} onChange={(_, value) => updateVolume(value as number)}/>
                     </Box>
                 </Stack>
 
                 <Stack spacing={1}>
                     <Typography variant="subtitle2">{t("noise.presets")}</Typography>
-                    <Stack direction="row" spacing={1} sx={{flexWrap: "wrap"}} useFlexGap>
+                    <Stack sx={{display: "grid", gap: 1, gridTemplateColumns: {xs: "repeat(2, 1fr)", sm: "repeat(4, 1fr)"}}}>
                         {builtinPresets.map(preset => (
                             <Button
                                 key={preset.key}
+                                aria-pressed={gainsEqual(gains, [...preset.gains])}
                                 variant={gainsEqual(gains, [...preset.gains]) ? "contained" : "outlined"}
                                 onClick={() => applyPreset(preset.gains)}
                             >
@@ -214,13 +215,13 @@ const NoiseTool = () => {
                 </Stack>
 
                 <Stack spacing={1}>
-                    <Stack direction="row" spacing={1} sx={{alignItems: "center"}}>
+                    <Stack direction={{xs: "column", sm: "row"}} spacing={1.5} sx={{alignItems: {sm: "center"}}}>
                         {customPresets.length === 0 ? (
                             <Typography variant="body2" color="textSecondary" sx={{flex: 1}}>{t("noise.noCustomPresets")}</Typography>
                         ) : (
-                        <FormControl size="small" fullWidth sx={{flex: 1}}>
-                            <InputLabel shrink>{t("noise.customPresets")}</InputLabel>
-                            <Select
+                        <FormControl size="small" fullWidth sx={{flex: {sm: 1}, minWidth: 0}}>
+                            <InputLabel id="noise-customPresets-label" shrink>{t("noise.customPresets")}</InputLabel>
+                            <Select labelId="noise-customPresets-label"
                                 label={t("noise.customPresets")}
                                 notched
                                 value={selectedCustomPresetName ?? ""}
@@ -236,7 +237,7 @@ const NoiseTool = () => {
                                     const modified = !gainsEqual(gains, preset.gains);
                                     return (
                                         <Tooltip title={modified ? t("noise.unsavedChanges") : ""}>
-                                            <Typography component="span" sx={{color: modified ? "warning.main" : "inherit"}}>
+                                            <Typography component="span" sx={{fontWeight: modified ? 600 : 400}}>
                                                 {preset.name}{modified ? " *" : ""}
                                             </Typography>
                                         </Tooltip>
@@ -248,7 +249,7 @@ const NoiseTool = () => {
                                     const modified = isActive && !gainsEqual(gains, preset.gains);
                                     return (
                                         <MenuItem key={preset.name} value={preset.name} sx={{display: "flex", alignItems: "center", gap: 0.5}}>
-                                            <Typography sx={{flex: 1, color: modified ? "warning.main" : "inherit"}} noWrap>
+                                            <Typography sx={{flex: 1, fontWeight: modified ? 600 : 400}} noWrap>
                                                 {preset.name}{modified ? " *" : ""}
                                             </Typography>
                                             <Tooltip title={t("noise.rename")}>
@@ -273,7 +274,7 @@ const NoiseTool = () => {
                             </Select>
                         </FormControl>
                         )}
-                        <Button size="small" startIcon={<SaveIcon/>} onClick={openSaveDialog}>{t("noise.savePreset")}</Button>
+                        <Button variant="outlined" startIcon={<SaveIcon/>} onClick={openSaveDialog}>{t("noise.savePreset")}</Button>
                     </Stack>
                 </Stack>
 
@@ -291,9 +292,11 @@ const NoiseTool = () => {
                     >
                     <Stack direction="row" spacing={1} sx={{justifyContent: "space-between", height: 220, px: {xs: 0, sm: 2}, py: {xs: 2, sm: 0}}}>
                         {bands.map((frequency, index) => (
-                            <Stack key={frequency} spacing={1} sx={{alignItems: "center", flex: 1, minWidth: 56}}>
+                            <Stack key={frequency} spacing={1} sx={{alignItems: "center", flex: 1, minWidth: 48}}>
                                 <Typography variant="caption" color="textSecondary">{formatGain(gains[index])}</Typography>
                                 <Slider
+                                    aria-label={frequency + " Hz"}
+                                    getAriaValueText={value => value + " dB"}
                                     orientation="vertical"
                                     min={MIN_GAIN_DB}
                                     max={MAX_GAIN_DB}

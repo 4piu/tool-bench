@@ -192,8 +192,8 @@ const QrTool = () => {
         <ToolSurface>
             <Stack spacing={{xs: 1.5, sm: 3}}>
                 <FormControl>
-                    <InputLabel>{t("qr.presetBuilder")}</InputLabel>
-                    <Select value={preset} label={t("qr.presetBuilder")} onChange={(event: SelectChangeEvent) => setPreset(event.target.value as QrPreset)}>
+                    <InputLabel id="qr-presetBuilder-label">{t("qr.presetBuilder")}</InputLabel>
+                    <Select labelId="qr-presetBuilder-label" value={preset} label={t("qr.presetBuilder")} onChange={(event: SelectChangeEvent) => setPreset(event.target.value as QrPreset)}>
                         <MenuItem value="free">{t("qr.presetOption.free")}</MenuItem>
                         <MenuItem value="url">{t("qr.presetOption.url")}</MenuItem>
                         <MenuItem value="wifi">{t("qr.presetOption.wifi")}</MenuItem>
@@ -234,8 +234,8 @@ const QrTool = () => {
                 <Grid container spacing={2}>
                     <Grid size={{xs: 12, sm: 6}}>
                         <FormControl fullWidth>
-                            <InputLabel>{t("qr.format")}</InputLabel>
-                            <Select value={format} label={t("qr.format")} onChange={(event: SelectChangeEvent) => setFormat(event.target.value as QrFormat)}>
+                            <InputLabel id="qr-format-label">{t("qr.format")}</InputLabel>
+                            <Select labelId="qr-format-label" value={format} label={t("qr.format")} onChange={(event: SelectChangeEvent) => setFormat(event.target.value as QrFormat)}>
                                 <MenuItem value="svg">SVG</MenuItem>
                                 <MenuItem value="image/png">PNG</MenuItem>
                                 <MenuItem value="image/jpeg">JPG</MenuItem>
@@ -245,8 +245,8 @@ const QrTool = () => {
                     </Grid>
                     <Grid size={{xs: 12, sm: 6}}>
                         <FormControl fullWidth>
-                            <InputLabel>{t("qr.errorCorrection")}</InputLabel>
-                            <Select value={errorCorrectionLevel} label={t("qr.errorCorrection")} onChange={(event: SelectChangeEvent) => setErrorCorrectionLevel(event.target.value as ErrorCorrectionLevel)}>
+                            <InputLabel id="qr-errorCorrection-label">{t("qr.errorCorrection")}</InputLabel>
+                            <Select labelId="qr-errorCorrection-label" value={errorCorrectionLevel} label={t("qr.errorCorrection")} onChange={(event: SelectChangeEvent) => setErrorCorrectionLevel(event.target.value as ErrorCorrectionLevel)}>
                                 <MenuItem value="L">L (~7%)</MenuItem>
                                 <MenuItem value="M">M (~15%)</MenuItem>
                                 <MenuItem value="Q">Q (~25%)</MenuItem>
@@ -271,14 +271,14 @@ const QrTool = () => {
                         {logoDataUrl && (
                             <>
                                 <Box component="img" src={logoDataUrl} alt={t("qr.logoPreviewAlt")} sx={{width: 40, height: 40, objectFit: "contain", borderRadius: 1, border: 1, borderColor: "divider"}}/>
-                                <Button color="inherit" onClick={() => setLogoDataUrl(null)}>{t("qr.removeLogo")}</Button>
+                                <Button variant="outlined" color="inherit" onClick={() => setLogoDataUrl(null)}>{t("qr.removeLogo")}</Button>
                             </>
                         )}
                     </Stack>
                     {logoDataUrl && (
                         <Box>
-                            <Typography gutterBottom>{t("qr.logoSize", {percent: Math.round(logoSizeRatio * 100)})}</Typography>
-                            <Slider value={logoSizeRatio} min={0.1} max={0.35} step={0.01} onChange={(_, value) => setLogoSizeRatio(value as number)}/>
+                            <Typography id="qr-logoSize-label" gutterBottom>{t("qr.logoSize", {percent: Math.round(logoSizeRatio * 100)})}</Typography>
+                            <Slider aria-labelledby="qr-logoSize-label" value={logoSizeRatio} min={0.1} max={0.35} step={0.01} onChange={(_, value) => setLogoSizeRatio(value as number)}/>
                         </Box>
                     )}
                     {logoDataUrl && errorCorrectionLevel !== "H" && (
@@ -287,17 +287,17 @@ const QrTool = () => {
                     {logoError && <Alert severity="error">{logoError}</Alert>}
                 </Stack>
                 <Box>
-                    <Typography gutterBottom>{t("qr.margin", {margin})}</Typography>
-                    <Slider value={margin} min={0} max={10} step={1} onChange={(_, value) => setMargin(value as number)}/>
+                    <Typography id="qr-margin-label" gutterBottom>{t("qr.margin", {margin})}</Typography>
+                    <Slider aria-labelledby="qr-margin-label" value={margin} min={0} max={10} step={1} onChange={(_, value) => setMargin(value as number)}/>
                 </Box>
                 <Box>
-                    <Typography gutterBottom>{t("qr.scale", {scale})}</Typography>
-                    <Slider value={scale} min={2} max={16} step={1} onChange={(_, value) => setScale(value as number)}/>
+                    <Typography id="qr-scale-label" gutterBottom>{t("qr.scale", {scale})}</Typography>
+                    <Slider aria-labelledby="qr-scale-label" value={scale} min={2} max={16} step={1} onChange={(_, value) => setScale(value as number)}/>
                 </Box>
                 {(format === "image/jpeg" || format === "image/webp") && (
                     <Box>
-                        <Typography gutterBottom>{t("qr.quality", {quality})}</Typography>
-                        <Slider value={quality} min={0.1} max={1} step={0.05} onChange={(_, value) => setQuality(value as number)}/>
+                        <Typography id="qr-quality-label" gutterBottom>{t("qr.quality", {quality})}</Typography>
+                        <Slider aria-labelledby="qr-quality-label" value={quality} min={0.1} max={1} step={0.05} onChange={(_, value) => setQuality(value as number)}/>
                     </Box>
                 )}
                 {dataUrl && (
@@ -306,6 +306,7 @@ const QrTool = () => {
                     </Box>
                 )}
                 <Button
+                    variant="contained"
                     startIcon={<DownloadIcon/>}
                     href={dataUrl || undefined}
                     download={`qr-code.${extension}`}

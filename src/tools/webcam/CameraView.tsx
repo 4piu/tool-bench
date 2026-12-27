@@ -164,16 +164,19 @@ export const CameraView = ({deviceId, devices, onDeviceChange, variant = "single
             </Box>
             <canvas ref={canvasRef} hidden/>
 
-            <Stack direction="row" spacing={1} sx={{alignItems: "center", flexWrap: "wrap"}}>
+            <Stack direction="row" spacing={1} useFlexGap sx={{alignItems: "center", flexWrap: "wrap"}}>
                 <TextField
                     select
                     size="small"
                     value={deviceId ?? ""}
                     onChange={event => onDeviceChange(event.target.value || null)}
-                    sx={{minWidth: compact ? 140 : 220, flex: compact ? "1 1 auto" : "none"}}
+                    sx={{minWidth: 0, maxWidth: "100%", flex: compact ? "1 1 140px" : "1 1 220px",
+                        "& .MuiSelect-select.MuiInputBase-input": {whiteSpace: "normal", height: "auto", overflowWrap: "anywhere"}}}
                     label={compact ? undefined : t("webcam.selectCamera")}
                     slotProps={{
+                        inputLabel: {shrink: true},
                         select: {
+                            SelectDisplayProps: {"aria-label": t("webcam.selectCamera")},
                             displayEmpty: true,
                             renderValue: value => {
                                 if (!value) return <Typography component="span" color="textSecondary">{t("webcam.noCameraSelected")}</Typography>;

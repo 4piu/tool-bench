@@ -127,6 +127,7 @@ const SerialTool = () => {
     const readerRef = React.useRef<ReadableStreamDefaultReader<Uint8Array> | null>(null);
     const writerRef = React.useRef<WritableStreamDefaultWriter<Uint8Array> | null>(null);
     const decoderRef = React.useRef(new TextDecoder());
+    const [hasTerminalData, setHasTerminalData] = React.useState(false);
     const pendingLineRef = React.useRef("");
     const pendingLogRef = React.useRef<LogEntry[]>([]);
     const flushTimerRef = React.useRef<number | null>(null);
@@ -268,6 +269,7 @@ const SerialTool = () => {
     }, [mode, terminalSizePreset]);
 
     const handleIncomingData = React.useCallback((bytes: Uint8Array) => {
+        if (bytes.length) setHasTerminalData(true);
         terminalRef.current?.write(bytes);
 
         const text = decoderRef.current.decode(bytes, {stream: true});
@@ -380,12 +382,13 @@ const SerialTool = () => {
     };
 
     const clearLog = () => {
+        setHasTerminalData(false);
         setLog([]);
         pendingLogRef.current = [];
         terminalRef.current?.clear();
     };
 
-    const logColor = (type: LogType) => (type === "tx" ? "info.main" : type === "info" ? "text.disabled" : "text.primary");
+    const logColor = (type: LogType) => (type === "tx" ? "info.main" : type === "info" ? "text.secondary" : "text.primary");
 
     if (supportState === "checking") return null;
 
@@ -585,9 +588,9 @@ const SerialTool = () => {
                             )}
                         </Stack>
                         <Stack direction="row" spacing={1} sx={{alignItems: "center"}}>
-                            {isSmallScreen ? (
+                            {(log.length > 0 || hasTerminalData) && (isSmallScreen ? (
                                 <Tooltip title={t("serial.clear")}>
-                                    <IconButton color="warning" onClick={clearLog}>
+                                    <IconButton aria-label={t("serial.clear")} color="warning" onClick={clearLog}>
                                         <DeleteOutlineIcon/>
                                     </IconButton>
                                 </Tooltip>
@@ -595,7 +598,7 @@ const SerialTool = () => {
                                 <Button variant="outlined" color="warning" startIcon={<DeleteOutlineIcon/>} onClick={clearLog}>
                                     {t("serial.clear")}
                                 </Button>
-                            )}
+                            ))}
                             <ToggleButtonGroup size="small" exclusive value={mode} onChange={(_event, value: Mode | null) => value && setMode(value)}>
                                 <ToggleButton value="terminal">{t("serial.modeTerminal")}</ToggleButton>
                                 <ToggleButton value="command">{t("serial.modeCommand")}</ToggleButton>

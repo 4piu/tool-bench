@@ -564,21 +564,20 @@ const RulerTool = () => {
                     }}
                 >
                     <Stack direction="row" sx={{alignItems: "center"}}>
-                        <Typography variant="subtitle2" sx={{flex: 1}}>{t("ruler.title")}</Typography>
+                        <Typography variant="h5" sx={{flex: 1, fontVariantNumeric: "tabular-nums"}}>{measurementText}</Typography>
                         <Tooltip title={t("ruler.collapse")}>
-                            <IconButton size="small" onClick={() => setPanelCollapsed(true)}>
+                            <IconButton aria-label={t("ruler.collapse")} onClick={() => setPanelCollapsed(true)}>
                                 <UnfoldLessIcon fontSize="small"/>
                             </IconButton>
                         </Tooltip>
                     </Stack>
-                    <Typography variant="h5">{measurementText}</Typography>
-                    <Typography variant="caption" color={calibrated ? "success.main" : "warning.main"}>
+                    <Typography variant="caption" color="textSecondary">
                         {calibrated ? t("ruler.calibratedStatus", {ppi: currentPpi}) : t("ruler.notCalibrated")}
                     </Typography>
 
                     <FormControl size="small" fullWidth>
-                        <InputLabel>{t("ruler.unitSystem")}</InputLabel>
-                        <Select value={unitSystem} label={t("ruler.unitSystem")} onChange={(event: SelectChangeEvent) => setUnitSystem(event.target.value as UnitSystem)}>
+                        <InputLabel id="ruler-unitSystem-label">{t("ruler.unitSystem")}</InputLabel>
+                        <Select labelId="ruler-unitSystem-label" value={unitSystem} label={t("ruler.unitSystem")} onChange={(event: SelectChangeEvent) => setUnitSystem(event.target.value as UnitSystem)}>
                             <MenuItem value="metric">{t("ruler.unitOption.metric")}</MenuItem>
                             <MenuItem value="imperial">{t("ruler.unitOption.imperial")}</MenuItem>
                             <MenuItem value="px">{t("ruler.unitOption.px")}</MenuItem>
@@ -659,7 +658,7 @@ const RulerTool = () => {
                                     }}
                                 />
                             </Box>
-                            <Slider
+                            <Slider aria-label={t("ruler.calibration.modeCard")}
                                 value={calibrationLongEdgePx}
                                 min={CALIBRATION_MIN_PX}
                                 max={CALIBRATION_MAX_PX}
@@ -708,7 +707,7 @@ const RulerTool = () => {
                                     ))}
                                 </Box>
                             </Box>
-                            <Slider
+                            <Slider aria-label={t("ruler.calibration.modeRuler")}
                                 value={calibrationRulerWidthPx}
                                 min={rulerReferenceMm(calibrationRulerUnit) * CALIBRATION_MIN_PPMM}
                                 max={rulerReferenceMm(calibrationRulerUnit) * CALIBRATION_MAX_PPMM}

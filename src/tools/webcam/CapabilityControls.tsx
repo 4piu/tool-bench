@@ -39,7 +39,7 @@ const NumericControl = ({field, capabilities, settings, onApply}: {
     return (
         <Stack spacing={0.5}>
             <Typography variant="caption" color="textSecondary">{t(`webcam.capability.${field}`)}</Typography>
-            <Slider
+            <Slider aria-label={t(`webcam.capability.${field}`)}
                 size="small"
                 value={value}
                 min={range.min}

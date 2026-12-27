@@ -553,7 +553,6 @@ const SpectrumTool = () => {
                 ) : (
                     <Stack spacing={2} sx={{position: "absolute", inset: 0, zIndex: 1, alignItems: "center", justifyContent: "center", p: 3, textAlign: "center", bgcolor: "background.paper"}}>
                         <MicIcon sx={{fontSize: 48, color: "text.secondary"}}/>
-                        <Typography variant="h6">{t("spectrum.title")}</Typography>
                         {permissionState === "idle" && (
                             <>
                                 <Typography color="textSecondary" sx={{maxWidth: 420}}>{t("spectrum.enableHelp")}</Typography>
@@ -590,15 +589,15 @@ const SpectrumTool = () => {
                     </Box>
 
                     <FormControl size="small" fullWidth>
-                        <InputLabel>{t("spectrum.fftSize")}</InputLabel>
-                        <Select value={String(fftSize)} label={t("spectrum.fftSize")} onChange={(event: SelectChangeEvent) => setFftSize(Number(event.target.value))}>
+                        <InputLabel id="spectrum-fftSize-label">{t("spectrum.fftSize")}</InputLabel>
+                        <Select labelId="spectrum-fftSize-label" value={String(fftSize)} label={t("spectrum.fftSize")} onChange={(event: SelectChangeEvent) => setFftSize(Number(event.target.value))}>
                             {FFT_SIZES.map(size => <MenuItem key={size} value={String(size)}>{size}</MenuItem>)}
                         </Select>
                     </FormControl>
 
                     <FormControl size="small" fullWidth>
-                        <InputLabel>{t("spectrum.maxHoldDecay")}</InputLabel>
-                        <Select value={String(maxHoldDecay)} label={t("spectrum.maxHoldDecay")} onChange={(event: SelectChangeEvent) => setMaxHoldDecay(Number(event.target.value))}>
+                        <InputLabel id="spectrum-maxHoldDecay-label">{t("spectrum.maxHoldDecay")}</InputLabel>
+                        <Select labelId="spectrum-maxHoldDecay-label" value={String(maxHoldDecay)} label={t("spectrum.maxHoldDecay")} onChange={(event: SelectChangeEvent) => setMaxHoldDecay(Number(event.target.value))}>
                             {MAX_HOLD_DECAY_OPTIONS.map(option => (
                                 <MenuItem key={option} value={String(option)}>
                                     {option === 0 ? t("spectrum.maxHoldDecayOff") : t("spectrum.maxHoldDecayRate", {value: option})}
@@ -608,13 +607,13 @@ const SpectrumTool = () => {
                     </FormControl>
 
                     <Box>
-                        <Typography variant="subtitle2" gutterBottom>{t("spectrum.smoothing", {value: smoothing.toFixed(2)})}</Typography>
-                        <Slider value={smoothing} min={0} max={0.95} step={0.05} onChange={(_, value) => setSmoothing(value as number)}/>
+                        <Typography id="spectrum-smoothing-label" variant="subtitle2" gutterBottom>{t("spectrum.smoothing", {value: smoothing.toFixed(2)})}</Typography>
+                        <Slider aria-labelledby="spectrum-smoothing-label" value={smoothing} min={0} max={0.95} step={0.05} onChange={(_, value) => setSmoothing(value as number)}/>
                     </Box>
 
                     <Box>
-                        <Typography variant="subtitle2" gutterBottom>{t("spectrum.dbRange", {min: minDb, max: maxDb})}</Typography>
-                        <Slider value={[minDb, maxDb]} min={DB_RANGE_MIN} max={DB_RANGE_MAX} step={5} disableSwap onChange={handleDbRangeChange}/>
+                        <Typography id="spectrum-dbRange-label" variant="subtitle2" gutterBottom>{t("spectrum.dbRange", {min: minDb, max: maxDb})}</Typography>
+                        <Slider aria-labelledby="spectrum-dbRange-label" value={[minDb, maxDb]} min={DB_RANGE_MIN} max={DB_RANGE_MAX} step={5} disableSwap onChange={handleDbRangeChange}/>
                     </Box>
                 </DialogContent>
                 <DialogActions>

@@ -397,15 +397,14 @@ const AngleTool = () => {
                         }}
                     >
                         <Stack direction="row" sx={{alignItems: "center"}}>
-                            <Typography variant="subtitle2" sx={{flex: 1}}>{t("angle.title")}</Typography>
+                            <Typography variant="h5" sx={{flex: 1, fontVariantNumeric: "tabular-nums"}}>{displayed.toFixed(1)}°</Typography>
                             <Tooltip title={t("angle.collapse")}>
-                                <IconButton size="small" onClick={() => setPanelCollapsed(true)}>
+                                <IconButton aria-label={t("angle.collapse")} onClick={() => setPanelCollapsed(true)}>
                                     <UnfoldLessIcon fontSize="small"/>
                                 </IconButton>
                             </Tooltip>
                         </Stack>
 
-                        <Typography variant="h5">{displayed.toFixed(1)}°</Typography>
                         <Typography variant="caption" color="textSecondary">
                             {t(showReflex ? "angle.includedLabel" : "angle.reflexLabel")}: {other.toFixed(1)}°
                         </Typography>
@@ -416,8 +415,8 @@ const AngleTool = () => {
                         />
 
                         <FormControl size="small" fullWidth>
-                            <InputLabel>{t("angle.snap")}</InputLabel>
-                            <Select
+                            <InputLabel id="angle-snap-label">{t("angle.snap")}</InputLabel>
+                            <Select labelId="angle-snap-label"
                                 value={String(snapStep)}
                                 label={t("angle.snap")}
                                 onChange={(event: SelectChangeEvent) => setSnapStep(Number(event.target.value) as SnapStep)}
