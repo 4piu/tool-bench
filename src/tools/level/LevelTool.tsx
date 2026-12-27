@@ -8,10 +8,9 @@ import {Alert, Box, Button, Stack, Typography} from "@mui/material";
 import {useTranslation} from "react-i18next";
 import {useLocalStorageState} from "../shared/hooks";
 import {ToolSurface} from "../shared/ToolScaffold";
+import {createMotionReader, deviceAngles, orientationUp, screenAngles, type Vector3, type Calibration} from "./tilt";
 
 type PermissionState = "idle" | "granted" | "denied" | "unsupported" | "insecure";
-type Vector3 = { x: number; y: number; z: number };
-type Calibration = { roll: number; pitch: number; vial: number };
 type MotionEventCtor = typeof DeviceMotionEvent & { requestPermission?: () => Promise<"granted" | "denied"> };
 type OrientationEventCtor = typeof DeviceOrientationEvent & { requestPermission?: () => Promise<"granted" | "denied"> };
 
@@ -48,20 +47,19 @@ const LevelTool = () => {
     const {t} = useTranslation();
     const [permissionState, setPermissionState] = React.useState<PermissionState>("idle");
     const [calibration, setCalibration] = useLocalStorageState<Calibration>("level.calibration", {roll: 0, pitch: 0, vial: 0});
-    const [reading, setReading] = React.useState<Vector3>({x: 0, y: 0, z: -9.81});
+    const [reading, setReading] = React.useState<Vector3>({x: 0, y: 0, z: 1});
     const [hasData, setHasData] = React.useState(false);
     const [noDataWarning, setNoDataWarning] = React.useState(false);
     const [soundEnabled, setSoundEnabled] = useLocalStorageState<boolean>("level.soundEnabled", true);
     const [vibrationEnabled, setVibrationEnabled] = useLocalStorageState<boolean>("level.vibrationEnabled", true);
     const [widgetScale, setWidgetScale] = React.useState(1);
 
-    const rawRef = React.useRef<Vector3>({x: 0, y: 0, z: -9.81});
-    const smoothedRef = React.useRef<Vector3>({x: 0, y: 0, z: -9.81});
+    const rawRef = React.useRef<Vector3>({x: 0, y: 0, z: 1});
+    const smoothedRef = React.useRef<Vector3>({x: 0, y: 0, z: 1});
     const hasReadingRef = React.useRef(false);
     const rafRef = React.useRef<number | null>(null);
     const motionListenerRef = React.useRef<((event: DeviceMotionEvent) => void) | null>(null);
     const orientationListenerRef = React.useRef<((event: DeviceOrientationEvent) => void) | null>(null);
-    const motionActiveRef = React.useRef(false);
     const audioContextRef = React.useRef<AudioContext | null>(null);
     const soundEnabledRef = React.useRef(soundEnabled);
     const vibrationEnabledRef = React.useRef(vibrationEnabled);
@@ -97,37 +95,33 @@ const LevelTool = () => {
     }, []);
 
     const startListening = React.useCallback(() => {
-        motionActiveRef.current = false;
-
-        const handleMotion = (event: DeviceMotionEvent) => {
-            const gravity = event.accelerationIncludingGravity;
-            if (!gravity || gravity.x === null || gravity.y === null || gravity.z === null) return;
-            motionActiveRef.current = true;
-            rawRef.current = {x: gravity.x, y: gravity.y, z: gravity.z};
+        const readMotion = createMotionReader();
+        let reference: Vector3 | undefined;
+        let orientationTime = -Infinity;
+        const update = (up: Vector3) => {
+            rawRef.current = up;
             if (!hasReadingRef.current) {
+                smoothedRef.current = up;
                 hasReadingRef.current = true;
                 setHasData(true);
             }
         };
+
+        const handleMotion = (event: DeviceMotionEvent) => {
+            const gravity = event.accelerationIncludingGravity;
+            if (!gravity || gravity.x === null || gravity.y === null || gravity.z === null) return;
+            const age = performance.now() - orientationTime;
+            const up = readMotion({x: gravity.x, y: gravity.y, z: gravity.z}, age < 100 ? reference : undefined);
+            if (up && age > 1000) update(up);
+        };
         window.addEventListener("devicemotion", handleMotion);
         motionListenerRef.current = handleMotion;
 
-        // Fallback for environments that only emit orientation events (no real accelerometer) —
-        // e.g. Chrome/Edge DevTools' Sensors panel only synthesizes deviceorientation, not devicemotion.
-        const handleOrientation = (event: DeviceOrientationEvent) => {
-            if (motionActiveRef.current) return;
-            if (event.beta === null || event.gamma === null) return;
-            const beta = (event.beta * Math.PI) / 180;
-            const gamma = (event.gamma * Math.PI) / 180;
-            rawRef.current = {
-                x: Math.sin(gamma) * Math.cos(beta),
-                y: -Math.sin(beta),
-                z: -Math.cos(beta) * Math.cos(gamma)
-            };
-            if (!hasReadingRef.current) {
-                hasReadingRef.current = true;
-                setHasData(true);
-            }
+        const handleOrientation = ({beta, gamma}: DeviceOrientationEvent) => {
+            if (beta === null || gamma === null || !Number.isFinite(beta) || !Number.isFinite(gamma)) return;
+            orientationTime = performance.now();
+            reference = orientationUp(beta, gamma);
+            update(reference);
         };
         window.addEventListener("deviceorientation", handleOrientation);
         orientationListenerRef.current = handleOrientation;
@@ -233,14 +227,10 @@ const LevelTool = () => {
         startListening();
     };
 
-    const {x, y, z} = reading;
-    const roll = (Math.atan2(x, Math.sqrt(y * y + z * z)) * 180) / Math.PI;
-    const pitch = (Math.atan2(y, Math.sqrt(x * x + z * z)) * 180) / Math.PI;
-    const vial = (Math.atan2(x, y) * 180) / Math.PI;
-
-    const calibratedRoll = roll - calibration.roll;
-    const calibratedPitch = pitch - calibration.pitch;
-    const calibratedVial = vial - calibration.vial;
+    const angles = deviceAngles(reading);
+    const {roll: calibratedRoll, pitch: calibratedPitch, vial: calibratedVial} = screenAngles(
+        angles, calibration, window.screen.orientation?.angle ?? window.orientation ?? 0
+    );
 
     // The rotation vial is level whenever the phone is aligned to any cardinal orientation
     // (portrait up/down or landscape left/right), which happens every 90° of rotation — so
@@ -268,15 +258,15 @@ const LevelTool = () => {
     const rollRatio = clamp(calibratedRoll / BUBBLE_MAX_DEG, -1, 1);
     const pitchRatio = clamp(calibratedPitch / BUBBLE_MAX_DEG, -1, 1);
     const bubbleOffsetX = rollRatio * BUBBLE_TRAVEL_PX;
-    const bubbleOffsetY = pitchRatio * BUBBLE_TRAVEL_PX;
+    const bubbleOffsetY = -pitchRatio * BUBBLE_TRAVEL_PX;
     const horizontalTubeOffsetX = rollRatio * TUBE_TRAVEL_PX;
-    const verticalTubeOffsetY = pitchRatio * TUBE_TRAVEL_PX;
+    const verticalTubeOffsetY = -pitchRatio * TUBE_TRAVEL_PX;
 
     const vialAngleRad = (calibratedVial * Math.PI) / 180;
     const ringBubbleX = Math.sin(vialAngleRad) * RING_RADIUS;
     const ringBubbleY = -Math.cos(vialAngleRad) * RING_RADIUS;
 
-    const calibrateNow = () => setCalibration({roll, pitch, vial});
+    const calibrateNow = () => setCalibration(angles);
     const resetCalibration = () => setCalibration({roll: 0, pitch: 0, vial: 0});
 
     const bubbleColor = isBullseyeLevel ? "success.light" : "info.light";
@@ -336,10 +326,9 @@ const LevelTool = () => {
                         <Box sx={{gridArea: "horizontal", position: "relative", width: CONTAINER_SIZE, height: TUBE_THICKNESS}}>
                             <Box sx={{position: "absolute", inset: 0, borderRadius: TUBE_THICKNESS / 2, border: "2px solid", borderColor: "divider", bgcolor: "action.hover"}}/>
                             <Box sx={{position: "absolute", top: 0, bottom: 0, left: "50%", width: 2, bgcolor: isRollLevel ? "success.main" : "text.secondary"}}/>
-                            <Box sx={{
+                            <Box style={{left: `calc(50% + ${horizontalTubeOffsetX}px - ${TUBE_BUBBLE_SIZE / 2}px)`}} sx={{
                                 position: "absolute", top: "50%", width: TUBE_BUBBLE_SIZE, height: TUBE_BUBBLE_SIZE, mt: `-${TUBE_BUBBLE_SIZE / 2}px`,
                                 borderRadius: "50%", bgcolor: horizontalBubbleColor, border: "2px solid", borderColor: horizontalBubbleBorderColor,
-                                left: `calc(50% + ${horizontalTubeOffsetX}px - ${TUBE_BUBBLE_SIZE / 2}px)`,
                                 transition: "background-color 0.2s, border-color 0.2s"
                             }}/>
                         </Box>
@@ -364,11 +353,10 @@ const LevelTool = () => {
                             <Box sx={{position: "absolute", bottom: 2, left: "50%", width: 3, height: RING_THICKNESS - 4, ml: "-1.5px", bgcolor: "text.secondary", borderRadius: 1}}/>
                             <Box sx={{position: "absolute", left: 2, top: "50%", height: 3, width: RING_THICKNESS - 4, mt: "-1.5px", bgcolor: "text.secondary", borderRadius: 1}}/>
                             <Box sx={{position: "absolute", right: 2, top: "50%", height: 3, width: RING_THICKNESS - 4, mt: "-1.5px", bgcolor: "text.secondary", borderRadius: 1}}/>
-                            <Box sx={{
+                            <Box style={{left: `calc(50% + ${ringBubbleX}px - ${RING_BUBBLE_SIZE / 2}px)`}} sx={{
                                 position: "absolute", width: RING_BUBBLE_SIZE, height: RING_BUBBLE_SIZE, borderRadius: "50%",
                                 bgcolor: ringBubbleColor, border: "2px solid", borderColor: ringBubbleBorderColor,
                                 top: `calc(50% + ${ringBubbleY}px - ${RING_BUBBLE_SIZE / 2}px)`,
-                                left: `calc(50% + ${ringBubbleX}px - ${RING_BUBBLE_SIZE / 2}px)`,
                                 transition: "background-color 0.2s, border-color 0.2s"
                             }}/>
 
@@ -377,11 +365,10 @@ const LevelTool = () => {
                                 position: "absolute", top: "50%", left: "50%", width: 44, height: 44, ml: "-22px", mt: "-22px",
                                 borderRadius: "50%", border: "1.5px dashed", borderColor: isBullseyeLevel ? "success.main" : "text.secondary"
                             }}/>
-                            <Box sx={{
+                            <Box style={{left: `calc(50% + ${bubbleOffsetX}px - 18px)`}} sx={{
                                 position: "absolute", width: 36, height: 36, borderRadius: "50%",
                                 bgcolor: bubbleColor, border: "2px solid", borderColor: bubbleBorderColor,
                                 top: `calc(50% + ${bubbleOffsetY}px - 18px)`,
-                                left: `calc(50% + ${bubbleOffsetX}px - 18px)`,
                                 transition: "background-color 0.2s, border-color 0.2s"
                             }}/>
                         </Box>
