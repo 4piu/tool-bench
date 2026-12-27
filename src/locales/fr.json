@@ -987,6 +987,8 @@
     "title": "Taux de change",
     "description": "Convertissez entre devises à l'aide de taux de change mis à jour quotidiennement.",
     "addPanel": "Ajouter un panneau",
+    "moveUp": "Monter le panneau",
+    "moveDown": "Descendre le panneau",
     "removePanel": "Supprimer le panneau",
     "amount": "Montant",
     "from": "De",

@@ -987,6 +987,8 @@
     "title": "Cambio de divisas",
     "description": "Convierte entre divisas usando tasas de cambio actualizadas a diario.",
     "addPanel": "Añadir panel",
+    "moveUp": "Subir panel",
+    "moveDown": "Bajar panel",
     "removePanel": "Quitar panel",
     "amount": "Cantidad",
     "from": "De",

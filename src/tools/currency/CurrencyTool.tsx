@@ -1,5 +1,7 @@
 import React from "react";
 import AddIcon from "@mui/icons-material/Add";
+import ArrowUpward from "@mui/icons-material/ArrowUpward";
+import ArrowDownward from "@mui/icons-material/ArrowDownward";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import DragIndicatorIcon from "@mui/icons-material/DragIndicator";
 import RefreshIcon from "@mui/icons-material/Refresh";
@@ -136,13 +138,15 @@ type RateEntry = {
 
 const PanelCard = ({
     panel, currencies, usageCounts, rateEntry, showRemove, isDragging, cardRef, onChange, onRemove, onBumpUsage,
-    onCardPointerDown, onCardPointerMove, onCardPointerUp
+    onCardPointerDown, onCardPointerMove, onCardPointerUp, moveUp, moveDown
 }: {
     panel: CurrencyPanel;
     currencies: CurrencyList;
     usageCounts: Record<string, number>;
     rateEntry: RateEntry | undefined;
     showRemove: boolean;
+    moveUp?: () => void;
+    moveDown?: () => void;
     isDragging: boolean;
     cardRef: (el: HTMLDivElement | null) => void;
     onChange: (patch: Partial<CurrencyPanel>) => void;
@@ -170,11 +174,11 @@ const PanelCard = ({
         <Paper
             ref={cardRef}
             variant="outlined"
-            onPointerDown={onCardPointerDown}
+            onPointerDown={showRemove ? onCardPointerDown : undefined}
             onPointerMove={onCardPointerMove}
             onPointerUp={onCardPointerUp}
             onPointerCancel={onCardPointerUp}
-            onContextMenu={event => event.preventDefault()}
+            onContextMenu={event => {if (showRemove) event.preventDefault();}}
             sx={{
                 p: {xs: 1.5, sm: 2},
                 borderRadius: 2,
@@ -250,17 +254,18 @@ const PanelCard = ({
                 {rateEntry?.error && <Alert severity="error">{rateEntry.error}</Alert>}
                 {rateEntry?.loading && !rateEntry.result && (
                     <Stack direction="row" spacing={1} sx={{alignItems: "center"}}>
-                        <CircularProgress size={16}/>
+                        <CircularProgress aria-label={t("currency.loading")} size={16}/>
                         <Typography variant="body2" color="textSecondary">{t("currency.loading")}</Typography>
                     </Stack>
                 )}
                 {rateEntry?.result && rate === undefined && <Alert severity="warning">{t("currency.rateUnavailable")}</Alert>}
 
-                <Stack direction="row" sx={{alignItems: "center"}}>
+                <Stack direction="row" sx={{alignItems: "center", "& [aria-disabled=true]": {color: "action.disabled", cursor: "default"}}}>
                     <Stack direction="row" spacing={0.75} sx={{alignItems: "center", flexGrow: 1}}>
-                        <Tooltip title={t("currency.dragHint")}>
+                        {showRemove && <Tooltip title={t("currency.dragHint")}>
                             <Box
                                 component="span"
+                                role="img"
                                 data-drag-handle="true"
                                 sx={{
                                     display: "inline-flex",
@@ -271,9 +276,9 @@ const PanelCard = ({
                                     "&:hover": {bgcolor: "action.hover"}
                                 }}
                             >
-                                <DragIndicatorIcon fontSize="small" sx={{color: "text.disabled", cursor: isDragging ? "grabbing" : "grab"}}/>
+                                <DragIndicatorIcon fontSize="small" sx={{color: "text.secondary", cursor: isDragging ? "grabbing" : "grab"}}/>
                             </Box>
-                        </Tooltip>
+                        </Tooltip>}
                         {rateEntry?.result && rate !== undefined && (
                             <Typography variant="caption" sx={{color: "text.secondary"}}>
                                 {t("currency.updated", {date: rateEntry.result.date})}
@@ -281,13 +286,23 @@ const PanelCard = ({
                             </Typography>
                         )}
                     </Stack>
-                    {showRemove && (
+                    {showRemove && <>
+                        <Tooltip title={t("currency.moveUp")}>
+                            <IconButton aria-label={t("currency.moveUp")} aria-disabled={!moveUp} onClick={moveUp}>
+                                <ArrowUpward fontSize="small"/>
+                            </IconButton>
+                        </Tooltip>
+                        <Tooltip title={t("currency.moveDown")}>
+                            <IconButton aria-label={t("currency.moveDown")} aria-disabled={!moveDown} onClick={moveDown}>
+                                <ArrowDownward fontSize="small"/>
+                            </IconButton>
+                        </Tooltip>
                         <Tooltip title={t("currency.removePanel")}>
-                            <IconButton aria-label={t("currency.removePanel")} onClick={onRemove} size="small">
+                            <IconButton aria-label={t("currency.removePanel")} onClick={onRemove}>
                                 <DeleteOutlineIcon fontSize="small"/>
                             </IconButton>
                         </Tooltip>
-                    )}
+                    </>}
                 </Stack>
             </Stack>
         </Paper>
@@ -312,8 +327,8 @@ const CurrencyTool = () => {
         try {
             const result = await loadCurrencies();
             setCurrencies(result.currencies);
-        } catch (err) {
-            setCurrenciesError(err instanceof Error ? err.message : t("currency.loadFailed"));
+        } catch {
+            setCurrenciesError(t("currency.loadFailed"));
         } finally {
             setCurrenciesLoading(false);
         }
@@ -331,10 +346,10 @@ const CurrencyTool = () => {
             .then(result => {
                 setRateEntries(current => ({...current, [base]: {loading: false, error: "", result}}));
             })
-            .catch(err => {
+            .catch(() => {
                 setRateEntries(current => ({
                     ...current,
-                    [base]: {loading: false, error: err instanceof Error ? err.message : t("currency.loadFailed"), result: current[base]?.result ?? null}
+                    [base]: {loading: false, error: t("currency.loadFailed"), result: current[base]?.result ?? null}
                 }));
             })
             .finally(() => {
@@ -451,6 +466,19 @@ const CurrencyTool = () => {
         cancelPendingDrag(event.pointerId);
     }, [cancelPendingDrag]);
 
+    const movePanel = React.useCallback((id: string, targetId: string) => {
+        captureFlipRects();
+        setPanels(current => {
+            const fromIndex = current.findIndex(panel => panel.id === id);
+            const toIndex = current.findIndex(panel => panel.id === targetId);
+            if (fromIndex === -1 || toIndex === -1 || fromIndex === toIndex) return current;
+            const next = [...current];
+            const [moved] = next.splice(fromIndex, 1);
+            next.splice(toIndex, 0, moved);
+            return next;
+        });
+    }, [setPanels, captureFlipRects]);
+
     React.useEffect(() => {
         if (!draggingId) return;
 
@@ -479,16 +507,7 @@ const CurrencyTool = () => {
                 cooldown = false;
             }, REORDER_ANIMATION_MS);
 
-            captureFlipRects();
-            setPanels(current => {
-                const fromIndex = current.findIndex(panel => panel.id === draggingId);
-                const toIndex = current.findIndex(panel => panel.id === targetId);
-                if (fromIndex === -1 || toIndex === -1 || fromIndex === toIndex) return current;
-                const next = [...current];
-                const [moved] = next.splice(fromIndex, 1);
-                next.splice(toIndex, 0, moved);
-                return next;
-            });
+            movePanel(draggingId, targetId);
         };
 
         const handleWindowPointerUp = () => setDraggingId(null);
@@ -502,17 +521,20 @@ const CurrencyTool = () => {
             window.removeEventListener("pointerup", handleWindowPointerUp);
             window.removeEventListener("pointercancel", handleWindowPointerUp);
         };
-    }, [draggingId, setPanels, captureFlipRects]);
+    }, [draggingId, movePanel]);
 
     const addPanel = () => setPanels(current => [...current, {id: crypto.randomUUID(), from: "usd", to: "eur", amount: "1", amountSide: "from"}]);
 
     return (
         <ToolSurface>
             <Stack spacing={{xs: 1.5, sm: 2}}>
-                {currenciesError && !currencies && <Alert severity="error">{currenciesError}</Alert>}
+                {currenciesError && !currencies && <Stack spacing={1.5}>
+                    <Alert severity="error">{currenciesError}</Alert>
+                    <Button variant="outlined" startIcon={<RefreshIcon/>} onClick={loadCurrencyList}>{t("currency.refresh")}</Button>
+                </Stack>}
                 {currenciesLoading && !currencies && (
                     <Stack direction="row" spacing={1} sx={{alignItems: "center"}}>
-                        <CircularProgress size={20}/>
+                        <CircularProgress aria-label={t("currency.loading")} size={20}/>
                         <Typography color="textSecondary">{t("currency.loading")}</Typography>
                     </Stack>
                 )}
@@ -520,13 +542,13 @@ const CurrencyTool = () => {
                 {currencies && (
                     <>
                         <Stack direction="row" sx={{justifyContent: "flex-end"}}>
-                            <Button startIcon={<RefreshIcon/>} onClick={refreshAll}>{t("currency.refresh")}</Button>
+                            <Button variant="outlined" startIcon={<RefreshIcon/>} onClick={refreshAll}>{t("currency.refresh")}</Button>
                         </Stack>
 
                         {!panels.length && <Typography color="textSecondary">{t("currency.empty")}</Typography>}
 
                         <Stack spacing={2}>
-                            {panels.map(panel => (
+                            {panels.map((panel, index) => (
                                 <PanelCard
                                     key={panel.id}
                                     panel={panel}
@@ -534,6 +556,8 @@ const CurrencyTool = () => {
                                     usageCounts={usageCounts}
                                     rateEntry={rateEntries[panel.from]}
                                     showRemove={panels.length > 1}
+                                    moveUp={index > 0 ? () => movePanel(panel.id, panels[index - 1].id) : undefined}
+                                    moveDown={index < panels.length - 1 ? () => movePanel(panel.id, panels[index + 1].id) : undefined}
                                     isDragging={draggingId === panel.id}
                                     cardRef={el => registerCardRef(panel.id, el)}
                                     onChange={patch => updatePanel(panel.id, patch)}

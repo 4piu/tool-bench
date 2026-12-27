@@ -987,6 +987,8 @@
     "title": "货币兑换",
     "description": "使用每日更新的汇率在货币之间进行转换。",
     "addPanel": "添加面板",
+    "moveUp": "上移面板",
+    "moveDown": "下移面板",
     "removePanel": "删除面板",
     "amount": "金额",
     "from": "从",

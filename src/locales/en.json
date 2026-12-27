@@ -785,6 +785,8 @@
     "title": "Currency Exchange",
     "description": "Convert between currencies using daily updated exchange rates.",
     "addPanel": "Add panel",
+    "moveUp": "Move panel up",
+    "moveDown": "Move panel down",
     "removePanel": "Remove panel",
     "amount": "Amount",
     "from": "From",
